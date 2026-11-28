@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Price } from "@/components/commerce/price";
+import { Feather } from "@/components/brand/feather";
 import { Stars } from "@/components/commerce/review-card";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { localize } from "@/lib/domain/localize";
@@ -18,11 +19,14 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
 
   return (
     <div className="flex flex-col gap-10">
+      {/* Brand eyebrow: feather + spaced Latin label, like the home sections. */}
       <Link
         href={`/${locale}/products`}
-        className="w-fit text-sm font-semibold text-gold-700 hover:text-plum-700"
+        dir="ltr"
+        className="flex w-fit items-center gap-8 font-label text-xs tracking-[0.28em] text-gold-700 uppercase hover:text-plum-700"
       >
-        {localize(product.category.name, locale)}
+        <Feather className="size-16" />
+        VEERLA · {product.category.name.en ?? product.category.slug}
       </Link>
       <h1 className="text-[clamp(30px,3.2vw,44px)] leading-[1.3] text-plum-900">
         {localize(product.name, locale)}
@@ -49,12 +53,70 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
   );
 }
 
+function TrustIcon({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex size-40 items-center justify-center rounded-full bg-nude-100 text-gold-700 ring-1 ring-gold-500/30">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {children}
+      </svg>
+    </span>
+  );
+}
+
+/** Three reassurances under "Add to bag": WhatsApp order, delivery, returns (from settings). */
+export async function ProductTrust({ settings }: { settings: PublicSettings }) {
+  const dict = await getDictionary();
+  const t = dict.productPage;
+
+  const items = [
+    {
+      text: t.trustWhatsapp,
+      icon: <path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 12z" />,
+    },
+    {
+      text: t.trustDelivery,
+      icon: (
+        <>
+          <path d="M3 6h11v10H3z" />
+          <path d="M14 10h4l3 3v3h-7" />
+          <circle cx="7" cy="17.5" r="1.8" />
+          <circle cx="17" cy="17.5" r="1.8" />
+        </>
+      ),
+    },
+    ...(settings.returns_window_hours !== null
+      ? [
+          {
+            text: format(t.trustReturns, { hours: settings.returns_window_hours }),
+            icon: (
+              <>
+                <path d="M4 12a8 8 0 1 0 2.3-5.7" />
+                <path d="M4 4v4h4" />
+              </>
+            ),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <ul className="grid grid-cols-3 gap-8 text-center text-xs leading-[1.6] text-mauve-600">
+      {items.map((item) => (
+        <li key={item.text} className="flex flex-col items-center gap-6">
+          <TrustIcon>{item.icon}</TrustIcon>
+          {item.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Section({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
     <details open={open} className="group border-b border-border/80">
       <summary className="flex min-h-56 cursor-pointer list-none items-center justify-between gap-12 font-semibold text-plum-900 [&::-webkit-details-marker]:hidden">
         {title}
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="transition-transform group-open:rotate-180">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="text-gold-700 transition-transform group-open:rotate-180">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
@@ -84,8 +146,9 @@ export async function ProductDetails({ product, settings }: { product: ProductDe
         </p>
       )}
 
-      <div className="border-t border-border/80">
-        <Section title={t.description} open>
+      <div>
+        {/* All closed by default so the panel fits one screen; text stays in the HTML for SEO. */}
+        <Section title={t.description}>
           <p>{localize(product.description, locale)}</p>
         </Section>
         {(product.fabric || product.care) && (

@@ -44,6 +44,15 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 - A compact "How your order works" section stays before the footer (WhatsApp ≠ confirmed order).
 - Which home content the owner edits from the dashboard: to be agreed later. → Agreed in D-005.
 
+## D-007 — Logo band, product gallery and product-page branding (approved 2026-11-28)
+
+- **Logo on pages other than home:** no longer in the nav row; centered on its own velvet band under the nav, framed by gold lines with small diamonds. The mobile menu shows the gold logo at its top.
+- **Product gallery:** same on every screen — one large swipeable photo with a "n / total" counter, previous/next arrows on desktop, and all photos as thumbnails underneath (active one ringed in gold).
+- **Product page branding:** purchase panel as an ivory card with a soft gold edge; `VEERLA · <category>` Cinzel eyebrow with the feather; gold diamond dividers; three reassurance icons under "Add to bag" (WhatsApp order, delivery/pickup, returns window); reviews on a nude band with the silk wave; selected color ringed in gold.
+- Products, photos, prices, offers, stock and size charts are all managed from the dashboard (Phase 7); mocks mirror the API shape.
+- **Product cards:** tapping (or hovering) a color swatch swaps the card photo to that color, and the card opens the product in that color (`?color=`).
+- **Product view fits one screen on desktop:** main photo sized by viewport height (3:4), thumbnails in a column beside it, purchase panel capped at the viewport height (scrolls inside if needed), detail accordions closed by default. Phones keep the stacked layout.
+
 ## D-006 — Footer and store contact (approved 2026-11-23)
 
 - **Returns:** accepted within **48 hours of receiving the order** (owner). Conditions per item type still to confirm.

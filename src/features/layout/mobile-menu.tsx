@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { iconButtonClass } from "@/components/ui/icon-button";
 import { ClosePopoverOnLink } from "./close-popover-on-link";
 import { CloseIcon, MenuIcon } from "./header-icons";
+import { HeaderLogo } from "./header-logo";
 import type { NavLink } from "./nav-links";
 
 const MENU_ID = "site-menu";
@@ -12,10 +13,12 @@ type Props = {
   labels: { open: string; close: string; nav: string };
   /** Language + currency switches, shown inside the menu on small screens. */
   switches: ReactNode;
+  /** Logo link shown at the top of the menu. */
+  home: { href: string; label: string };
 };
 
 /** Mobile menu built on the native Popover API — opening/closing needs no JavaScript. */
-export function MobileMenu({ links, labels, switches }: Props) {
+export function MobileMenu({ links, labels, switches, home }: Props) {
   return (
     <>
       <button
@@ -34,18 +37,21 @@ export function MobileMenu({ links, labels, switches }: Props) {
       >
         {/* Opens from the end side, next to the menu button. */}
         <div className="flex h-full flex-col gap-24 border-s border-gold-500/40 px-24 py-20">
-          {/* Close button sits where the menu button was (end side). */}
-          <div className="flex justify-end">
-            <button
-              type="button"
-              popoverTarget={MENU_ID}
-              popoverTargetAction="hide"
-              aria-label={labels.close}
-              className={iconButtonClass("glass")}
-            >
-              <CloseIcon />
-            </button>
-          </div>
+          {/* Logo at the start, close button where the menu button was (end). */}
+          <ClosePopoverOnLink>
+            <div className="flex items-center justify-between gap-12 border-b border-gold-500/40 pb-16">
+              <HeaderLogo href={home.href} label={home.label} className="h-64 w-100" />
+              <button
+                type="button"
+                popoverTarget={MENU_ID}
+                popoverTargetAction="hide"
+                aria-label={labels.close}
+                className={iconButtonClass("glass")}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+          </ClosePopoverOnLink>
 
           <ClosePopoverOnLink>
             <nav aria-label={labels.nav}>
