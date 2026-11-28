@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Price } from "@/components/commerce/price";
 import { ProductsSection } from "@/components/commerce/products-section";
-import { ProductDetails, ProductHeader, SizeGuide } from "@/features/product/product-info";
+import { ProductDetails, ProductHeader, ProductTrust, SizeGuide } from "@/features/product/product-info";
 import {
   ProductPurchase,
   ProductPurchaseView,
@@ -78,6 +78,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     lowStockSize: t.lowStockSize,
     outOfStock: dict.product.outOfStock,
     gallery: t.gallery,
+    thumbnails: t.thumbnails,
+    previous: dict.carousel.previous,
+    next: dict.carousel.next,
     imageOf: t.imageOf,
   };
 
@@ -91,26 +94,29 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     header: <ProductHeader product={product} />,
     price: <Price price={product.price} />,
     details: <ProductDetails product={product} settings={settings} />,
+    trust: <ProductTrust settings={settings} />,
   };
 
+  const crumbSeparator = <li aria-hidden="true" className="size-4 rotate-45 bg-gold-500/70" />;
+
+  // Ivory product area → nude reviews band (silk edge) → ivory related → footer.
   return (
     <>
-    <div className="mx-auto flex w-full max-w-1360 flex-col gap-56 px-16 pt-20 pb-64 md:px-32 md:pt-28">
-      <div className="flex flex-col gap-20">
+      <div className="mx-auto flex w-full max-w-1360 flex-col gap-20 px-16 pt-20 pb-72 md:px-32 md:pt-28">
         <nav aria-label={t.breadcrumb}>
-          <ol className="flex flex-wrap items-center gap-8 text-sm text-mauve-600">
+          <ol className="flex flex-wrap items-center gap-10 text-sm text-mauve-600">
             <li>
               <Link href={`/${locale}`} className="hover:text-plum-700">
                 {t.home}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
+            {crumbSeparator}
             <li>
               <Link href={`/${locale}/products`} className="hover:text-plum-700">
                 {dict.nav.products}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
+            {crumbSeparator}
             <li aria-current="page" className="font-semibold text-plum-900">
               {name}
             </li>
@@ -125,18 +131,16 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       </div>
 
       <ProductReviews product={product} reviews={reviews} />
-    </div>
 
-    {related.length > 0 && (
-      <ProductsSection
-        id="related"
-        eyebrow="YOU MAY ALSO LIKE"
-        title={t.related}
-        products={related}
-        layout="carousel"
-        tone="nude"
-      />
-    )}
+      {related.length > 0 && (
+        <ProductsSection
+          id="related"
+          eyebrow="YOU MAY ALSO LIKE"
+          title={t.related}
+          products={related}
+          layout="carousel"
+        />
+      )}
     </>
   );
 }
