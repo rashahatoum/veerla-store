@@ -198,7 +198,8 @@ Public endpoints never expose raw stock counts. Return `availability: in_stock |
 - **Aspect ratio 3:4 (portrait)**, recommended upload ≥ 1500×2000 px. Reject < 900×1200.
 - Store original dimensions (`width`, `height`) — Next.js `<Image>` needs them to avoid layout shift.
 - Images are attached to **product + color**; a gallery is ordered by `sort_order`, first image = main.
-- **[CONFIRMED 2026-11-28]** Owner photo spec: 1500×2000 px (3:4), WebP/JPG, 3–6 photos per color in this order: full look (main) → close details (neckline, pockets, waistband) → full-length pants. Same background and light per color. The frontend mocks mirror this as `public/assets/imgs/products/<product-slug>/<color-slug>-NN.webp`; Laravel may store files however it likes as long as the API returns the ordered gallery per color with `width`, `height` and `alt{ar,en}`.
+- **[CONFIRMED 2026-11-28]** Owner photo spec: 1500×2000 px (3:4), WebP/JPG, 3–6 photos per color in this order: full look (main) → close details (neckline, pockets, waistband) → full-length pants. Same background and light per color. **The photo must fill the whole 3:4 frame — no padding bars added to reach the size** (seen in the 2026-11-28 batch). The admin upload should warn when an image is not 3:4 or has flat bands on its edges, and offer a crop.
+- **[CONFIRMED 2026-11-28] Unified background for whole-body shots:** fronts, backs and full-length pants are shown on the brand's flat nude `#F3E4D8` with a soft floor shadow; close-up detail photos keep their natural background. Background removal was done offline for the current mocks (local ONNX model); for future uploads either the owner supplies photos already on this background, or the admin offers an optional "remove background" step (to be agreed with the backend developer — it is heavy to run on the server and needs a manual review step, because light garments on a light background can lose edges). The frontend mocks mirror this as `public/assets/imgs/products/<product-slug>/<color-slug>-NN.webp`; Laravel may store files however it likes as long as the API returns the ordered gallery per color with `width`, `height` and `alt{ar,en}`.
 - Serve from a stable public URL (local `storage` + CDN or S3-compatible). Next.js handles responsive resizing on delivery; Laravel only stores the converted original.
 
 ## 8. Cache invalidation [PROPOSED]
@@ -269,6 +270,7 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | Whole-body product photos on a unified nude background (#F3E4D8) with a floor shadow; close-ups keep their own background. Optional admin background-removal step to discuss. |
 | 2026-11-28 | Photo spec confirmed with real owner photos (§7): 1500×2000, 3–6 per color, ordered full look → details → full-length. |
 | 2026-11-28 | Product detail response specified (`ProductDetail`: gallery per color, variants with availability, size chart in cm, fit note, rating summary). Revalidation tags used by the storefront: `products`, `product:{slug}`, `reviews`. Returns policy details deferred by the owner. |
 | 2026-11-23 | Returns: 48 hours from receipt (`returns_window_hours`). `GET /settings/public` now specified (WhatsApp number, social links, enabled payment/fulfillment methods, returns window) with the `settings` revalidation tag; admin settings gain social links + returns window. |

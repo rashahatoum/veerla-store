@@ -25,6 +25,16 @@ Last updated: 2026-11-23
 
 - Real photos (2026-11-28): `crossover-hood-set` (navy 4, beige 5) and new `rose-set` (rose pink 5, white & gold 5), 1500×2000 WebP, organised as `public/assets/imgs/products/<product-slug>/<color-slug>-NN.<ext>`; old collages moved to the same layout. Color switching verified (URL, gallery, per-color stock). On desktop an odd-sized gallery lets the main photo span both columns.
 
+- D-007 (2026-11-28): logo band under the nav on store pages, logo at the top of the mobile menu, single-photo gallery with arrows + thumbnails on all screens, branded purchase panel (gold eyebrow, dividers, trust row), reviews on a nude band with the silk wave.
+
+- New product `royal-collar-set` (black & gold 5 photos, brown & gold 7). The owner's files had padding bars; they were normalised to full-frame 1500×2000 (bands trimmed + centre crop; the three very narrow/wide ones — brown 01, 06, 07 — placed over a blurred copy of themselves). Originals kept outside the repo; better re-exports requested from the owner.
+- Fix: product grid items get `min-w-0`, so a long thumbnail strip (7 photos) no longer widens the page on phones.
+
+- Catalog mocks: `noir-gilded-set` removed (owner deleted its photo); new `wave-hood-set` (beige & burgundy, sky blue & white, 6 photos each). Its source photos had stretched/flat padding; cleaned to full-frame 3:4 with hand-picked crop boxes (narrow full-look/back shots over a blurred copy). Originals kept outside the repo.
+- Product cards: color swatches swap the photo and the link (`ProductCardColors` client island). Desktop product view fits one screen (gallery by viewport height + vertical thumbnails, panel max 100svh).
+
+- Unified photo background (owner choice: nude `#F3E4D8`): 13 whole-body shots re-composed on it with a floor shadow via local background removal (`@imgly/background-removal-node`, installed only in the scratchpad, not a project dependency). 5 attempts rejected for artefacts (royal black-gold-05, wave beige-burgundy-05/06, sky-blue-white-05/06) and kept as before; close-ups and the two old collages untouched. Known minor flaw: wave beige-burgundy-01 right shoe partly lost.
+
 ## Next steps
 1. Owner review of the product page; owner to send the real size chart (and photos for the remaining products).
 2. Phase 4: cart + checkout + WhatsApp handoff.
