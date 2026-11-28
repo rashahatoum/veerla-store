@@ -22,7 +22,7 @@ export const placeholderReviews: Review[] = [
     customer_display_name: "Sample B.",
     rating: 5,
     body: "نص تجريبي: التغليف حلو والتوصيل كان سريع.",
-    product: productRef(1),
+    product: productRef(6),
     created_at: "2026-11-12",
   },
   {

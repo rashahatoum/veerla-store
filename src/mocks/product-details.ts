@@ -50,15 +50,6 @@ const care: Localized = {
 };
 
 const extras: Record<number, Extra> = {
-  1: {
-    description: {
-      ar: "طقم بيت أسود بهودي وبنطلون واسع، مزيّن بخطوط ذهبية ناعمة. أناقة هادية للسهرات بالبيت.",
-      en: "A black hoodie and wide-leg pants set with fine gold piping — quiet elegance for evenings at home.",
-    },
-    fabric: { ar: "قطن مخلوط بوبر ناعم من جوّا.", en: "Cotton blend, brushed soft inside." },
-    care,
-    fit_note: null,
-  },
   2: {
     description: {
       ar: "طقم كريمي مطرّز بغزال وأشجار شتوية، مع حواف خمرية. دفا الشتا بلمسة احتفالية.",
@@ -101,6 +92,26 @@ const extras: Record<number, Extra> = {
     care,
     fit_note: null,
     stock: { "rose-pink": { S: "low_stock" }, "white-gold": { XL: "out_of_stock" } },
+  },
+  6: {
+    description: {
+      ar: "طقم جاكيت بياقة ملكية عالية وسحاب ذهبي، مع خطوط ذهبية على الأكمام وبنطلون واسع. فخامة هادية لإطلالة بيت أنيقة.",
+      en: "A royal stand-collar jacket with a gold zip and gold piping on the sleeves, paired with wide-leg pants — quiet luxury at home.",
+    },
+    fabric: { ar: "قطن ناعم مبطّن بوبر من جوّا.", en: "Soft cotton, brushed inside." },
+    care,
+    fit_note: null,
+    stock: { "black-gold": { M: "low_stock" }, "brown-gold": { S: "out_of_stock" } },
+  },
+  7: {
+    description: {
+      ar: "طقم هودي ببطانة ملوّنة للقبعة وخطوط متموجة على الأكمام والبنطلون، مع بنطلون واسع من تحت. دفا ولمسة مرحة لكل يوم.",
+      en: "A hoodie with a contrast-lined hood and wavy piping on the sleeves and flared pants — warm, with a playful touch.",
+    },
+    fabric: { ar: "فليس ناعم ودافي.", en: "Soft, warm fleece." },
+    care,
+    fit_note: null,
+    stock: { "sky-blue-white": { XL: "low_stock" } },
   },
 };
 

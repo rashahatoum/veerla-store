@@ -43,6 +43,10 @@ const colors = {
   beige: { id: 5, slug: "beige", name: { ar: "بيج", en: "Beige" }, hex: "#C9AE90" },
   rosePink: { id: 6, slug: "rose-pink", name: { ar: "وردي", en: "Rose pink" }, hex: "#D27A8C" },
   whiteGold: { id: 7, slug: "white-gold", name: { ar: "أبيض بذهبي", en: "White & gold" }, hex: "#F4EEE3" },
+  blackGold: { id: 8, slug: "black-gold", name: { ar: "أسود بذهبي", en: "Black & gold" }, hex: "#141012" },
+  brownGold: { id: 9, slug: "brown-gold", name: { ar: "بني بذهبي", en: "Brown & gold" }, hex: "#4A2A1E" },
+  beigeBurgundy: { id: 10, slug: "beige-burgundy", name: { ar: "بيج بخمري", en: "Beige & burgundy" }, hex: "#DCC3A8" },
+  skyBlueWhite: { id: 11, slug: "sky-blue-white", name: { ar: "سماوي بأبيض", en: "Sky blue & white" }, hex: "#8DB1D8" },
 } satisfies Record<string, Color>;
 
 const loungeSets = {
@@ -77,12 +81,6 @@ const collage = (productSlug: string, colorSlug: string, alt: Localized) =>
 
 /** product id → color slug → ordered gallery. Detail pages use all of it, cards use [0]. */
 export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
-  1: {
-    black: collage("noir-gilded-set", "black", {
-      ar: "طقم هودي وبنطلون أسود بخطوط ذهبية",
-      en: "Black hoodie and wide pants set with gold piping",
-    }),
-  },
   2: {
     cream: collage("winter-deer-set", "cream", {
       ar: "طقم كريمي مطرّز بغزال وأشجار شتوية",
@@ -126,6 +124,42 @@ export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
       { alt: { ar: "البنطلون الأبيض الواسع بخطوط ذهبية بطوله الكامل", en: "The white wide-leg pants with gold piping, full length" }, role: "other" },
     ]),
   },
+  6: {
+    "black-gold": gallery("royal-collar-set", "black-gold", [
+      { alt: { ar: "طقم جاكيت أسود بياقة عالية وبنطلون واسع بخطوط ذهبية، صورة كاملة", en: "Black stand-collar jacket and wide-leg pants with gold piping, full look" } },
+      { alt: { ar: "الياقة العالية بحافة ذهبية وسحاب ذهبي", en: "Stand collar with gold edging and a gold zip" } },
+      { alt: { ar: "الخط الذهبي على كم الجاكيت الأسود", en: "Gold piping along the black jacket sleeve" } },
+      { alt: { ar: "خصر البنطلون الأسود المطاطي مع الخط الذهبي", en: "Elastic waistband of the black pants with gold piping" } },
+      { alt: { ar: "البنطلون الأسود الواسع بخط ذهبي جانبي", en: "The black wide-leg pants with a gold side stripe" }, role: "other" },
+    ]),
+    "brown-gold": gallery("royal-collar-set", "brown-gold", [
+      { alt: { ar: "طقم جاكيت بني بياقة عالية وبنطلون واسع بخطوط ذهبية، صورة كاملة", en: "Brown stand-collar jacket and wide-leg pants with gold piping, full look" } },
+      { alt: { ar: "الياقة العالية البنية بحافة ذهبية وسحاب ذهبي", en: "Brown stand collar with gold edging and a gold zip" } },
+      { alt: { ar: "جيبة منحنية بحافة ذهبية وزر ذهبي", en: "Curved pocket with gold edging and a gold button" } },
+      { alt: { ar: "خصر البنطلون البني المطاطي مع الخط الذهبي", en: "Elastic waistband of the brown pants with gold piping" } },
+      { alt: { ar: "البنطلون البني الواسع بخط ذهبي جانبي", en: "The brown wide-leg pants with a gold side stripe" }, role: "other" },
+      { alt: { ar: "الطقم البني من ورا", en: "The brown set from the back" }, role: "back" },
+      { alt: { ar: "الخط الذهبي على الكم البني", en: "Gold piping along the brown sleeve" } },
+    ]),
+  },
+  7: {
+    "beige-burgundy": gallery("wave-hood-set", "beige-burgundy", [
+      { alt: { ar: "طقم هودي بيج بخطوط خمرية متموجة وبنطلون واسع، صورة كاملة", en: "Beige hoodie and flared pants with wavy burgundy piping, full look" } },
+      { alt: { ar: "قبعة الهودي ببطانة خمرية وحبال خمرية بأطراف ذهبية", en: "Hood with burgundy lining and burgundy cords with gold tips" } },
+      { alt: { ar: "الخط الخمري المتموج على الكم والإسوارة الخمرية", en: "Wavy burgundy piping on the sleeve and burgundy cuff" } },
+      { alt: { ar: "خصر البنطلون البيج المطاطي مع الخط الخمري", en: "Elastic waistband of the beige pants with burgundy piping" } },
+      { alt: { ar: "البنطلون البيج الواسع بخط خمري متموج", en: "The beige flared pants with a wavy burgundy stripe" }, role: "other" },
+      { alt: { ar: "الطقم البيج من ورا", en: "The beige set from the back" }, role: "back" },
+    ]),
+    "sky-blue-white": gallery("wave-hood-set", "sky-blue-white", [
+      { alt: { ar: "طقم هودي سماوي بخطوط بيضا متموجة وبنطلون واسع، صورة كاملة", en: "Sky blue hoodie and flared pants with wavy white piping, full look" } },
+      { alt: { ar: "قبعة الهودي ببطانة بيضا وحبال بيضا بأطراف ذهبية", en: "Hood with white lining and white cords with gold tips" } },
+      { alt: { ar: "الخط الأبيض المتموج على الكم والإسوارة البيضا", en: "Wavy white piping on the sleeve and white cuff" } },
+      { alt: { ar: "خصر البنطلون السماوي المطاطي مع الجيبة", en: "Elastic waistband and pocket of the sky blue pants" } },
+      { alt: { ar: "البنطلون السماوي الواسع بخط أبيض متموج", en: "The sky blue flared pants with a wavy white stripe" }, role: "other" },
+      { alt: { ar: "الطقم السماوي من ورا", en: "The sky blue set from the back" }, role: "back" },
+    ]),
+  },
 };
 
 /** Card colors: each color with its main photo, in gallery order. */
@@ -134,16 +168,6 @@ function cardColors(productId: number, list: Color[]) {
 }
 
 export const mockProducts: ProductSummary[] = [
-  {
-    id: 1,
-    slug: "noir-gilded-set",
-    name: { ar: "طقم نوار المذهّب", en: "Noir Gilded Set" },
-    category: loungeSets,
-    ...offer(3200, 2600),
-    colors: cardColors(1, [colors.black]),
-    availability: "in_stock",
-    is_new: true,
-  },
   {
     id: 2,
     slug: "winter-deer-set",
@@ -181,6 +205,26 @@ export const mockProducts: ProductSummary[] = [
     category: loungeSets,
     ...regular(3400),
     colors: cardColors(5, [colors.rosePink, colors.whiteGold]),
+    availability: "in_stock",
+    is_new: true,
+  },
+  {
+    id: 6,
+    slug: "royal-collar-set",
+    name: { ar: "طقم الياقة الملكية", en: "Royal Collar Set" },
+    category: loungeSets,
+    ...regular(3600),
+    colors: cardColors(6, [colors.blackGold, colors.brownGold]),
+    availability: "in_stock",
+    is_new: true,
+  },
+  {
+    id: 7,
+    slug: "wave-hood-set",
+    name: { ar: "طقم الهودي المموّج", en: "Wave Hood Set" },
+    category: loungeSets,
+    ...offer(3400, 2800),
+    colors: cardColors(7, [colors.beigeBurgundy, colors.skyBlueWhite]),
     availability: "in_stock",
     is_new: true,
   },
