@@ -77,9 +77,6 @@ export async function SiteHeader({ showLogo = true }: Props) {
       {/* Main row */}
       <div className="relative mx-auto flex min-h-76 max-w-1360 items-center justify-between gap-20 px-16 py-6 md:px-32">
         <div className="flex items-center gap-32">
-          {showLogo && (
-            <HeaderLogo href={`/${locale}`} label={dict.brand.homeLabel} />
-          )}
           <nav aria-label={dict.nav.label} className="hidden lg:block">
             <ul className="flex gap-x-30 text-[15px] font-medium">
               {links.map((link, index) => (
@@ -98,8 +95,8 @@ export async function SiteHeader({ showLogo = true }: Props) {
           </nav>
         </div>
 
-        {/* Phones: search / wishlist / bag at the start (right in Arabic), logo in
-            the middle, menu at the end (left). Desktop: logo + nav, then actions. */}
+        {/* Phones: search / wishlist / bag at the start (right in Arabic), menu at
+            the end (left). Desktop: nav, then actions. */}
         <div className="flex items-center gap-8 max-lg:order-first">
           <div className="me-8 hidden items-center gap-8 lg:flex">{switches}</div>
           <IconLink href={`/${locale}/search`} aria-label={dict.actions.search}>
@@ -122,9 +119,32 @@ export async function SiteHeader({ showLogo = true }: Props) {
               nav: dict.nav.label,
             }}
             switches={switches}
+            home={{ href: `/${locale}`, label: dict.brand.homeLabel }}
           />
         </div>
       </div>
+
+      {/* Pages other than home: the logo sits centered on its own velvet band
+          under the nav, framed by gold lines (owner, D-007). */}
+      {showLogo && (
+        <div className="relative border-t border-gold-500/25">
+          <div className="mx-auto flex max-w-1360 items-center justify-center gap-16 px-16 py-10 md:gap-24 md:py-12">
+            <span aria-hidden="true" className="flex flex-1 items-center justify-end gap-6">
+              <span className="h-px w-full max-w-160 bg-linear-to-l from-gold-500 to-transparent rtl:bg-linear-to-r" />
+              <span className="size-5 shrink-0 rotate-45 bg-gold-500" />
+            </span>
+            <HeaderLogo
+              href={`/${locale}`}
+              label={dict.brand.homeLabel}
+              className="h-60 w-92 md:h-72 md:w-112"
+            />
+            <span aria-hidden="true" className="flex flex-1 items-center gap-6">
+              <span className="size-5 shrink-0 rotate-45 bg-gold-500" />
+              <span className="h-px w-full max-w-160 bg-linear-to-r from-gold-500 to-transparent rtl:bg-linear-to-l" />
+            </span>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
