@@ -7,6 +7,10 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { openCartDrawer } from "@/features/cart/cart-drawer";
+import { cartActions } from "@/features/cart/cart-store";
+import { flyToBag } from "@/features/cart/fly-to-bag";
+import { SizeError } from "./size-error";
 import { cx } from "@/lib/cx";
 import type { AvailabilityMatrix } from "@/lib/domain/variants";
 
@@ -38,6 +42,8 @@ type ViewProps = {
   colors: PurchaseColor[];
   sizes: string[];
   matrix: AvailabilityMatrix;
+  /** colorSlug → sizeLabel → variant id (what goes into the bag). */
+  variantIds: Record<string, Record<string, number>>;
   initialColor: string;
   /** Keep ?color= in the URL in sync (only once search params are available). */
   syncUrl: boolean;
@@ -65,6 +71,7 @@ export function ProductPurchaseView({
   colors,
   sizes,
   matrix,
+  variantIds,
   initialColor,
   syncUrl,
   hasSizeGuide,
@@ -76,7 +83,8 @@ export function ProductPurchaseView({
 }: ViewProps) {
   const [colorSlug, setColorSlug] = useState(initialColor);
   const [size, setSize] = useState<string | null>(null);
-  const [sizeError, setSizeError] = useState(false);
+  // Number of failed "add" attempts: also remounts the warning so it shakes again.
+  const [sizeError, setSizeError] = useState(0);
   const sizeGroupRef = useRef<HTMLFieldSetElement>(null);
 
   const color = colors.find((c) => c.slug === colorSlug) ?? colors[0];
@@ -95,13 +103,18 @@ export function ProductPurchaseView({
 
   function addToBag() {
     if (!size) {
-      setSizeError(true);
+      setSizeError((count) => count + 1);
       const group = sizeGroupRef.current;
       group?.scrollIntoView({ block: "center", behavior: "smooth" });
       group?.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus({ preventScroll: true });
       return;
     }
-    // Phase 4 (cart): add the variant (color × size) to the bag here.
+    const variantId = variantIds[color.slug]?.[size];
+    if (!variantId || sizeState(size) === "out_of_stock") return;
+    cartActions.add(variantId);
+    // The photo on screen glides into the bag icon, then the bag opens.
+    const photo = document.querySelector("[data-product-gallery] li[data-active] img");
+    void flyToBag(photo).then(() => openCartDrawer({ added: true }));
   }
 
   return (
@@ -112,7 +125,7 @@ export function ProductPurchaseView({
         <Gallery key={color.slug} color={color} labels={labels} />
 
         {/* Purchase panel: ivory card with a soft gold edge (brand, D-007). */}
-        <div className="flex min-w-0 flex-col gap-18 rounded-card border border-gold-500/30 bg-card p-20 shadow-soft md:p-24 lg:sticky lg:top-24 lg:max-h-[calc(100svh-96px)] lg:overflow-y-auto lg:[scrollbar-color:var(--color-gold-500)_transparent] lg:[scrollbar-width:thin]">
+        <div className="flex min-w-0 flex-col gap-18 rounded-card border border-gold-500/30 bg-card p-20 shadow-soft md:p-24 lg:sticky lg:top-24 lg:max-h-[calc(100svh-96px)] lg:overflow-y-auto lg:[scrollbar-color:var(--color-gold-500)_transparent] lg:scrollbar-thin">
           {header}
           <GoldDivider />
 
@@ -145,7 +158,11 @@ export function ProductPurchaseView({
           </fieldset>
 
           {/* Size */}
-          <fieldset ref={sizeGroupRef} className="flex flex-col gap-12" aria-describedby={sizeError ? "size-error" : undefined}>
+          <fieldset
+            ref={sizeGroupRef}
+            aria-describedby={sizeError ? "size-error" : undefined}
+            className="flex flex-col gap-12"
+          >
             <legend className="mb-12 flex w-full items-center justify-between gap-12 text-sm text-mauve-600">
               <span>
                 {labels.size}
@@ -161,6 +178,8 @@ export function ProductPurchaseView({
                 </button>
               )}
             </legend>
+            {/* Ringed in red together with the warning after a failed "add". */}
+            <div className={cx("flex flex-col gap-12 rounded-field transition-[box-shadow,padding]", sizeError > 0 && "p-12 ring-2 ring-sale/60")}>
             <div className="flex flex-wrap gap-8">
               {sizes.map((label) => {
                 const state = sizeState(label);
@@ -175,7 +194,7 @@ export function ProductPurchaseView({
                       disabled={soldOut}
                       onChange={() => {
                         setSize(label);
-                        setSizeError(false);
+                        setSizeError(0);
                       }}
                       className="peer sr-only"
                     />
@@ -198,11 +217,8 @@ export function ProductPurchaseView({
             {size && sizeState(size) === "low_stock" && (
               <p className="text-sm font-semibold text-sale">{labels.lowStockSize}</p>
             )}
-            {sizeError && (
-              <p id="size-error" role="alert" className="text-sm font-semibold text-sale">
-                {labels.chooseSize}
-              </p>
-            )}
+            {sizeError > 0 && <SizeError key={sizeError} id="size-error" message={labels.chooseSize} />}
+            </div>
           </fieldset>
 
           <Button size="lg" onClick={addToBag} className="w-full max-lg:hidden">
@@ -216,11 +232,19 @@ export function ProductPurchaseView({
       </div>
 
       {/* Phones: price + add to bag always within reach. */}
-      <div data-sticky-buy className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-12 border-t border-border bg-card/95 px-16 py-10 shadow-lift backdrop-blur-md lg:hidden">
-        <div className="shrink-0 text-base font-bold text-plum-800">{price}</div>
-        <Button size="lg" onClick={addToBag} className="flex-1">
-          {labels.addToCart}
-        </Button>
+      <div data-sticky-buy className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-16 py-10 shadow-lift backdrop-blur-md lg:hidden">
+        {/* The warning is repeated here: on phones the size group may be off screen. */}
+        {sizeError > 0 && (
+          <p key={sizeError} aria-hidden="true" className="shake mb-8 text-center text-sm font-bold text-sale">
+            {labels.chooseSize}
+          </p>
+        )}
+        <div className="flex items-center gap-12">
+          <div className="shrink-0 text-base font-bold text-plum-800">{price}</div>
+          <Button size="lg" onClick={addToBag} className="flex-1">
+            {labels.addToCart}
+          </Button>
+        </div>
       </div>
     </>
   );
@@ -269,6 +293,7 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
         <ul
           ref={listRef}
           aria-label={labels.gallery}
+          data-product-gallery=""
           onScroll={(event) => {
             const list = event.currentTarget;
             setIndex(Math.round(Math.abs(list.scrollLeft) / list.clientWidth));
@@ -276,7 +301,7 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
           className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {color.images.map((image, i) => (
-            <li key={image.url} className="w-full shrink-0 snap-center">
+            <li key={image.url} data-active={i === index ? "" : undefined} className="w-full shrink-0 snap-center">
               <Image
                 src={image.url}
                 alt={image.alt}

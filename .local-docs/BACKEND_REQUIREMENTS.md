@@ -223,12 +223,42 @@ Saving the home content (hero, section picks, about text) sends `{ "tags": ["hom
 | GET | `/products/{slug}` | Product detail: `description`, `fabric`, `care`, `fit_note` (all `{ar,en}`, nullable except description), `colors[] {color, images[]}` (ordered gallery per color, first = main), `sizes[]`, `variants[] {id, color_id, size_id, availability}`, `size_chart {measurements[]{ar,en}, rows[]{size, values[] cm}}` (nullable), `rating {average, count}` (approved reviews, null if none), plus all `ProductSummary` fields. Shape: `ProductDetail` in `src/types/catalog.ts`. 404 when not published |
 | GET | `/products/{slug}/related?color=&size=` | Recommendations (§6) |
 | GET | `/search/suggest?q=` | Autocomplete: up to 5 products + 3 categories |
-| POST | `/cart/validate` | Body: `[{variant_id, quantity}]` → current prices, availability, line totals, problems per line |
-| POST | `/checkout-intents` | Creates a pending intent; returns `reference` + ready-to-send WhatsApp message text + WhatsApp number |
-| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `returns_window_hours` (null = no returns), pickup location, currency. Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
+| POST | `/cart/validate` | Body: `[{variant_id, quantity}]` → `ValidatedCart` (§9.1). Shape: `src/types/cart.ts` |
+| POST | `/checkout-intents` | Creates a pending intent → `CheckoutIntent` (§9.1). Rate-limited, idempotent |
+| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `delivery_fees {pickup, home_delivery, shipping}` (Price), `pickup_location {ar,en}` (nullable), `returns_window_hours` (null = no returns). Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
 | GET | `/products/{slug}/reviews?page=` | Approved reviews of a product |
 | GET | `/reviews/invite/{token}` · POST `/reviews` | Review form data for a valid invite token; submit a review (status `pending`) |
 | GET | `/storefront/home` | Home content in one call: `hero.background {url,width,height,alt}`, `offers`, `best_sellers`, `new_arrivals` (each `{enabled, products: ProductSummary[]}` already resolved and ordered), `about {enabled,title,lead,body[],closing}`. Shape: `src/types/content.ts` |
+
+### 9.1 Cart & checkout contract [PROPOSED — implemented in the frontend on mocks, 2026-12-02]
+
+The browser stores only `[{variant_id, quantity}]` (localStorage). Prices, availability, fees and totals always come from the API. Money: USD in cents, SYP in whole new pounds (already rounded per piece; line totals = unit × quantity).
+
+**`POST /cart/validate`** — body `[{variant_id, quantity}]` (max 30 lines). Response `ValidatedCart`:
+```
+{ lines: [{ variant_id, quantity, product {slug, name{ar,en}}, color (Color), size (label),
+            image (main image of that color), unit_price (Price), line_total (Price),
+            availability, problem: null | "out_of_stock" | "quantity_capped" | "not_found" }],
+  removed: [variant_id…],      // ids that no longer exist / unpublished → the browser drops them
+  subtotal: Price,             // sum of orderable lines (not out_of_stock)
+  max_quantity: 10 }           // per line [PROPOSED]
+```
+
+**`POST /checkout-intents`** — body `CheckoutIntentInput`:
+```
+{ idempotency_key (uuid, client-generated), locale ("ar"|"en"), display_currency ("USD"|"SYP"),
+  lines: [{variant_id, quantity}],
+  customer: { name, phone, city|null, address|null },
+  fulfillment_method, payment_method, notes|null }
+```
+- **Required fields [CONFIRMED 2026-12-02]:** `name` and `phone` always; `city` and `address` only for `home_delivery` and `shipping` (null for `pickup`); `notes` optional.
+- Validation (frontend mirrors it in `src/lib/domain/checkout.ts`): name ≤ 60, city ≤ 60, address ≤ 200, notes ≤ 300 chars; phone: Arabic-Indic digits converted to Latin, optional leading `+`, 8–15 digits; methods must be among the enabled ones. Strip control and bidi-override characters and collapse whitespace before storing or putting text into the WhatsApp message.
+- **Idempotency:** the same `idempotency_key` returns the same intent (double click / retry must not create two).
+- Re-validate the lines inside the request. If any line is sold out or removed → `422 { error: "cart_changed", cart: ValidatedCart }`; empty → `422 { error: "cart_empty", cart }`. No stock is reserved.
+- Delivery fee = the default fee of the chosen method (`settings.delivery_fees`); the owner may change it when confirming.
+- Response `CheckoutIntent`: `{ reference ("VR-xxxxx"), status: "pending", subtotal, delivery_fee, total, whatsapp_message, whatsapp_number }`. The message is built by the API in the shopper's language and display currency; reference format and text layout: see `buildOrderMessage` in `src/lib/domain/whatsapp-order.ts` (title, reference, items "name · color · size × qty — line total", subtotal, delivery (method, "estimate" for shipping), total, customer lines, pickup location for pickup, payment method, notes, closing line).
+
+**`GET /settings/public` additions:** `delivery_fees: { pickup: Price, home_delivery: Price, shipping: Price }` (defaults per method, SYP derived) and `pickup_location: {ar,en} | null` (market address shown at checkout and in the message).
 
 ## 10. Endpoints — Admin (auth required) [PROPOSED]
 
@@ -262,7 +292,8 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 1. **Returns/refund policy** — window: 48 hours (setting `returns_window_hours`). **Deferred by the owner (2026-11-28):** the full policy (start of the window, item conditions, non-returnable items such as underwear) will be decided once the product types are final. Keep the model flexible.
 2. **Hosting / domains** — e.g. `veerla.com` (Next.js) + `api.veerla.com` (Laravel)?
-3. **Required customer fields** at checkout (name, phone, city, address?).
+3. ~~Required customer fields~~ — answered 2026-12-02 (§9.1).
+4. **Pickup location text** — the market address to show at checkout (placeholder in the mocks).
 
 ---
 
@@ -270,6 +301,8 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 | Date | Change |
 |---|---|
+| 2026-12-02 | **Cart & checkout contract (§9.1):** `ValidatedCart` and `CheckoutIntent` shapes, required customer fields (name + phone always; city + address for delivery/shipping), validation limits, idempotency key, `cart_changed`/`cart_empty` errors, WhatsApp message layout. `GET /settings/public` gains `delivery_fees` and `pickup_location`. |
+| 2026-12-02 | Product photos carry no logo/watermark (owner). |
 | 2026-11-28 | Whole-body product photos on a unified nude background (#F3E4D8) with a floor shadow; close-ups keep their own background. Optional admin background-removal step to discuss. |
 | 2026-11-28 | Photo spec confirmed with real owner photos (§7): 1500×2000, 3–6 per color, ordered full look → details → full-length. |
 | 2026-11-28 | Product detail response specified (`ProductDetail`: gallery per color, variants with availability, size chart in cm, fit note, rating summary). Revalidation tags used by the storefront: `products`, `product:{slug}`, `reviews`. Returns policy details deferred by the owner. |

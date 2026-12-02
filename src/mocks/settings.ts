@@ -1,4 +1,5 @@
 import type { PublicSettings } from "@/types/settings";
+import { mockPrice } from "./money";
 
 /** Store's public contact details as provided by the owner (2026-11-23). */
 export const mockPublicSettings: PublicSettings = {
@@ -10,5 +11,16 @@ export const mockPublicSettings: PublicSettings = {
   },
   payment_methods: ["sham_cash", "cash_on_delivery"],
   fulfillment_methods: ["pickup", "home_delivery", "shipping"],
+  // Owner's defaults (D-003): pickup free, home delivery $1.00, shipping ~$2.50.
+  delivery_fees: {
+    pickup: mockPrice(0),
+    home_delivery: mockPrice(100),
+    shipping: mockPrice(250),
+  },
+  // PLACEHOLDER until the owner sends the market address.
+  pickup_location: {
+    ar: "محل VEERLA بالسوق (العنوان التفصيلي بيوصلك عالواتساب)",
+    en: "VEERLA shop at the market (full address sent on WhatsApp)",
+  },
   returns_window_hours: 48,
 };

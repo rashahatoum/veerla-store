@@ -31,8 +31,7 @@ src/
         products/page.tsx      # listing (searchParams: filters/sort/page)
         products/[slug]/page.tsx
         search/page.tsx
-        cart/page.tsx
-        checkout/page.tsx
+        cart/page.tsx          # bag + checkout on one page (D-008)
       (dashboard)/dashboard/   # owner dashboard (noindex), own layout
     api/revalidate/route.ts    # webhook from Laravel → revalidateTag
   i18n/
@@ -90,8 +89,9 @@ Server Components by default. Client islands only for real interactivity:
 
 | Island | Why client |
 |---|---|
-| `AddToCartForm` (size radios + qty + button) | Needs cart state |
-| `CartProvider` / `CartBadge` / `CartLines` | Cart persisted in `localStorage` (`[{variantId, qty}]` only — never prices) |
+| `ProductPurchase` (gallery, color, size, add to bag) | Selection state, writes to the bag |
+| `QuickAdd` (one per page, opened from product cards) | Size choice from a card; loads colors × sizes × variant ids on demand via a Server Action |
+| `CartBagLink` / `CartDrawer` / `CartCheckout` | Bag in `localStorage` (`[{variant_id, quantity}]` only — never prices) read through `useSyncExternalStore` (`features/cart/cart-store.ts`); no Context provider needed |
 | `SearchAutocomplete` | Debounced suggestions, keyboard navigation (falls back to GET form) |
 | `CurrencySwitch`, `LocaleSwitch` | Update cookie/attribute |
 | `SortSelect` (optional) | Auto-submit; otherwise a plain form button |
@@ -100,9 +100,9 @@ Zero-JS by design: product gallery (CSS scroll-snap + anchors), color selection 
 
 ## 7. Checkout flow [APPROVED rules]
 
-1. Cart page validates lines through a Server Action → `POST /cart/validate` (prices/stock from the API, never from the browser).
-2. Checkout form (customer info, fulfillment method, payment method — only enabled methods) → Server Action → `POST /checkout-intents`.
-3. Response contains `reference` + WhatsApp text → shopper is sent to `https://wa.me/<number>?text=...`.
+1. Cart page (and the drawer while open) validates lines through a Server Action → `POST /cart/validate` (prices/stock from the API, never from the browser). Unknown variants are dropped from the stored bag; sold-out lines block checkout.
+2. Checkout form (customer info, fulfillment method, payment method — only enabled methods) is validated in the browser with the same pure rules (`lib/domain/checkout.ts`), then `useActionState` → Server Action re-validates → `POST /checkout-intents` with a client-generated idempotency key (double submit returns the same intent).
+3. Response contains `reference` + WhatsApp text → the bag is emptied and a button opens `https://wa.me/<number>?text=...` (new tab).
 4. The intent is **pending**; nothing is sold or deducted until the owner confirms in the dashboard.
 
 ## 8. Dashboard & auth [PLANNED]

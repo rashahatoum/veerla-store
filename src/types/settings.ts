@@ -1,8 +1,13 @@
 // Public store settings (dashboard → Laravel → GET /settings/public).
 // Mirrors BACKEND_REQUIREMENTS.md §9. snake_case on purpose.
 
+import type { Localized, Price } from "./catalog";
+
 export type PaymentMethod = "sham_cash" | "cash_on_delivery";
 export type FulfillmentMethod = "pickup" | "home_delivery" | "shipping";
+
+export const PAYMENT_METHODS: readonly PaymentMethod[] = ["sham_cash", "cash_on_delivery"];
+export const FULFILLMENT_METHODS: readonly FulfillmentMethod[] = ["pickup", "home_delivery", "shipping"];
 
 export type PublicSettings = {
   /** E.164 without "+", ready for https://wa.me/<number>. */
@@ -15,6 +20,13 @@ export type PublicSettings = {
   /** Only the methods the owner has enabled, in display order. */
   payment_methods: PaymentMethod[];
   fulfillment_methods: FulfillmentMethod[];
+  /**
+   * Default delivery fee charged to the customer per method (USD source, SYP derived).
+   * The owner may change it on the confirmed order; shipping is shown as an estimate.
+   */
+  delivery_fees: Record<FulfillmentMethod, Price>;
+  /** Fixed market location for pickup; null when not configured. */
+  pickup_location: Localized | null;
   /** Return window after the customer receives the order; null = returns not accepted. */
   returns_window_hours: number | null;
 };

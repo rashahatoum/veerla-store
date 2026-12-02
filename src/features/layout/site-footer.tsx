@@ -77,7 +77,7 @@ export async function SiteFooter() {
     getPublicSettings(),
   ]);
   const t = dict.footer;
-  const shopLinks = getNavLinks(locale, dict).slice(0, 4); // products, offers, best sellers, new
+  const shopLinks = getNavLinks(locale, dict).slice(1, 5); // products, offers, best sellers, new (skips home)
   const whatsapp = whatsappUrl(settings.whatsapp_number);
 
   // Only accounts the owner has filled in (null = hidden).

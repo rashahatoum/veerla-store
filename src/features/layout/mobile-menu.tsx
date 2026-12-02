@@ -33,7 +33,7 @@ export function MobileMenu({ links, labels, switches, home }: Props) {
       <div
         id={MENU_ID}
         popover="auto"
-        className="m-0 h-dvh max-h-none w-[min(320px,86vw)] border-0 bg-plum-950 p-0 text-ivory-text inset-y-0 inset-e-0 inset-s-auto backdrop:bg-plum-950/60"
+        className="slide-panel m-0 h-dvh max-h-none w-[min(320px,86vw)] border-0 bg-plum-950 p-0 text-ivory-text inset-y-0 inset-e-0 inset-s-auto backdrop:bg-plum-950/60"
       >
         {/* Opens from the end side, next to the menu button. */}
         <div className="flex h-full flex-col gap-24 border-s border-gold-500/40 px-24 py-20">

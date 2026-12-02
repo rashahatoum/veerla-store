@@ -41,7 +41,46 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   };
 }
 
-export default async function ProductPage({ params }: PageProps<"/[lang]/products/[slug]">) {
+/**
+ * The shell stays static; everything that reads `params` streams inside
+ * Suspense so client navigations to a product are instant (Cache Components
+ * instant-navigation validation). Prerendered slugs still ship full HTML.
+ */
+export default function ProductPage({ params }: PageProps<"/[lang]/products/[slug]">) {
+  return (
+    <Suspense fallback={<ProductPageSkeleton />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+function ProductPageSkeleton() {
+  return (
+    <div aria-hidden="true" className="mx-auto w-full max-w-1360 animate-pulse px-16 pt-20 pb-72 md:px-32 md:pt-28">
+      <div className="mb-20 h-14 w-200 rounded-full bg-nude-100" />
+      <div className="grid gap-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+        <div className="aspect-3/4 w-full rounded-card bg-nude-100 lg:mx-auto lg:h-[calc(100dvh-160px)] lg:w-auto" />
+        <div className="flex flex-col gap-16 rounded-card bg-nude-100/60 p-24">
+          <div className="h-12 w-120 rounded-full bg-nude-100" />
+          <div className="h-40 w-240 rounded-full bg-nude-100" />
+          <div className="h-28 w-80 rounded-full bg-nude-100" />
+          <div className="mt-16 flex gap-10">
+            <div className="size-44 rounded-full bg-nude-100" />
+            <div className="size-44 rounded-full bg-nude-100" />
+          </div>
+          <div className="flex gap-8">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className="h-44 w-52 rounded-btn bg-nude-100" />
+            ))}
+          </div>
+          <div className="mt-8 h-52 w-full rounded-btn bg-nude-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function ProductContent({ params }: { params: PageProps<"/[lang]/products/[slug]">["params"] }) {
   const { slug } = await params;
   const [locale, dict, product, settings] = await Promise.all([
     getLocale(),
@@ -84,10 +123,20 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
     imageOf: t.imageOf,
   };
 
+  const variantIds: Record<string, Record<string, number>> = {};
+  for (const { color } of product.colors) {
+    variantIds[color.slug] = {};
+    for (const size of product.sizes) {
+      const variant = product.variants.find((v) => v.color_id === color.id && v.size_id === size.id);
+      if (variant) variantIds[color.slug][size.label] = variant.id;
+    }
+  }
+
   const purchase = {
     colors,
     sizes: product.sizes.map((size) => size.label),
     matrix,
+    variantIds,
     initialColor: colors.find((c) => c.available)?.slug ?? colors[0].slug,
     hasSizeGuide: product.size_chart !== null,
     labels,
