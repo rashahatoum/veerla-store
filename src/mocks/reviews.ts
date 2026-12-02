@@ -14,7 +14,7 @@ export const placeholderReviews: Review[] = [
     customer_display_name: "Sample A.",
     rating: 5,
     body: "نص تجريبي لرأي زبونة: القماش ناعم كتير والمقاس مزبوط.",
-    product: productRef(4),
+    product: productRef(7),
     created_at: "2026-11-10",
   },
   {
@@ -30,7 +30,7 @@ export const placeholderReviews: Review[] = [
     customer_display_name: "Sample C.",
     rating: 4,
     body: "Sample review text: warm, soft and exactly like the photos.",
-    product: productRef(2),
+    product: productRef(5),
     created_at: "2026-11-15",
   },
   {
@@ -45,8 +45,8 @@ export const placeholderReviews: Review[] = [
     id: 5,
     customer_display_name: "Sample E.",
     rating: 4,
-    body: "نص تجريبي: المخمل تقيل ودافي، بس المقاس بيجي صغير شوي.",
-    product: productRef(4),
+    body: "نص تجريبي: القماش تقيل ودافي، بس المقاس بيجي صغير شوي.",
+    product: productRef(7),
     created_at: "2026-11-20",
   },
 ];

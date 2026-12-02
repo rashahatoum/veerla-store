@@ -37,9 +37,7 @@ const regular = (usdCents: number) => ({ price: price(usdCents), compare_at_pric
 
 const colors = {
   black: { id: 1, slug: "black", name: { ar: "أسود", en: "Black" }, hex: "#111111" },
-  cream: { id: 2, slug: "cream", name: { ar: "كريمي", en: "Cream" }, hex: "#E9DCC9" },
   navy: { id: 3, slug: "navy", name: { ar: "كحلي", en: "Navy" }, hex: "#1C2340" },
-  cocoa: { id: 4, slug: "cocoa", name: { ar: "بني كاكاو", en: "Cocoa" }, hex: "#4A2318" },
   beige: { id: 5, slug: "beige", name: { ar: "بيج", en: "Beige" }, hex: "#C9AE90" },
   rosePink: { id: 6, slug: "rose-pink", name: { ar: "وردي", en: "Rose pink" }, hex: "#D27A8C" },
   whiteGold: { id: 7, slug: "white-gold", name: { ar: "أبيض بذهبي", en: "White & gold" }, hex: "#F4EEE3" },
@@ -75,24 +73,15 @@ function gallery(
   }));
 }
 
-/** Old single-collage mocks (960×1280 JPG) until the owner sends separate photos. */
-const collage = (productSlug: string, colorSlug: string, alt: Localized) =>
-  gallery(productSlug, colorSlug, [{ alt }], { ext: "jpg", width: 960, height: 1280 });
-
 /** product id → color slug → ordered gallery. Detail pages use all of it, cards use [0]. */
 export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
-  2: {
-    cream: collage("winter-deer-set", "cream", {
-      ar: "طقم كريمي مطرّز بغزال وأشجار شتوية",
-      en: "Cream set embroidered with a deer and winter trees",
-    }),
-  },
   3: {
     navy: gallery("crossover-hood-set", "navy", [
       { alt: { ar: "طقم هودي كحلي بياقة متقاطعة وبنطلون واسع، صورة كاملة", en: "Navy crossover-neck hoodie and flared pants, full look" } },
-      { alt: { ar: "تفصيل كم الهودي الكحلي والجيبة", en: "Close-up of the navy hoodie cuff and pocket" } },
+      { alt: { ar: "الياقة المتقاطعة الكحلية مع حبال مجدولة وحلقات معدنية", en: "Navy crossover neckline with braided cords and metal eyelets" } },
+      { alt: { ar: "جيبة الكنغر وكم الهودي الكحلي", en: "Kangaroo pocket and sleeve of the navy hoodie" } },
       { alt: { ar: "خصر البنطلون الكحلي المطاطي مع الجيبة", en: "Elastic waistband and pocket of the navy pants" } },
-      { alt: { ar: "جيبة الكنغر والحبال المجدولة بالهودي الكحلي", en: "Kangaroo pocket and braided cords of the navy hoodie" } },
+      { alt: { ar: "البنطلون الكحلي الواسع بطوله الكامل", en: "The navy flared pants, full length" }, role: "other" },
     ]),
     beige: gallery("crossover-hood-set", "beige", [
       { alt: { ar: "طقم هودي بيج بياقة متقاطعة وبنطلون واسع، صورة كاملة", en: "Beige crossover-neck hoodie and flared pants, full look" } },
@@ -101,12 +90,6 @@ export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
       { alt: { ar: "خصر البنطلون البيج المطاطي مع الجيبة", en: "Elastic waistband and pocket of the beige pants" } },
       { alt: { ar: "البنطلون البيج الواسع من تحت بطوله الكامل", en: "The beige flared pants, full length" }, role: "other" },
     ]),
-  },
-  4: {
-    cocoa: collage("cocoa-velvet-set", "cocoa", {
-      ar: "طقم مخمل بني بتطريز ذهبي",
-      en: "Brown velvet set with gold embroidery",
-    }),
   },
   5: {
     "rose-pink": gallery("rose-set", "rose-pink", [
@@ -128,7 +111,7 @@ export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
     "black-gold": gallery("royal-collar-set", "black-gold", [
       { alt: { ar: "طقم جاكيت أسود بياقة عالية وبنطلون واسع بخطوط ذهبية، صورة كاملة", en: "Black stand-collar jacket and wide-leg pants with gold piping, full look" } },
       { alt: { ar: "الياقة العالية بحافة ذهبية وسحاب ذهبي", en: "Stand collar with gold edging and a gold zip" } },
-      { alt: { ar: "الخط الذهبي على كم الجاكيت الأسود", en: "Gold piping along the black jacket sleeve" } },
+      { alt: { ar: "جيبة منحنية بحافة ذهبية وزر ذهبي", en: "Curved pocket with gold edging and a gold button" } },
       { alt: { ar: "خصر البنطلون الأسود المطاطي مع الخط الذهبي", en: "Elastic waistband of the black pants with gold piping" } },
       { alt: { ar: "البنطلون الأسود الواسع بخط ذهبي جانبي", en: "The black wide-leg pants with a gold side stripe" }, role: "other" },
     ]),
@@ -138,8 +121,6 @@ export const mockGalleries: Record<number, Record<string, ProductImage[]>> = {
       { alt: { ar: "جيبة منحنية بحافة ذهبية وزر ذهبي", en: "Curved pocket with gold edging and a gold button" } },
       { alt: { ar: "خصر البنطلون البني المطاطي مع الخط الذهبي", en: "Elastic waistband of the brown pants with gold piping" } },
       { alt: { ar: "البنطلون البني الواسع بخط ذهبي جانبي", en: "The brown wide-leg pants with a gold side stripe" }, role: "other" },
-      { alt: { ar: "الطقم البني من ورا", en: "The brown set from the back" }, role: "back" },
-      { alt: { ar: "الخط الذهبي على الكم البني", en: "Gold piping along the brown sleeve" } },
     ]),
   },
   7: {
@@ -169,32 +150,12 @@ function cardColors(productId: number, list: Color[]) {
 
 export const mockProducts: ProductSummary[] = [
   {
-    id: 2,
-    slug: "winter-deer-set",
-    name: { ar: "طقم غزال الشتاء", en: "Winter Deer Set" },
-    category: loungeSets,
-    ...regular(2800),
-    colors: cardColors(2, [colors.cream]),
-    availability: "low_stock",
-    is_new: true,
-  },
-  {
     id: 3,
     slug: "crossover-hood-set",
     name: { ar: "طقم الهودي المتقاطع", en: "Crossover Hood Set" },
     category: loungeSets,
     ...regular(2500),
     colors: cardColors(3, [colors.navy, colors.beige]),
-    availability: "in_stock",
-    is_new: true,
-  },
-  {
-    id: 4,
-    slug: "cocoa-velvet-set",
-    name: { ar: "طقم كاكاو المخمل المطرّز", en: "Cocoa Velvet Set" },
-    category: loungeSets,
-    ...offer(3800, 3000),
-    colors: cardColors(4, [colors.cocoa]),
     availability: "in_stock",
     is_new: true,
   },

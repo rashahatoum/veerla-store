@@ -50,16 +50,6 @@ const care: Localized = {
 };
 
 const extras: Record<number, Extra> = {
-  2: {
-    description: {
-      ar: "طقم كريمي مطرّز بغزال وأشجار شتوية، مع حواف خمرية. دفا الشتا بلمسة احتفالية.",
-      en: "A cream set embroidered with a deer and winter trees, trimmed in burgundy — winter warmth with a festive touch.",
-    },
-    fabric: { ar: "فليس ناعم ودافي.", en: "Soft, warm fleece." },
-    care,
-    fit_note: null,
-    stock: { cream: { M: "low_stock", XL: "out_of_stock" } },
-  },
   3: {
     description: {
       ar: "طقم هودي بياقة متقاطعة وحبال مجدولة بحلقات معدنية، مع بنطلون واسع من تحت. قصة مريحة ومرتبة لكل اليوم.",
@@ -69,19 +59,6 @@ const extras: Record<number, Extra> = {
     care,
     fit_note: null,
     stock: { navy: { L: "out_of_stock" }, beige: { M: "low_stock" } },
-  },
-  4: {
-    description: {
-      ar: "طقم مخمل بني بتطريز ذهبي على الأكمام والبنطلون. فخامة المخمل بأريحية البيت.",
-      en: "A brown velvet set with gold embroidery on the sleeves and pants — velvet luxury, home comfort.",
-    },
-    fabric: { ar: "مخمل ناعم.", en: "Soft velvet." },
-    care: {
-      ar: "تنظيف لطيف باليد بمي باردة، بدون عصر، ونشر على سطح مستوي.",
-      en: "Gentle hand wash in cold water, do not wring, dry flat.",
-    },
-    fit_note: { ar: "القصة بتجي صغيرة شوي — اختاري مقاس أكبر.", en: "Runs slightly small — choose one size up." },
-    stock: { cocoa: { S: "low_stock" } },
   },
   5: {
     description: {
