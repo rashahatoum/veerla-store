@@ -44,6 +44,19 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 - A compact "How your order works" section stays before the footer (WhatsApp ≠ confirmed order).
 - Which home content the owner edits from the dashboard: to be agreed later. → Agreed in D-005.
 
+## D-008 — Cart and WhatsApp checkout (approved 2026-12-02)
+
+- **Add to bag** opens a mini bag drawer from the side (the bag + "Checkout" and "Keep shopping"); the header bag icon shows the number of pieces.
+- **Bag and checkout on one page** (`/[lang]/cart`): lines with quantity/remove, customer details, delivery method (with its default fee), payment method, notes, order summary, then "Prepare my WhatsApp order".
+- **Required fields:** name and mobile always; city and full address only for home delivery and shipping; notes optional.
+- The bag is stored in the browser as variant ids + quantities only; prices and availability are re-checked by the server every time. Sold-out lines block checkout until removed.
+- **Product cards have a bag button** (owner, 2026-12-02): it opens a small window with the colors and sizes of that product (card's color preselected, sold-out sizes struck through); choosing a size and "Add to bag" adds it and opens the bag drawer. Sold-out products show no button.
+- **"Choose a size" warning is prominent:** red-tinted box with an icon, the size options ringed in red, a short shake (none with reduced motion), and the same message above the sticky add-to-bag bar on phones.
+- **The send button sits at the end of the checkout form** (after notes), large and full width, with the total right above it; the summary box shows totals only (sticky beside the form on desktop, before the form on phones).
+- **The bag is a pop-up everywhere** (owner, 2026-12-02): the header bag icon opens the bag drawer instead of navigating; tapping outside it or "Keep shopping" closes it. After adding, the product photo glides into the bag icon (≈0.7s, Web Animations API, skipped with reduced motion), then the drawer slides in. Drawer, mobile menu and quick size window animate in and out with CSS only (popover + `@starting-style`).
+- **Nav has a "Home" link first** (owner, 2026-12-02); the footer "Shop" column skips it.
+- Submitting creates a pending checkout intent (reference `VR-xxxxx`) and shows a "Send the order on WhatsApp" button with the ready message; the bag is emptied. The page states before and after that WhatsApp does not confirm the order.
+
 ## D-007 — Logo band, product gallery and product-page branding (approved 2026-11-28)
 
 - **Logo on pages other than home:** no longer in the nav row; centered on its own velvet band under the nav, framed by gold lines with small diamonds. The mobile menu shows the gold logo at its top.

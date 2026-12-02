@@ -2,15 +2,15 @@
 
 Last updated: 2026-12-02. Frontend is built first on mocks; the Laravel developer works from `BACKEND_REQUIREMENTS.md` in parallel.
 
-**Overall frontend progress: 31%** — sum of (phase weight × phase completion). Weights reflect estimated effort; the owner gets the updated figure after every step.
+**Overall frontend progress: 42%** — sum of (phase weight × phase completion). Weights reflect estimated effort; the owner gets the updated figure after every step.
 
 | # | Phase | Scope | Weight | Done | Status |
 |---|---|---|---|---|---|
 | 0 | Planning | Research, decisions, docs, backend handoff | 5% | 100% | ✅ Done |
 | 1 | Foundation + home | i18n (ar/en), theme, fonts, header/footer, currency + locale switch, types, mock repositories, full home page (D-004–D-006) | 12% | 100% | ✅ Done |
 | 2 | Catalog | ✅ listing page, sort, offers filter · ⬜ filters (category/size/color/price/availability), applied-filter chips, mobile filter sheet, pagination | 10% | 30% | 🟡 Partly |
-| 3 | Product page | ✅ gallery per color, color via URL, size options with availability, size guide, fit note, reviews, related products, sticky add-to-bag bar, real multi-photo galleries with color switching (4 products), one-screen desktop view, branded panel, card color switching (D-007) · ⬜ add-to-bag wiring (Phase 4), real size chart | 12% | 90% | ✅ Built (remaining items need Phase 4 / owner data) |
-| 4 | Cart & checkout | Cart (localStorage), validation, checkout form, fulfillment + payment methods, checkout intent, WhatsApp handoff | 12% | 0% | Next |
+| 3 | Product page | ✅ gallery per color, color via URL, size options with availability, size guide, fit note, reviews, related products, sticky add-to-bag bar, real multi-photo galleries with color switching (4 products), one-screen desktop view, branded panel, card color switching (D-007), add to bag · ⬜ real size chart (owner data) | 12% | 95% | ✅ Built |
+| 4 | Cart & checkout | ✅ bag in localStorage, header count, mini bag drawer, server re-validation, bag + checkout page, fulfillment + payment methods, checkout intent (mock, idempotent), WhatsApp message + handoff (D-008) · ⬜ live API, real pickup address | 12% | 90% | ✅ Built on mocks |
 | 5 | Search | Autocomplete, Arabic-aware matching (mock), no-results recovery | 5% | 0% | Planned |
 | 6 | Dashboard shell | Login (BFF), layout, navigation, settings (WhatsApp, social, payment methods, delivery fees, exchange rate, returns) | 6% | 0% | Planned |
 | 7 | Dashboard — website management | Products, categories, colors/sizes, variant matrix, images, stock/purchase lots, home content (hero, sections, about, reviews) | 14% | 0% | Planned |
