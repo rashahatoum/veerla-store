@@ -208,7 +208,7 @@ The storefront caches catalog data. When products, variants, prices, images, cat
 ```
 POST {NEXT_URL}/api/revalidate
 Header: X-Revalidate-Secret: <shared secret>
-Body: { "tags": ["products", "product:noir-gilded-set", "category:sets"] }
+Body: { "tags": ["products", "product:rose-set", "category:sets"] }
 ```
 Fire-and-forget (queue it); failure must not break the admin action.
 

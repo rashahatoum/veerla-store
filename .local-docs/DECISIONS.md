@@ -37,7 +37,7 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 
 ## D-004 — Home page design (approved 2026-11-20)
 
-- Home page follows `HOME_SPEC.md` + design-reference + owner screenshot notes; fonts and palette replaced accordingly (Amiri / IBM Plex Sans Arabic / Cinzel / Cormorant; plum–gold–nude tokens).
+- Home page follows `HOME_SPEC.md` + design-reference + owner screenshot notes; fonts and palette replaced accordingly (Amiri / IBM Plex Sans Arabic / Cinzel / Cormorant; plum–gold–nude tokens). *Fonts superseded by D-005.*
 - Header nav: Products · Offers · Best sellers · New arrivals · About us; actions: language, currency, search, wishlist, bag. No customer-account icon (no customer accounts).
 - Design copy that conflicts with business decisions is replaced: no "free shipping over X SAR", no installments, prices in USD/SYP only.
 - "About us" is a section on the home page (`#about`), not a separate page.
@@ -51,6 +51,8 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 - **Product page branding:** purchase panel as an ivory card with a soft gold edge; `VEERLA · <category>` Cinzel eyebrow with the feather; gold diamond dividers; three reassurance icons under "Add to bag" (WhatsApp order, delivery/pickup, returns window); reviews on a nude band with the silk wave; selected color ringed in gold.
 - Products, photos, prices, offers, stock and size charts are all managed from the dashboard (Phase 7); mocks mirror the API shape.
 - **Product cards:** tapping (or hovering) a color swatch swaps the card photo to that color, and the card opens the product in that color (`?color=`).
+- **No logo/watermark on product photos** (owner, 2026-12-02): photos stay clean; the brand shows through the site itself.
+- **Sliders stay inside the content width:** no partly visible card bleeding past the section edges (owner, 2026-12-02).
 - **Product view fits one screen on desktop:** main photo sized by viewport height (3:4), thumbnails in a column beside it, purchase panel capped at the viewport height (scrolls inside if needed), detail accordions closed by default. Phones keep the stacked layout.
 
 ## D-006 — Footer and store contact (approved 2026-11-23)
