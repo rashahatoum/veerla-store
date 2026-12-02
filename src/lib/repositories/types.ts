@@ -1,3 +1,4 @@
+import type { CartLineInput, CheckoutIntentInput, CheckoutIntentResult, ValidatedCart } from "@/types/cart";
 import type { ProductDetail, ProductListQuery, ProductSummary } from "@/types/catalog";
 import type { HomeContent, Review } from "@/types/content";
 import type { PublicSettings } from "@/types/settings";
@@ -14,6 +15,12 @@ export interface CatalogSource {
   listRelatedProducts(slug: string, limit: number): Promise<ProductSummary[]>;
   /** GET /products/{slug}/reviews (approved only) */
   listProductReviews(slug: string): Promise<Review[]>;
+}
+
+/** Cart and checkout (POST /cart/validate, POST /checkout-intents). Never cached. */
+export interface CartSource {
+  validateCart(lines: CartLineInput[]): Promise<ValidatedCart>;
+  createCheckoutIntent(input: CheckoutIntentInput): Promise<CheckoutIntentResult>;
 }
 
 /** Public store settings (GET /settings/public). */

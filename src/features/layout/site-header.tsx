@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { IconLink } from "@/components/ui/icon-button";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { BagIcon, HeartIcon, SearchIcon } from "./header-icons";
+import { CartBagLink } from "@/features/cart/cart-bag-link";
+import { CartDrawer } from "@/features/cart/cart-drawer";
+import { QuickAdd } from "@/features/cart/quick-add";
+import { HeartIcon, SearchIcon } from "./header-icons";
 import { HeaderLogo } from "./header-logo";
 import { MobileMenu } from "./mobile-menu";
 import { getNavLinks } from "./nav-links";
@@ -79,12 +82,12 @@ export async function SiteHeader({ showLogo = true }: Props) {
         <div className="flex items-center gap-32">
           <nav aria-label={dict.nav.label} className="hidden lg:block">
             <ul className="flex gap-x-30 text-[15px] font-medium">
-              {links.map((link, index) => (
+              {links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     className={`block py-12 transition-colors hover:text-gold-300 ${
-                      index === 1 ? "text-gold-300" : "text-ivory-text"
+                      link.highlight ? "text-gold-300" : "text-ivory-text"
                     }`}
                   >
                     {link.label}
@@ -105,10 +108,27 @@ export async function SiteHeader({ showLogo = true }: Props) {
           <IconLink href={`/${locale}/wishlist`} aria-label={dict.actions.wishlist}>
             <HeartIcon />
           </IconLink>
-          <IconLink href={`/${locale}/cart`} aria-label={dict.actions.cart}>
-            <BagIcon />
-          </IconLink>
+          <CartBagLink
+            labels={{ bag: dict.actions.cart, bagWithCount: dict.cart.bagWithCount, bagWithOne: dict.cart.bagWithOne }}
+          />
         </div>
+        <CartDrawer locale={locale} labels={dict.cart} sypSuffix={dict.money.sypSuffix} />
+        <QuickAdd
+          locale={locale}
+          labels={{
+            title: dict.cart.quickAddTo,
+            close: dict.cart.quickAddClose,
+            viewDetails: dict.cart.viewDetails,
+            color: dict.productPage.color,
+            size: dict.productPage.size,
+            chooseSize: dict.productPage.chooseSize,
+            addToCart: dict.productPage.addToCart,
+            lowStockSize: dict.productPage.lowStockSize,
+            outOfStock: dict.product.outOfStock,
+            loading: dict.cart.loadingSizes,
+            loadError: dict.cart.loadError,
+          }}
+        />
 
         <div className="flex lg:hidden">
           <MobileMenu

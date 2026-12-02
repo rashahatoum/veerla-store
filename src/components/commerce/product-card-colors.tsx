@@ -6,7 +6,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { loadQuickAddOptions, openQuickAdd } from "@/features/cart/quick-add";
 import { cx } from "@/lib/cx";
+
+/** Bag with a small plus: "add to bag". */
+function BagPlusIcon() {
+  return (
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 8h14l-1 12H6L5 8z" />
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+      <path d="M12 11.5v5M9.5 14h5" />
+    </svg>
+  );
+}
 
 export type CardColor = {
   slug: string;
@@ -27,9 +39,11 @@ type Props = {
   price: ReactNode;
   /** "{count} colors" for the swatch group. */
   colorsLabel: string;
+  /** Bag button → quick size window. Omitted when the product is sold out. */
+  quickAdd?: { slug: string; label: string };
 };
 
-export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips, price, colorsLabel }: Props) {
+export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips, price, colorsLabel, quickAdd }: Props) {
   const [active, setActive] = useState(0);
   const color = colors[active] ?? colors[0];
   // The first color is the default on the product page, so it needs no query.
@@ -42,6 +56,7 @@ export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips
         href={link}
         tabIndex={-1}
         aria-hidden="true"
+        data-card-photo=""
         className="relative m-8 mb-0 block overflow-hidden rounded-field bg-nude-100"
       >
         <Image
@@ -69,9 +84,10 @@ export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips
         </h3>
         <div className="mt-auto">{price}</div>
 
+        <div className="mt-2 flex items-center justify-between gap-8">
         {colors.length > 1 ? (
           // z-10 lifts the swatches above the stretched card link so taps switch the color.
-          <div role="group" aria-label={colorsLabel} className="relative z-10 mt-2 flex items-center gap-8">
+          <div role="group" aria-label={colorsLabel} className="relative z-10 flex items-center gap-8">
             {colors.map((option, index) => (
               <button
                 key={option.slug}
@@ -91,7 +107,7 @@ export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips
             ))}
           </div>
         ) : (
-          <p className="mt-2 flex items-center gap-8">
+          <p className="flex items-center gap-8">
             <span
               aria-hidden="true"
               className="block size-22 rounded-full border border-border-strong shadow-[inset_0_0_0_2px_var(--color-card)]"
@@ -100,6 +116,28 @@ export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips
             <span className="sr-only">{color.name}</span>
           </p>
         )}
+
+          {quickAdd && (
+            <button
+              type="button"
+              aria-label={quickAdd.label}
+              title={quickAdd.label}
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                // The card's photo is the one that glides into the bag after adding.
+                let card: HTMLElement | null = event.currentTarget;
+                while (card && !card.querySelector("[data-card-photo]")) card = card.parentElement;
+                openQuickAdd({ slug: quickAdd.slug, color: color.slug, name, source: card?.querySelector("[data-card-photo] img") });
+              }}
+              // Start loading the sizes before the tap lands.
+              onPointerEnter={() => void loadQuickAddOptions(quickAdd.slug).catch(() => {})}
+              onFocus={() => void loadQuickAddOptions(quickAdd.slug).catch(() => {})}
+              className="relative z-10 flex size-40 shrink-0 items-center justify-center rounded-full bg-plum-900 text-gold-300 shadow-soft ring-1 ring-gold-500/50 transition hover:-translate-y-1 hover:bg-plum-700 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700"
+            >
+              <BagPlusIcon />
+            </button>
+          )}
+        </div>
       </div>
     </>
   );

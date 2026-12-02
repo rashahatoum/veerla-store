@@ -52,6 +52,11 @@ export async function ProductCard({
         colors={colors}
         sizes={sizes}
         colorsLabel={format(dict.product.colorsCount, { count: product.colors.length })}
+        quickAdd={
+          product.availability === "out_of_stock"
+            ? undefined
+            : { slug: product.slug, label: format(dict.cart.quickAddTo, { name: localize(product.name, locale) }) }
+        }
         photoBadge={
           // Only the short discount badge sits on the photo; everything else is in the card body.
           discount > 0 && (

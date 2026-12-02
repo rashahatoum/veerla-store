@@ -1,10 +1,10 @@
 import type {
   Color,
   Localized,
-  Price,
   ProductImage,
   ProductSummary,
 } from "@/types/catalog";
+import { mockPrice } from "./money";
 
 // Mock data shaped exactly like the planned API. Prices and the exchange
 // rate are illustrative only.
@@ -12,21 +12,7 @@ import type {
 // Photos: public/assets/imgs/products/<product-slug>/<color-slug>-NN.<ext>
 // NN = position in the gallery; 01 is the main photo shown on cards.
 
-/** Mock USD→SYP rate (new Syrian pound). Owner-managed in the real system. */
-const MOCK_USD_TO_SYP = 150;
-/** Mirrors Laravel's `syp_rounding_step` setting. */
-const SYP_ROUNDING_STEP = 10;
-
-/** Simulates the API: USD price is the source, SYP is derived and rounded. */
-function price(usdCents: number): Price {
-  const syp =
-    Math.round((usdCents * MOCK_USD_TO_SYP) / 100 / SYP_ROUNDING_STEP) *
-    SYP_ROUNDING_STEP;
-  return {
-    usd: { amount: usdCents, currency: "USD" },
-    syp: { amount: syp, currency: "SYP" },
-  };
-}
+const price = mockPrice;
 
 /** Simulates an active offer: `price` = offer price, `compare_at_price` = regular price. */
 function offer(regularCents: number, offerCents: number) {
