@@ -17,9 +17,9 @@ export const mockHomeContent: HomeContent = {
       alt: { ar: "", en: "" }, // decorative
     },
   },
-  offers: { enabled: true, products: pick([7, 4]) },
-  best_sellers: { enabled: true, products: pick([2, 6, 3, 4]) },
-  new_arrivals: { enabled: true, products: pick([7, 6, 5, 3, 2, 4]) },
+  offers: { enabled: true, products: pick([7]) },
+  best_sellers: { enabled: true, products: pick([6, 3, 5, 7]) },
+  new_arrivals: { enabled: true, products: pick([7, 6, 5, 3]) },
   about: {
     enabled: true,
     image: {

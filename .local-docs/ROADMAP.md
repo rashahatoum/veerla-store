@@ -1,6 +1,6 @@
 # VEERLA — Roadmap
 
-Last updated: 2026-11-28. Frontend is built first on mocks; the Laravel developer works from `BACKEND_REQUIREMENTS.md` in parallel.
+Last updated: 2026-12-02. Frontend is built first on mocks; the Laravel developer works from `BACKEND_REQUIREMENTS.md` in parallel.
 
 **Overall frontend progress: 31%** — sum of (phase weight × phase completion). Weights reflect estimated effort; the owner gets the updated figure after every step.
 
@@ -9,7 +9,7 @@ Last updated: 2026-11-28. Frontend is built first on mocks; the Laravel develope
 | 0 | Planning | Research, decisions, docs, backend handoff | 5% | 100% | ✅ Done |
 | 1 | Foundation + home | i18n (ar/en), theme, fonts, header/footer, currency + locale switch, types, mock repositories, full home page (D-004–D-006) | 12% | 100% | ✅ Done |
 | 2 | Catalog | ✅ listing page, sort, offers filter · ⬜ filters (category/size/color/price/availability), applied-filter chips, mobile filter sheet, pagination | 10% | 30% | 🟡 Partly |
-| 3 | Product page | ✅ gallery per color, color via URL, size options with availability, size guide, fit note, reviews, related products, sticky add-to-bag bar, real multi-photo galleries with color switching (2 products) · ⬜ add-to-bag wiring (Phase 4), real size chart | 12% | 90% | 🟡 Built — owner review |
+| 3 | Product page | ✅ gallery per color, color via URL, size options with availability, size guide, fit note, reviews, related products, sticky add-to-bag bar, real multi-photo galleries with color switching (4 products), one-screen desktop view, branded panel, card color switching (D-007) · ⬜ add-to-bag wiring (Phase 4), real size chart | 12% | 90% | ✅ Built (remaining items need Phase 4 / owner data) |
 | 4 | Cart & checkout | Cart (localStorage), validation, checkout form, fulfillment + payment methods, checkout intent, WhatsApp handoff | 12% | 0% | Next |
 | 5 | Search | Autocomplete, Arabic-aware matching (mock), no-results recovery | 5% | 0% | Planned |
 | 6 | Dashboard shell | Login (BFF), layout, navigation, settings (WhatsApp, social, payment methods, delivery fees, exchange rate, returns) | 6% | 0% | Planned |
