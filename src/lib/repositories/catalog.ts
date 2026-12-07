@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { ProductDetail, ProductListQuery, ProductSummary } from "@/types/catalog";
+import type { ProductDetail, ProductListQuery, ProductSummary, SearchSuggestions } from "@/types/catalog";
 import type { Review } from "@/types/content";
 import { mockCatalogSource } from "./mock/catalog";
 import type { CatalogSource } from "./types";
@@ -15,6 +15,17 @@ export async function listProducts(
   cacheLife("hours");
   cacheTag("products");
   return source.listProducts(query);
+}
+
+/**
+ * Search panel suggestions. Cached per normalized query so repeated or
+ * equivalent queries ("بيجامة" / "بيجامه") reuse one result.
+ */
+export async function suggestProducts(q: string, limit = 5): Promise<SearchSuggestions> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products");
+  return source.suggest(q, limit);
 }
 
 /** Tags: `products` (any catalog change) + `product:{slug}` (this product). */

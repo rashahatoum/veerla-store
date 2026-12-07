@@ -44,6 +44,14 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 - A compact "How your order works" section stays before the footer (WhatsApp ≠ confirmed order).
 - Which home content the owner edits from the dashboard: to be agreed later. → Agreed in D-005.
 
+## D-009 — Search (approved 2026-12-03)
+
+- **Search panel from the header icon** (drops from the top; Esc / outside click close it). Shows popular searches (owner-picked) until the shopper types, then up to 5 matching products with photo and price, and "See all results (n)".
+- **No request per keystroke (owner):** suggestions are requested only after typing pauses for 350 ms and the query has at least 2 letters; equivalent spellings share one result, results are cached for the page view, and a newer query cancels the older request. Enter searches immediately.
+- **Product description for search (option A):** each product gets a **product type**, a **material** and **style tags** picked from owner-managed lists, plus **synonym groups** (بيجاما = بيجامات = pajamas …). The same lists will drive the catalog filters. Values in the mocks are samples until the owner sends the real ones.
+- Matching folds Arabic spellings, every word must match (e.g. "بيجامة كحلي"), and a color named in the query makes the card open on that color.
+- **Results live on the products page (option B rejected):** `/[lang]/products?q=` with a "Best match" sort, the usual filters, and a friendly no-results state (suggested searches + a few best sellers).
+
 ## D-008 — Cart and WhatsApp checkout (approved 2026-12-02)
 
 - **Add to bag** opens a mini bag drawer from the side (the bag + "Checkout" and "Keep shopping"); the header bag icon shows the number of pieces.

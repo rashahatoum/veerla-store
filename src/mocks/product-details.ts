@@ -8,6 +8,7 @@ import type {
 } from "@/types/catalog";
 import { mockGalleries, mockProducts } from "./catalog";
 import { placeholderReviews } from "./reviews";
+import { materials, productTypes, styleTags } from "./search";
 
 // Product detail mocks, built on top of the card data in ./catalog so the two
 // never disagree. Texts, measurements and stock are illustrative only.
@@ -37,6 +38,9 @@ const sampleChart: SizeChart = {
 
 type Extra = {
   description: Localized;
+  product_type: ProductDetail["product_type"];
+  material: ProductDetail["material"];
+  style_tags: ProductDetail["style_tags"];
   fabric: Localized;
   care: Localized;
   fit_note: Localized | null;
@@ -55,7 +59,11 @@ const extras: Record<number, Extra> = {
       ar: "طقم هودي بياقة متقاطعة وحبال مجدولة بحلقات معدنية، مع بنطلون واسع من تحت. قصة مريحة ومرتبة لكل اليوم.",
       en: "A crossover-neck hoodie with braided cords and metal eyelets, paired with flared pants — a relaxed, polished fit for all day.",
     },
-    fabric: { ar: "قطن ثقيل ناعم، مبطّن بوبر من جوّا.", en: "Soft heavyweight cotton, brushed inside." },
+    // SAMPLE type / material / tags until the owner confirms them.
+    product_type: productTypes.hoodieSet,
+    material: materials.turkishCotton,
+    style_tags: [styleTags.hood, styleTags.wideLeg, styleTags.winter],
+    fabric: { ar: "قطن تركي ثقيل وناعم، مبطّن بوبر من جوّا.", en: "Soft heavyweight Turkish cotton, brushed inside." },
     care,
     fit_note: null,
     stock: { navy: { L: "out_of_stock" }, beige: { M: "low_stock" } },
@@ -65,7 +73,10 @@ const extras: Record<number, Extra> = {
       ar: "طقم جاكيت بسحاب وبنطلون واسع، بخطوط منحنية بتحدد القصة وورود ناعمة على الجيوب. أنوثة ناعمة لكل يوم.",
       en: "A zip jacket and wide-leg pants with curved piping that shapes the silhouette and soft flower details on the pockets.",
     },
-    fabric: { ar: "قطن ناعم مبطّن بوبر من جوّا.", en: "Soft cotton, brushed inside." },
+    product_type: productTypes.jacketSet,
+    material: materials.turkishCotton,
+    style_tags: [styleTags.zip, styleTags.wideLeg],
+    fabric: { ar: "قطن تركي ناعم، مبطّن بوبر من جوّا.", en: "Soft Turkish cotton, brushed inside." },
     care,
     fit_note: null,
     stock: { "rose-pink": { S: "low_stock" }, "white-gold": { XL: "out_of_stock" } },
@@ -75,7 +86,10 @@ const extras: Record<number, Extra> = {
       ar: "طقم جاكيت بياقة ملكية عالية وسحاب ذهبي، مع خطوط ذهبية على الأكمام وبنطلون واسع. فخامة هادية لإطلالة بيت أنيقة.",
       en: "A royal stand-collar jacket with a gold zip and gold piping on the sleeves, paired with wide-leg pants — quiet luxury at home.",
     },
-    fabric: { ar: "قطن ناعم مبطّن بوبر من جوّا.", en: "Soft cotton, brushed inside." },
+    product_type: productTypes.jacketSet,
+    material: materials.turkishFleece,
+    style_tags: [styleTags.zip, styleTags.goldDetails, styleTags.wideLeg, styleTags.winter],
+    fabric: { ar: "فليس تركي ناعم ودافي.", en: "Soft, warm Turkish fleece." },
     care,
     fit_note: null,
     stock: { "black-gold": { M: "low_stock" }, "brown-gold": { S: "out_of_stock" } },
@@ -85,7 +99,10 @@ const extras: Record<number, Extra> = {
       ar: "طقم هودي ببطانة ملوّنة للقبعة وخطوط متموجة على الأكمام والبنطلون، مع بنطلون واسع من تحت. دفا ولمسة مرحة لكل يوم.",
       en: "A hoodie with a contrast-lined hood and wavy piping on the sleeves and flared pants — warm, with a playful touch.",
     },
-    fabric: { ar: "فليس ناعم ودافي.", en: "Soft, warm fleece." },
+    product_type: productTypes.hoodieSet,
+    material: materials.turkishFleece,
+    style_tags: [styleTags.hood, styleTags.wideLeg, styleTags.winter],
+    fabric: { ar: "فليس تركي ناعم ودافي.", en: "Soft, warm Turkish fleece." },
     care,
     fit_note: null,
     stock: { "sky-blue-white": { XL: "low_stock" } },
@@ -117,6 +134,9 @@ function toDetail(product: ProductSummary): ProductDetail {
   return {
     ...product,
     description: extra.description,
+    product_type: extra.product_type,
+    material: extra.material,
+    style_tags: extra.style_tags,
     fabric: extra.fabric,
     care: extra.care,
     fit_note: extra.fit_note,

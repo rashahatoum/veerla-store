@@ -22,5 +22,14 @@ export const mockPublicSettings: PublicSettings = {
     ar: "محل VEERLA بالسوق (العنوان التفصيلي بيوصلك عالواتساب)",
     en: "VEERLA shop at the market (full address sent on WhatsApp)",
   },
+  // SAMPLE shortcuts until the owner picks her own.
+  popular_searches: [
+    { ar: "بيجامات", en: "Pajamas" },
+    { ar: "طقم هودي", en: "Hoodie set" },
+    { ar: "فليس تركي", en: "Turkish fleece" },
+    { ar: "قطن تركي", en: "Turkish cotton" },
+    { ar: "كحلي", en: "Navy" },
+    { ar: "وردي", en: "Pink" },
+  ],
   returns_window_hours: 48,
 };

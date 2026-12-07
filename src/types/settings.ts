@@ -27,6 +27,8 @@ export type PublicSettings = {
   delivery_fees: Record<FulfillmentMethod, Price>;
   /** Fixed market location for pickup; null when not configured. */
   pickup_location: Localized | null;
+  /** Owner-picked search shortcuts shown in the search panel and on "no results". */
+  popular_searches: Localized[];
   /** Return window after the customer receives the order; null = returns not accepted. */
   returns_window_hours: number | null;
 };
