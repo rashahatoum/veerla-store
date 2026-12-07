@@ -50,6 +50,8 @@ export async function ProductCard({
         href={`/${locale}/products/${product.slug}`}
         name={localize(product.name, locale)}
         colors={colors}
+        // Search results open on the color named in the query ("بيجامة كحلي").
+        initialColor={Math.max(0, colors.findIndex((color) => color.slug === product.matched_color))}
         sizes={sizes}
         colorsLabel={format(dict.product.colorsCount, { count: product.colors.length })}
         quickAdd={

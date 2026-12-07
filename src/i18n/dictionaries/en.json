@@ -31,6 +31,23 @@
     "cart": "Bag",
     "viewAll": "View all"
   },
+  "search": {
+    "title": "Search the store",
+    "open": "Open search",
+    "close": "Close search",
+    "clear": "Clear",
+    "submit": "Search",
+    "placeholder": "Type, color or fabric… e.g. navy pajamas",
+    "hint": "Search by name, type, color or fabric.",
+    "searching": "Searching…",
+    "noResults": "Nothing found for “{query}”",
+    "noResultsHint": "Try a shorter word, or pick one of these:",
+    "popular": "Popular searches",
+    "seeAll": "See all results ({count})",
+    "resultsCount": "{count} results",
+    "oneResult": "1 result",
+    "loadError": "We couldn't load suggestions right now — press Enter to see the results page."
+  },
   "switches": {
     "currencyLabel": "Currency",
     "usd": "$",
@@ -86,7 +103,14 @@
       "price_asc": "Price: low to high",
       "price_desc": "Price: high to low"
     },
-    "empty": "No products here right now — check back soon."
+    "empty": "No products here right now — check back soon.",
+    "searchTitle": "Results for “{query}”",
+    "relevance": "Best match",
+    "clearSearch": "Clear search",
+    "noResults": "Nothing found for “{query}”",
+    "noResultsHint": "Check the spelling or try another word, like the piece's type, color or fabric.",
+    "tryThese": "Try:",
+    "maybeYouLike": "You may like"
   },
   "productPage": {
     "breadcrumb": "Breadcrumb",

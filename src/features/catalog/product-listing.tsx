@@ -2,7 +2,10 @@ import Link from "next/link";
 import { ProductCard } from "@/components/commerce/product-card";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { cx } from "@/lib/cx";
+import { localize } from "@/lib/domain/localize";
+import { isSearchable, SEARCH_MAX_LENGTH } from "@/lib/domain/search";
 import { listProducts } from "@/lib/repositories/catalog";
+import { getPublicSettings } from "@/lib/repositories/settings";
 import { PRODUCT_SORTS, type ProductListQuery, type ProductSort } from "@/types/catalog";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -11,11 +14,17 @@ function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-/** Unknown values fall back to defaults, so hand-edited URLs never break the page. */
-function parseQuery(params: Awaited<SearchParams>): Required<Pick<ProductListQuery, "sort">> & ProductListQuery {
+/**
+ * Unknown values fall back to defaults, so hand-edited URLs never break the page.
+ * With a search query and no explicit sort, results keep the relevance order.
+ */
+function parseQuery(params: Awaited<SearchParams>): ProductListQuery {
   const sort = first(params.sort);
+  const raw = first(params.q)?.slice(0, SEARCH_MAX_LENGTH).trim() ?? "";
+  const q = isSearchable(raw) ? raw : undefined;
   return {
-    sort: PRODUCT_SORTS.includes(sort as ProductSort) ? (sort as ProductSort) : "newest",
+    q,
+    sort: PRODUCT_SORTS.includes(sort as ProductSort) ? (sort as ProductSort) : q ? undefined : "newest",
     tag: first(params.tag) === "offers" ? "offers" : undefined,
   };
 }
@@ -33,25 +42,39 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
   const query = parseQuery(params);
   const products = await listProducts(query);
   const t = dict.products;
+  const q = query.q;
 
+  // q is kept on every filter/sort link; sort is omitted when it is the default.
   const href = (next: ProductListQuery) => {
     const search = new URLSearchParams();
+    if (q) search.set("q", q);
     if (next.tag) search.set("tag", next.tag);
-    if (next.sort && next.sort !== "newest") search.set("sort", next.sort);
+    if (next.sort && !(next.sort === "newest" && !q)) search.set("sort", next.sort);
     const qs = search.toString();
     return `/${locale}/products${qs ? `?${qs}` : ""}`;
   };
+
+  const eyebrow = q ? "SEARCH" : query.tag === "offers" ? "SPECIAL OFFERS" : "THE COLLECTION";
+  const title = q ? format(t.searchTitle, { query: q }) : query.tag === "offers" ? t.offersTitle : t.title;
 
   return (
     <div className="mx-auto w-full max-w-1360 px-16 pt-40 pb-80 md:px-32 md:pt-56">
       <header className="mb-28 flex flex-col gap-6">
         <p dir="ltr" className="font-label text-xs tracking-[0.3em] text-gold-700 rtl:text-end">
-          {query.tag === "offers" ? "SPECIAL OFFERS" : "THE COLLECTION"}
+          {eyebrow}
         </p>
-        <h1 className="text-[clamp(30px,3.4vw,46px)] leading-[1.35] text-plum-900">
-          {query.tag === "offers" ? t.offersTitle : t.title}
-        </h1>
-        <p className="text-sm text-mauve-600">{format(t.count, { count: products.length })}</p>
+        <h1 className="text-[clamp(30px,3.4vw,46px)] leading-[1.35] break-words text-plum-900">{title}</h1>
+        <p className="flex flex-wrap items-center gap-x-16 gap-y-4 text-sm text-mauve-600">
+          {format(t.count, { count: products.length })}
+          {q && (
+            <Link
+              href={`/${locale}/products${query.tag ? `?tag=${query.tag}` : ""}`}
+              className="font-semibold text-plum-700 underline underline-offset-4 hover:text-gold-700"
+            >
+              {t.clearSearch}
+            </Link>
+          )}
+        </p>
       </header>
 
       {/* Filters + sort as plain links: work without JS and are shareable URLs. */}
@@ -75,6 +98,15 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
 
         <nav aria-label={t.sortLabel} className="-mx-16 flex items-center gap-8 overflow-x-auto px-16 pb-2 scrollbar-none md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
           <span className="shrink-0 text-sm text-mauve-600">{t.sortLabel}:</span>
+          {q && (
+            <Link
+              href={href({ tag: query.tag })}
+              aria-current={!query.sort ? "page" : undefined}
+              className={cx(chip, !query.sort ? chipActive : chipIdle)}
+            >
+              {t.relevance}
+            </Link>
+          )}
           {PRODUCT_SORTS.map((sort) => (
             <Link
               key={sort}
@@ -91,13 +123,64 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
       {products.length > 0 ? (
         <ul className={GRID}>
           {products.map((product) => (
-            <li key={product.id}>
+            // The matched color is part of the key so a new search resets the card's color.
+            <li key={`${product.id}-${product.matched_color ?? ""}`}>
               <ProductCard product={product} sizes={CARD_SIZES} />
             </li>
           ))}
         </ul>
+      ) : q ? (
+        <NoResults query={q} />
       ) : (
         <p className="rounded-card bg-nude-100 px-24 py-56 text-center text-mauve-600">{t.empty}</p>
+      )}
+    </div>
+  );
+}
+
+/** No-results recovery: popular searches + a few best sellers, never a dead end. */
+async function NoResults({ query }: { query: string }) {
+  const [locale, dict, settings, suggestions] = await Promise.all([
+    getLocale(),
+    getDictionary(),
+    getPublicSettings(),
+    listProducts({ sort: "best_selling", limit: 4 }),
+  ]);
+  const t = dict.products;
+
+  return (
+    <div className="flex flex-col gap-40">
+      <div className="flex flex-col items-center gap-14 rounded-card bg-nude-100 px-24 py-40 text-center">
+        <p className="text-xl font-semibold text-plum-900">{format(t.noResults, { query })}</p>
+        <p className="max-w-480 text-sm text-mauve-600">{t.noResultsHint}</p>
+        {settings.popular_searches.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            <span className="text-sm text-mauve-600">{t.tryThese}</span>
+            {settings.popular_searches.map((term) => {
+              const label = localize(term, locale);
+              return (
+                <Link key={label} href={`/${locale}/products?q=${encodeURIComponent(label)}`} className={cx(chip, chipIdle)}>
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {suggestions.length > 0 && (
+        <section aria-labelledby="no-results-more" className="flex flex-col gap-20">
+          <h2 id="no-results-more" className="text-2xl text-plum-900">
+            {t.maybeYouLike}
+          </h2>
+          <ul className={GRID}>
+            {suggestions.map((product) => (
+              <li key={product.id}>
+                <ProductCard product={product} sizes={CARD_SIZES} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

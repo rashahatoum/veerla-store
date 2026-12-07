@@ -1,5 +1,5 @@
 import type { CartLineInput, CheckoutIntentInput, CheckoutIntentResult, ValidatedCart } from "@/types/cart";
-import type { ProductDetail, ProductListQuery, ProductSummary } from "@/types/catalog";
+import type { ProductDetail, ProductListQuery, ProductSummary, SearchSuggestions } from "@/types/catalog";
 import type { HomeContent, Review } from "@/types/content";
 import type { PublicSettings } from "@/types/settings";
 
@@ -9,6 +9,8 @@ import type { PublicSettings } from "@/types/settings";
  */
 export interface CatalogSource {
   listProducts(query: ProductListQuery): Promise<ProductSummary[]>;
+  /** GET /search/suggest?q= — best `limit` matches + total count. */
+  suggest(q: string, limit: number): Promise<SearchSuggestions>;
   /** null when the slug does not exist or the product is not published. */
   getProduct(slug: string): Promise<ProductDetail | null>;
   /** GET /products/{slug}/related */

@@ -249,7 +249,8 @@
    the quick size window rises and fades; their backdrops fade. `display` and
    `overlay` transition with allow-discrete so closing animates too. */
 .slide-panel,
-.pop-panel {
+.pop-panel,
+.drop-panel {
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.3s ease,
@@ -257,7 +258,8 @@
     display 0.45s allow-discrete;
 }
 .slide-panel::backdrop,
-.pop-panel::backdrop {
+.pop-panel::backdrop,
+.drop-panel::backdrop {
   transition:
     opacity 0.35s ease,
     overlay 0.45s allow-discrete,
@@ -266,22 +268,29 @@
 .slide-panel:not(:popover-open) { transform: translateX(100%); }
 [dir="rtl"] .slide-panel:not(:popover-open) { transform: translateX(-100%); }
 .pop-panel:not(:popover-open) { transform: translateY(32px); opacity: 0; }
+/* Search panel drops down from the top edge. */
+.drop-panel:not(:popover-open) { transform: translateY(-24px); opacity: 0; }
 .slide-panel:not(:popover-open)::backdrop,
-.pop-panel:not(:popover-open)::backdrop { opacity: 0; }
+.pop-panel:not(:popover-open)::backdrop,
+.drop-panel:not(:popover-open)::backdrop { opacity: 0; }
 @starting-style {
   .slide-panel:popover-open { transform: translateX(100%); }
   [dir="rtl"] .slide-panel:popover-open { transform: translateX(-100%); }
   .pop-panel:popover-open { transform: translateY(32px); opacity: 0; }
+  .drop-panel:popover-open { transform: translateY(-24px); opacity: 0; }
   .slide-panel:popover-open::backdrop,
-  .pop-panel:popover-open::backdrop { opacity: 0; }
+  .pop-panel:popover-open::backdrop,
+  .drop-panel:popover-open::backdrop { opacity: 0; }
 }
 
 /* Mandatory: reduced motion shows the final state immediately. */
 @media (prefers-reduced-motion: reduce) {
   .slide-panel,
   .pop-panel,
+  .drop-panel,
   .slide-panel::backdrop,
-  .pop-panel::backdrop {
+  .pop-panel::backdrop,
+  .drop-panel::backdrop {
     transition: none;
   }
   .shake,

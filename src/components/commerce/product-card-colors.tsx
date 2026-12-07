@@ -31,6 +31,8 @@ type Props = {
   href: string;
   name: string;
   colors: CardColor[];
+  /** Index of the color shown first (search results: the matched color). */
+  initialColor?: number;
   sizes: string;
   /** Overlay on the photo (discount badge). */
   photoBadge: ReactNode;
@@ -43,8 +45,8 @@ type Props = {
   quickAdd?: { slug: string; label: string };
 };
 
-export function ProductCardColors({ href, name, colors, sizes, photoBadge, chips, price, colorsLabel, quickAdd }: Props) {
-  const [active, setActive] = useState(0);
+export function ProductCardColors({ href, name, colors, initialColor = 0, sizes, photoBadge, chips, price, colorsLabel, quickAdd }: Props) {
+  const [active, setActive] = useState(initialColor);
   const color = colors[active] ?? colors[0];
   // The first color is the default on the product page, so it needs no query.
   const link = active === 0 ? href : `${href}?color=${color.slug}`;

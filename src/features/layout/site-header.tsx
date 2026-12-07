@@ -5,7 +5,10 @@ import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { CartBagLink } from "@/features/cart/cart-bag-link";
 import { CartDrawer } from "@/features/cart/cart-drawer";
 import { QuickAdd } from "@/features/cart/quick-add";
-import { HeartIcon, SearchIcon } from "./header-icons";
+import { SearchButton, SearchPanel } from "@/features/search/search-panel";
+import { localize } from "@/lib/domain/localize";
+import { getPublicSettings } from "@/lib/repositories/settings";
+import { HeartIcon } from "./header-icons";
 import { HeaderLogo } from "./header-logo";
 import { MobileMenu } from "./mobile-menu";
 import { getNavLinks } from "./nav-links";
@@ -17,7 +20,7 @@ type Props = {
 };
 
 export async function SiteHeader({ showLogo = true }: Props) {
-  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
+  const [locale, dict, settings] = await Promise.all([getLocale(), getDictionary(), getPublicSettings()]);
   const links = getNavLinks(locale, dict);
   const announcements = [
     dict.announcement.delivery,
@@ -102,9 +105,7 @@ export async function SiteHeader({ showLogo = true }: Props) {
             the end (left). Desktop: nav, then actions. */}
         <div className="flex items-center gap-8 max-lg:order-first">
           <div className="me-8 hidden items-center gap-8 lg:flex">{switches}</div>
-          <IconLink href={`/${locale}/search`} aria-label={dict.actions.search}>
-            <SearchIcon />
-          </IconLink>
+          <SearchButton label={dict.search.open} />
           <IconLink href={`/${locale}/wishlist`} aria-label={dict.actions.wishlist}>
             <HeartIcon />
           </IconLink>
@@ -112,6 +113,12 @@ export async function SiteHeader({ showLogo = true }: Props) {
             labels={{ bag: dict.actions.cart, bagWithCount: dict.cart.bagWithCount, bagWithOne: dict.cart.bagWithOne }}
           />
         </div>
+        <SearchPanel
+          locale={locale}
+          labels={dict.search}
+          popular={settings.popular_searches.map((term) => localize(term, locale))}
+          sypSuffix={dict.money.sypSuffix}
+        />
         <CartDrawer locale={locale} labels={dict.cart} sypSuffix={dict.money.sypSuffix} />
         <QuickAdd
           locale={locale}
