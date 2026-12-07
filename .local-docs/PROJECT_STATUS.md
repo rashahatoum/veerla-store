@@ -1,6 +1,6 @@
 # VEERLA — Project Status
 
-Last updated: 2026-12-02 · Overall frontend progress: **42%** (see `ROADMAP.md`)
+Last updated: 2026-12-03 · Overall frontend progress: **47%** (see `ROADMAP.md`)
 
 ## Done (on `main`)
 - **Foundation (Phase 1):** `/ar` (RTL, default) + `/en`, JSON dictionaries, `proxy.ts`, dual-currency display (USD default, SYP switch), typed DTOs + mock repositories behind the future API interfaces, Cache Components (static/PPR pages).
@@ -13,17 +13,20 @@ Last updated: 2026-12-02 · Overall frontend progress: **42%** (see `ROADMAP.md`
 - **Mock catalog (4 products):** crossover-hood-set, rose-set, royal-collar-set, wave-hood-set (owner's regenerated photos, 2 colors each, no logo on photos). Photos in `public/assets/imgs/products/<product>/<color>-NN.webp` (1500×2000).
 - **Sliders** stay inside the content width (no card bleeding past the edges).
 - **Cart & WhatsApp checkout (Phase 4, D-008):** bag in localStorage (`src/features/cart/cart-store.ts`, ids + quantities only), header count, mini bag drawer after "Add to bag", `/[lang]/cart` = bag + checkout form on one page, prices re-validated by a Server Action (`POST /cart/validate` mock), checkout intent via Server Action (`POST /checkout-intents` mock, idempotent) → WhatsApp button with the ready message. Product cards: bag button → quick size window (`features/cart/quick-add.tsx`, sizes via Server Action `getQuickAddOptions`). Send button at the end of the checkout form. Header bag icon opens the drawer (pop-up, light dismiss); added photos fly into the bag (`features/cart/fly-to-bag.ts`); popovers animate with CSS (`.slide-panel` / `.pop-panel` in `motion.css`). Nav starts with "Home". Pure rules in `src/lib/domain/{cart,checkout,whatsapp-order}.ts`.
+- **Search (Phase 5, D-009):** header search panel (`features/search/search-panel.tsx`) with debounced suggestions (`use-search-suggestions.ts`: 350 ms, ≥ 2 letters, abort + per-page cache) from the GET Route Handler `/api/search/suggest` (forwards to the catalog repository). Results on `/[lang]/products?q=` (relevance sort, matched-color cards, no-results recovery). Pure rules in `src/lib/domain/search.ts`; sample types/materials/tags/synonyms in `src/mocks/search.ts`, popular searches in settings.
 
 ## Next step
-To be chosen by the owner: finish Phase 2 (catalog filters) or Phase 5 (search), or start the dashboard (Phase 6).
+To be chosen by the owner: finish Phase 2 (catalog filters — can reuse the new type/material/tag lists) or start the dashboard (Phase 6).
 
 ## Waiting on the owner
 - Real size chart(s) and real prices for the mock products.
 - More products/photos when ready (offers grid currently shows one mock product).
+- Real product types, materials, style tags, search synonyms and popular searches (samples in `src/mocks/search.ts` / `src/mocks/settings.ts`).
 - Market address for pickup (placeholder text in `src/mocks/settings.ts`), returns conditions (deferred), hosting/domains — `BACKEND_REQUIREMENTS.md` §13.
 
 ## Known issues / notes
-- `/[lang]/search` and `/[lang]/wishlist` are not built yet (404).
+- `/[lang]/wishlist` is not built yet (404).
+- Search result pages (`/products?q=`) share the listing's metadata; no separate title/noindex per query yet (would need request data outside Suspense).
 - Hero "Discover gifts" links to `?category=gifts`; categories/filters are not implemented yet, so it shows all products.
 - The success screen after checkout is not kept on reload (the bag is already emptied; the WhatsApp message would need to be prepared again from a new bag).
 - Mock checkout intents live in server memory only (lost on restart) — fine until the Laravel API exists.

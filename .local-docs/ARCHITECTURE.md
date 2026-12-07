@@ -28,11 +28,11 @@ src/
       (store)/                 # storefront route group (shared header/footer layout)
         layout.tsx
         page.tsx               # home
-        products/page.tsx      # listing (searchParams: filters/sort/page)
+        products/page.tsx      # listing + search results (searchParams: q/tag/sort; D-009)
         products/[slug]/page.tsx
-        search/page.tsx
         cart/page.tsx          # bag + checkout on one page (D-008)
       (dashboard)/dashboard/   # owner dashboard (noindex), own layout
+    api/search/suggest/route.ts # GET search suggestions → catalog repository (D-009)
     api/revalidate/route.ts    # webhook from Laravel → revalidateTag
   i18n/
     config.ts                  # locales, default locale, dir per locale
@@ -92,7 +92,7 @@ Server Components by default. Client islands only for real interactivity:
 | `ProductPurchase` (gallery, color, size, add to bag) | Selection state, writes to the bag |
 | `QuickAdd` (one per page, opened from product cards) | Size choice from a card; loads colors × sizes × variant ids on demand via a Server Action |
 | `CartBagLink` / `CartDrawer` / `CartCheckout` | Bag in `localStorage` (`[{variant_id, quantity}]` only — never prices) read through `useSyncExternalStore` (`features/cart/cart-store.ts`); no Context provider needed |
-| `SearchAutocomplete` | Debounced suggestions, keyboard navigation (falls back to GET form) |
+| `SearchPanel` (header, native popover) | Debounced suggestions (`features/search/use-search-suggestions.ts`: 350 ms, ≥ 2 letters, `AbortController`, per-page cache keyed by the normalized query) from `GET /api/search/suggest` — a Route Handler, not a Server Action, because actions are POST, queued one at a time and not cacheable. The form is `next/form` GET to `/products?q=`, so Enter works without JS |
 | `CurrencySwitch`, `LocaleSwitch` | Update cookie/attribute |
 | `SortSelect` (optional) | Auto-submit; otherwise a plain form button |
 
@@ -116,7 +116,7 @@ Zero-JS by design: product gallery (CSS scroll-snap + anchors), color selection 
 
 - Tailwind v4 `@theme` tokens in `globals.css` (HOME_SPEC.md §2): plum 950–700, mauve, gold 500/300/700, nude, ivory, card, sale; radii. `--spacing: 1px`. Components never use hex values.
 - Fonts via `next/font/google` in `src/app/fonts.ts`: Aref Ruqaa (Arabic headings), Cairo (body), Cormorant Garamond (English headings, accents), Cinzel (labels); roles mapped in `@theme inline` (`font-heading`, `font-sans`, `font-label`, `font-accent`). `font-heading` switches face per language via `--font-heading-face` (`:root:lang(en)`).
-- Product listing `/[lang]/products` (`features/catalog/product-listing.tsx`): Partial Prerender — static shell, the listing reads `searchParams` (`sort`, `tag=offers`) inside `Suspense` with a same-shape skeleton; filters/sort are plain links (no client JS, shareable URLs); unknown params fall back to defaults.
+- Product listing `/[lang]/products` (`features/catalog/product-listing.tsx`): Partial Prerender — static shell, the listing reads `searchParams` (`q`, `sort`, `tag=offers`) inside `Suspense`; with `q` and no sort the relevance order is kept and cards open on `matched_color`; no results → popular searches + best sellers. Search matching rules are pure (`lib/domain/search.ts`) and mirror BACKEND_REQUIREMENTS §6 with a same-shape skeleton; filters/sort are plain links (no client JS, shareable URLs); unknown params fall back to defaults.
 - Product page `/[lang]/products/[slug]`: every slug prerendered via `generateStaticParams` (unknown slugs render on demand; missing ones call `notFound()` — with streaming that returns 200 + `noindex`). Server parts: `features/product/product-info.tsx` (header, details in native `<details>`, size guide in a native popover), `product-reviews.tsx`, related via shared `components/commerce/products-section.tsx`. The only client island is `product-purchase.tsx` (gallery with scroll-snap + arrows + thumbnails, color/size radios, add-to-bag, mobile sticky bar; the trust row, header and details are server slots); it reads `?color=` with `useSearchParams` inside `Suspense`, whose fallback is the same view with the first available color, so the prerendered HTML is complete. Variant availability logic is pure (`lib/domain/variants.ts`).
 - `ProductCard` (server) delegates the photo, name link and swatches to `ProductCardColors` (client island) so swatches can swap the photo; chips and price are server-rendered slots. Swatches sit above the stretched card link (`z-10`).
 - Public store settings: `PublicSettings` (`src/types/settings.ts`) via `getPublicSettings()` (`lib/repositories/settings.ts`, cache tag `settings`) — WhatsApp number, social links, enabled payment/fulfillment methods, returns window. Used by `SiteFooter`; display helpers in `lib/domain/contact.ts`.

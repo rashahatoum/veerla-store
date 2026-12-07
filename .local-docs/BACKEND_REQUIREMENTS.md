@@ -82,14 +82,15 @@ Column names are suggestions; relationships and rules are the requirement.
 
 ### Catalog
 - **categories** — `id, slug, name{ar,en}, parent_id (nullable), sort_order, is_active, image`.
-- **products** — `id, slug, name{ar,en}, description{ar,en}, fit_note{ar,en} (e.g. "runs small"), fabric{ar,en}, care{ar,en}, category_id, style_tags[], base_price, compare_at_price (nullable), size_chart_id (nullable), status (draft|active|archived), is_featured, created_at`.
+- **products** — `id, slug, name{ar,en}, description{ar,en}, fit_note{ar,en} (e.g. "runs small"), fabric{ar,en}, care{ar,en}, category_id, product_type_id (nullable), material_id (nullable), base_price, compare_at_price (nullable), size_chart_id (nullable), status (draft|active|archived), is_featured, created_at`.
+- **product_types**, **materials**, **style_tags** **[CONFIRMED 2026-12-03]** — owner-managed lists, each `id, slug, name{ar,en}, sort_order, is_active`; pivot `product_style_tags (product_id, style_tag_id)`. Examples: types "طقم هودي / Hoodie set", "طقم جاكيت / Jacket set"; materials "قطن تركي / Turkish cotton", "فليس تركي / Turkish fleece"; tags "شتوي / Winter", "بقبعة / Hooded". The owner picks them per product in the dashboard (no free typing), so they feed search **and** the future filters. `fabric{ar,en}` stays as the descriptive text shown on the product page.
 - **colors** — `id, name{ar,en}, hex, slug` (shared palette, e.g. "plum", "navy").
 - **product_colors** — `product_id, color_id, sort_order` — a product's available colors. **Images belong here (per product + color).**
 - **sizes** — `id, label, system (letter|numeric), sort_order`. **[CONFIRMED]** Both systems can exist at the same time (e.g. S/M/L and 38/40/42); a product uses one or both.
 - **size_charts** — per product (or reusable template): rows of measurements in cm.
 - **variants** (SKU) — `id, product_id, color_id, size_id, sku (unique), price_override (nullable), is_active`. One row per color × size. **Stock is per variant.**
 - **product_images** — `id, product_id, color_id, path, width, height, alt{ar,en}, role (main|back|detail|other), sort_order`.
-- **search_synonyms** — `term, synonyms[]` editable from the dashboard (e.g. بيجاما = بجامة = pajama).
+- **search_synonyms** — groups of interchangeable words or short phrases, editable from the dashboard: `id, terms[]` (any member finds the others, e.g. `["بيجاما","بيجامة","بيجامات","pajamas","أطقم بيت"]`, `["كحلي","نيفي","navy"]`). The sample groups used by the mocks are in `src/mocks/search.ts`.
 
 ### Offers (sale price) [CONFIRMED 2026-11-23]
 - On `products`: `offer_price (nullable, USD)`, `offer_ends_at (nullable datetime)`. An offer is **active** when `offer_price` is set, lower than `base_price`, and `offer_ends_at` is null or in the future.
@@ -170,10 +171,14 @@ Single-row settings-like table (or JSON setting) edited from the dashboard:
 
 ## 6. Search, filters & recommendations [PROPOSED]
 
-### Search
-- Maintain a normalized `search_text` per product (ar + en name, category, color names, style tags, synonyms).
-- Arabic normalization (apply to stored text **and** the query): `أ إ آ ٱ → ا`, `ة → ه`, `ى → ي`, remove tashkeel and tatweel (ـ), lowercase Latin.
-- Ranking: exact match > prefix > contains; boost in-stock products.
+### Search [CONFIRMED 2026-12-03 — implemented on mocks, reference: `src/lib/domain/search.ts`]
+- Maintain a normalized `search_text` per product built from **weighted fields** (ar + en): name ×3, product type ×3, category ×2, material ×2, each color name ×2, style tags ×1, fabric text + description ×0.5.
+- Arabic normalization (apply to stored text **and** the query): `أ إ آ ٱ → ا`, `ة → ه`, `ى → ي`, `ؤ → و`, `ئ → ي`, remove tashkeel and tatweel (ـ), Arabic-Indic digits → Latin, lowercase Latin, punctuation → space.
+- Query: max 80 characters; split into words (1-letter words dropped, max 6). Each word is expanded with its synonym group and also tried without a leading `ال` (words longer than 4 letters).
+- **Every word must match** some field (AND): "بيجامة كحلي قطن" returns only navy cotton pajamas.
+- Ranking per word: exact word 3 > word prefix 2 > inside a word 1, times the field weight; sum over words. Ties: in stock before sold out, then newest.
+- **Matched color:** when a query word matches a color name, return that color's slug as `matched_color` on the product summary (search responses only) so the card opens on that color.
+- Queries shorter than 2 letters after normalization return nothing.
 - MySQL FULLTEXT ignores tokens shorter than 3 chars → fall back to `LIKE` for short queries.
 - No external search service (Algolia/Elastic) unless the catalog grows into thousands of products.
 
@@ -220,12 +225,13 @@ Saving the home content (hero, section picks, about text) sends `{ "tags": ["hom
 |---|---|---|
 | GET | `/categories` | Category tree |
 | GET | `/products` | List + filters + sort + pagination + facets |
-| GET | `/products/{slug}` | Product detail: `description`, `fabric`, `care`, `fit_note` (all `{ar,en}`, nullable except description), `colors[] {color, images[]}` (ordered gallery per color, first = main), `sizes[]`, `variants[] {id, color_id, size_id, availability}`, `size_chart {measurements[]{ar,en}, rows[]{size, values[] cm}}` (nullable), `rating {average, count}` (approved reviews, null if none), plus all `ProductSummary` fields. Shape: `ProductDetail` in `src/types/catalog.ts`. 404 when not published |
+| GET | `/products/{slug}` | Product detail: `description`, `fabric`, `care`, `fit_note` (all `{ar,en}`, nullable except description), `product_type` and `material` (`{slug, name{ar,en}}`, nullable), `style_tags[]` (`{slug, name{ar,en}}`), `colors[] {color, images[]}` (ordered gallery per color, first = main), `sizes[]`, `variants[] {id, color_id, size_id, availability}`, `size_chart {measurements[]{ar,en}, rows[]{size, values[] cm}}` (nullable), `rating {average, count}` (approved reviews, null if none), plus all `ProductSummary` fields. Shape: `ProductDetail` in `src/types/catalog.ts`. 404 when not published |
 | GET | `/products/{slug}/related?color=&size=` | Recommendations (§6) |
-| GET | `/search/suggest?q=` | Autocomplete: up to 5 products + 3 categories |
+| GET | `/search/suggest?q=&limit=5` | Search panel: `{query, products: ProductSummary[] (best `limit`, each with `matched_color`), total}`. Shape: `SearchSuggestions` in `src/types/catalog.ts`. Called after the shopper stops typing (350 ms debounce, ≥ 2 letters); cacheable (`Cache-Control: public, max-age=60`) |
+| GET | `/products?q=` | Full search results: same as the listing; with `q` and **no** `sort`, results are ordered by relevance (§6); `sort`/`tag` still apply. Each item carries `matched_color` |
 | POST | `/cart/validate` | Body: `[{variant_id, quantity}]` → `ValidatedCart` (§9.1). Shape: `src/types/cart.ts` |
 | POST | `/checkout-intents` | Creates a pending intent → `CheckoutIntent` (§9.1). Rate-limited, idempotent |
-| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `delivery_fees {pickup, home_delivery, shipping}` (Price), `pickup_location {ar,en}` (nullable), `returns_window_hours` (null = no returns). Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
+| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `delivery_fees {pickup, home_delivery, shipping}` (Price), `pickup_location {ar,en}` (nullable), `popular_searches[] {ar,en}` (owner-picked search shortcuts shown in the search panel and on "no results"), `returns_window_hours` (null = no returns). Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
 | GET | `/products/{slug}/reviews?page=` | Approved reviews of a product |
 | GET | `/reviews/invite/{token}` · POST `/reviews` | Review form data for a valid invite token; submit a review (status `pending`) |
 | GET | `/storefront/home` | Home content in one call: `hero.background {url,width,height,alt}`, `offers`, `best_sellers`, `new_arrivals` (each `{enabled, products: ProductSummary[]}` already resolved and ordered), `about {enabled,title,lead,body[],closing}`. Shape: `src/types/content.ts` |
@@ -294,6 +300,7 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 2. **Hosting / domains** — e.g. `veerla.com` (Next.js) + `api.veerla.com` (Laravel)?
 3. ~~Required customer fields~~ — answered 2026-12-02 (§9.1).
 4. **Pickup location text** — the market address to show at checkout (placeholder in the mocks).
+5. **Real product types, materials, style tags, synonyms and popular searches** — sample values in `src/mocks/search.ts` / `src/mocks/settings.ts` until the owner provides the real lists.
 
 ---
 
@@ -301,6 +308,7 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 | Date | Change |
 |---|---|
+| 2026-12-03 | **Search (§6, §9):** owner-managed `product_types`, `materials`, `style_tags` lists (picked per product); `search_synonyms` as groups of terms; weighted search fields, AND over query words, ranking and `matched_color`; `GET /search/suggest` response `SearchSuggestions`; `GET /products?q=` relevance order; `GET /settings/public` gains `popular_searches`. `ProductDetail` gains `product_type`, `material`, `style_tags`. |
 | 2026-12-02 | **Cart & checkout contract (§9.1):** `ValidatedCart` and `CheckoutIntent` shapes, required customer fields (name + phone always; city + address for delivery/shipping), validation limits, idempotency key, `cart_changed`/`cart_empty` errors, WhatsApp message layout. `GET /settings/public` gains `delivery_fees` and `pickup_location`. |
 | 2026-12-02 | Product photos carry no logo/watermark (owner). |
 | 2026-11-28 | Whole-body product photos on a unified nude background (#F3E4D8) with a floor shadow; close-ups keep their own background. Optional admin background-removal step to discuss. |
