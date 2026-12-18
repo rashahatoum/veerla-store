@@ -33,11 +33,11 @@ export async function Price({ price, compareAt, className }: Props) {
 
   return (
     <span className={cx("inline-flex flex-wrap items-baseline gap-x-8", className)}>
-      <span className="text-sale">
+      <span className="text-brand">
         <span className="sr-only">{dict.product.nowPrice} </span>
         {amounts(price)}
       </span>
-      <s className="text-xs font-normal text-mauve-600/80">
+      <s className="text-xs font-normal text-ink-muted">
         <span className="sr-only">{dict.product.wasPrice} </span>
         {amounts(compareAt)}
       </s>

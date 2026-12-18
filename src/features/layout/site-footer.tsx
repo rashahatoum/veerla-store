@@ -1,38 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { containerClass } from "@/components/ui/container";
 import { IconLink } from "@/components/ui/icon-button";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { cx } from "@/lib/cx";
 import { formatPhone, whatsappUrl } from "@/lib/domain/contact";
 import { getPublicSettings } from "@/lib/repositories/settings";
+import { LOGO } from "./header-logo";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./header-icons";
 import { getNavLinks } from "./nav-links";
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-14">
-      <h2 className="font-sans text-sm font-bold tracking-wide text-gold-300">{title}</h2>
+      <h2 className="text-sm font-semibold text-accent-soft">{title}</h2>
       <ul className="flex flex-col gap-10 text-sm">{children}</ul>
     </div>
   );
 }
 
 const footerLink =
-  "inline-flex min-h-32 items-center text-blush-text transition-colors hover:text-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300";
+  "inline-flex min-h-32 items-center text-on-brand-muted underline-offset-4 transition-colors hover:text-on-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-brand";
 
 /** "Payment: Sham Cash · Cash on delivery" — information, not a control. */
 function InfoLine({ icon, label, children }: { icon: ReactNode; label: string; children: string[] }) {
   return (
     <div className="flex flex-wrap items-center gap-x-10 gap-y-2">
-      <dt className="flex items-center gap-10 font-semibold text-gold-300">
+      <dt className="flex items-center gap-10 font-semibold text-on-brand">
         {icon}
         {label}
       </dt>
-      <dd className="text-blush-text">
+      <dd className="text-on-brand-muted">
         {children.map((text, index) => (
           <span key={text}>
             {index > 0 && (
-              <span aria-hidden="true" className="mx-8 text-gold-500/70">
+              <span aria-hidden="true" className="mx-8 text-accent">
                 ·
               </span>
             )}
@@ -46,7 +49,7 @@ function InfoLine({ icon, label, children }: { icon: ReactNode; label: string; c
 
 function SmallIcon({ children }: { children: ReactNode }) {
   return (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       {children}
     </svg>
   );
@@ -69,7 +72,7 @@ const TruckIcon = () => (
   </SmallIcon>
 );
 
-/** Site footer (HOME_SPEC §3 #10, adapted in D-006). Contact data comes from public settings. */
+/** Site footer (D-006, restyled in D-010): one Slate band, logo + brand line, links, contact. */
 export async function SiteFooter() {
   const [locale, dict, settings] = await Promise.all([
     getLocale(),
@@ -88,33 +91,27 @@ export async function SiteFooter() {
   ].flatMap((item) => (item.href ? [{ ...item, href: item.href }] : []));
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-gold-500/45 bg-plum-950 text-ivory-text">
-      <Image
-        src="/assets/imgs/veerla/velvet.jpg"
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div aria-hidden="true" className="absolute inset-0 bg-plum-950/80" />
-
-      <div className="relative mx-auto max-w-1360 px-16 pt-56 pb-28 md:px-32 md:pt-72">
+    <footer className="mt-auto bg-brand text-on-brand">
+      {/* Hem stitch along the top edge of the footer. */}
+      <div aria-hidden="true" className={cx(containerClass, "pt-16")}>
+        <span className="stitch w-full text-on-brand/35" />
+      </div>
+      <div className={cx(containerClass, "pt-48 pb-28 md:pt-64")}>
         <div className="grid gap-40 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-48">
           {/* Brand */}
           <div className="flex flex-col items-start gap-16">
             <Link
               href={`/${locale}`}
               aria-label={dict.brand.homeLabel}
-              className="relative block h-80 w-124 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300"
+              className="relative block h-72 w-124 rounded-field focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-brand"
             >
-              <Image src="/assets/imgs/veerla/logo-gold.webp" alt="" fill sizes="124px" className="object-contain" />
+              <Image src={LOGO.src} alt="" fill sizes="124px" className="object-contain" />
             </Link>
-            <p className="max-w-360 text-sm leading-[1.9] text-blush-text">{t.about}</p>
+            <p className="max-w-360 text-sm text-on-brand-muted">{t.about}</p>
             <ul className="flex gap-8" aria-label={t.followUs}>
               {socials.map((item) => (
                 <li key={item.label}>
-                  <IconLink href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
+                  <IconLink tone="on-brand" href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
                     {item.icon}
                   </IconLink>
                 </li>
@@ -157,11 +154,11 @@ export async function SiteFooter() {
             <li>
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${footerLink} gap-8`}>
                 <WhatsAppIcon />
-                <span dir="ltr">{formatPhone(settings.whatsapp_number)}</span>
+                <span dir="ltr" className="font-numeric">{formatPhone(settings.whatsapp_number)}</span>
               </a>
             </li>
             {settings.returns_window_hours !== null && (
-              <li className="text-blush-text">
+              <li className="text-on-brand-muted">
                 {format(t.returns, { hours: settings.returns_window_hours })}
               </li>
             )}
@@ -169,7 +166,7 @@ export async function SiteFooter() {
         </div>
 
         {/* Payment (start) + fulfillment (end) as plain info lines — only what the owner enabled. */}
-        <dl className="mt-40 flex flex-col gap-10 border-t border-gold-500/20 pt-24 text-sm md:flex-row md:items-center md:justify-between">
+        <dl className="mt-40 flex flex-col gap-10 border-t border-on-brand/20 pt-24 text-sm md:flex-row md:items-center md:justify-between">
           <InfoLine icon={<WalletIcon />} label={t.paymentLabel}>
             {settings.payment_methods.map((method) => t.paymentMethods[method])}
           </InfoLine>
@@ -179,9 +176,9 @@ export async function SiteFooter() {
         </dl>
 
         {/* Copyright, centered */}
-        <p className="mt-28 border-t border-gold-500/20 pt-20 text-center text-xs text-blush-text/70">
+        <p className="mt-28 border-t border-on-brand/20 pt-20 text-center text-xs text-on-brand-muted">
           © 2026 {dict.brand.name}. {t.rights}
-          <span aria-hidden="true" className="mx-8 text-gold-500/60">
+          <span aria-hidden="true" className="mx-8 text-accent">
             ·
           </span>
           <span dir="ltr">{t.credit}</span>

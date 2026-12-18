@@ -59,7 +59,24 @@ export function ProductCardColors({ href, name, colors, initialColor = 0, sizes,
         tabIndex={-1}
         aria-hidden="true"
         data-card-photo=""
-        className="relative m-8 mb-0 block overflow-hidden rounded-field bg-nude-100"
+        // Mouse only: the photo tilts a few degrees towards the pointer and a
+        // soft light follows it (CSS vars → .tilt-photo in motion.css).
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const target = event.currentTarget;
+          const rect = target.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          target.style.setProperty("--rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
+          target.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
+          target.style.setProperty("--lx", `${(x * 100).toFixed(1)}%`);
+          target.style.setProperty("--ly", `${(y * 100).toFixed(1)}%`);
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty("--rx", "0deg");
+          event.currentTarget.style.setProperty("--ry", "0deg");
+        }}
+        className="tilt-photo relative block overflow-hidden bg-surface-sunken"
       >
         <Image
           key={color.slug}
@@ -70,16 +87,17 @@ export function ProductCardColors({ href, name, colors, initialColor = 0, sizes,
           sizes={sizes}
           className="aspect-3/4 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         />
+        <span aria-hidden="true" className="satin-light absolute inset-0 [--light-size:260px]" />
         {photoBadge}
       </Link>
 
       <div className="flex flex-1 flex-col gap-6 px-16 pt-12 pb-16">
         {chips}
-        <h3 className="text-[15px] leading-snug font-semibold">
+        <h3 className="text-[15px] leading-snug font-medium">
           {/* The stretched ::after makes the whole card clickable. */}
           <Link
             href={link}
-            className="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-plum-700 focus-visible:outline-none"
+            className="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-brand focus-visible:outline-none"
           >
             {name}
           </Link>
@@ -100,9 +118,9 @@ export function ProductCardColors({ href, name, colors, initialColor = 0, sizes,
                 onClick={() => setActive(index)}
                 onMouseEnter={() => setActive(index)}
                 className={cx(
-                  "block size-22 cursor-pointer rounded-full border border-border-strong shadow-[inset_0_0_0_2px_var(--color-card)] ring-offset-2 ring-offset-card transition",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700",
-                  index === active ? "ring-2 ring-gold-500" : "hover:ring-1 hover:ring-gold-500/60",
+                  "block size-22 cursor-pointer rounded-full border border-line-strong shadow-[inset_0_0_0_2px_var(--color-surface)] ring-offset-2 ring-offset-surface transition",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  index === active ? "ring-2 ring-brand" : "hover:ring-1 hover:ring-line-strong",
                 )}
                 style={{ backgroundColor: option.hex }}
               />
@@ -112,7 +130,7 @@ export function ProductCardColors({ href, name, colors, initialColor = 0, sizes,
           <p className="flex items-center gap-8">
             <span
               aria-hidden="true"
-              className="block size-22 rounded-full border border-border-strong shadow-[inset_0_0_0_2px_var(--color-card)]"
+              className="block size-22 rounded-full border border-line-strong shadow-[inset_0_0_0_2px_var(--color-surface)]"
               style={{ backgroundColor: color.hex }}
             />
             <span className="sr-only">{color.name}</span>
@@ -134,7 +152,7 @@ export function ProductCardColors({ href, name, colors, initialColor = 0, sizes,
               // Start loading the sizes before the tap lands.
               onPointerEnter={() => void loadQuickAddOptions(quickAdd.slug).catch(() => {})}
               onFocus={() => void loadQuickAddOptions(quickAdd.slug).catch(() => {})}
-              className="relative z-10 flex size-40 shrink-0 items-center justify-center rounded-full bg-plum-900 text-gold-300 shadow-soft ring-1 ring-gold-500/50 transition hover:-translate-y-1 hover:bg-plum-700 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700"
+              className="relative z-10 flex size-40 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand transition-colors hover:bg-brand-hover active:bg-brand-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               <BagPlusIcon />
             </button>

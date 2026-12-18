@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Feather } from "@/components/brand/feather";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 function Icon({ children }: { children: ReactNode }) {
@@ -8,71 +9,94 @@ function Icon({ children }: { children: ReactNode }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.25"
+      strokeWidth="1.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-32"
+      className="size-28"
     >
       {children}
     </svg>
   );
 }
 
+/**
+ * Four brand pillars (BRAND_GUIDELINES.md → Positioning). On tablets and up
+ * they are panels: the hovered one (the first by default) widens and turns
+ * Slate — CSS only (.value-panels in globals.css). Phones get a 2×2 grid.
+ */
 export async function BrandValues() {
   const dict = await getDictionary();
+  const t = dict.values;
 
   const values = [
-    { label: dict.values.soft, icon: <Feather className="size-32" /> },
     {
-      label: dict.values.breathable,
+      label: t.original,
+      text: t.originalText,
+      // Pencil drawing a line: in-house design
       icon: (
         <Icon>
-          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
-          <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
-          <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+          <path d="M4 20h4L19 9l-4-4L4 16z" />
+          <path d="M13.5 6.5l4 4" />
+          <path d="M14 20h6" />
         </Icon>
       ),
     },
     {
-      label: dict.values.quality,
+      label: t.materials,
+      text: t.materialsText,
+      // Folded fabric
       icon: (
         <Icon>
-          <path d="M6 3h12l4 6-10 13L2 9Z" />
-          <path d="M11 3 8 9l4 13 4-13-3-6" />
-          <path d="M2 9h20" />
+          <path d="M4 6h12a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h12" />
+          <path d="M4 6v4" />
         </Icon>
       ),
     },
     {
-      label: dict.values.comfort,
+      label: t.details,
+      text: t.detailsText,
+      // Needle and thread
       icon: (
         <Icon>
-          <path d="M3 10.5 12 3l9 7.5V21H3z" />
-          <path d="M12 17.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z" />
+          <path d="M19 5 6 18" />
+          <path d="M17.5 4.5a1.5 1.5 0 1 1 2 2" />
+          <path d="M6 18c-2 1-3 0-2-2 1-2 4-1 5-3" />
+        </Icon>
+      ),
+    },
+    {
+      label: t.ideas,
+      text: t.ideasText,
+      // Speech bubble with a spark: customer ideas
+      icon: (
+        <Icon>
+          <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.4A8 8 0 1 1 20 12z" />
+          <path d="M12 8.5v3M12 14.5v.01" />
         </Icon>
       ),
     },
   ];
 
   return (
-    <section aria-labelledby="values-title" className="bg-nude-100">
-      <h2 id="values-title" className="sr-only">
-        {dict.values.title}
-      </h2>
-      <ul className="mx-auto grid max-w-1360 grid-cols-2 gap-y-28 px-16 pt-24 pb-48 md:grid-cols-4 md:px-32">
-        {values.map((value) => (
-          <li
-            key={value.label}
-            className="flex flex-col items-center gap-12 text-center text-sm font-semibold text-plum-900"
-          >
-            <span className="flex size-64 items-center justify-center rounded-full bg-card text-gold-700 shadow-soft ring-1 ring-gold-500/30">
-              {value.icon}
-            </span>
-            {value.label}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Section aria-labelledby="values-title" className="pt-0 md:pt-0">
+        <SectionHeading id="values-title" eyebrow="WHY VEERLA" title={t.title} />
+        <ul className="value-panels grid grid-cols-2 gap-12">
+          {values.map((value) => (
+            <li
+              key={value.label}
+              className="flex min-h-200 flex-col justify-between gap-24 overflow-hidden rounded-card border border-line bg-surface p-20 text-ink md:min-h-320 md:p-32"
+            >
+              <span className="value-icon flex size-64 items-center justify-center rounded-full border border-line-strong text-brand transition-[transform,color,border-color] duration-500 md:size-80">
+                {value.icon}
+              </span>
+              <span className="flex flex-col gap-8">
+                <span className="text-lg font-semibold md:text-h3">{value.label}</span>
+                <span className="value-text text-sm text-ink-muted transition-colors duration-500">{value.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+    </Section>
   );
 }

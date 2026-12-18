@@ -45,12 +45,12 @@ type Props = {
 };
 
 const chip =
-  "inline-flex min-h-40 items-center rounded-btn border border-border bg-card px-14 text-sm font-semibold text-plum-900 transition-colors hover:border-gold-500 hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700";
+  "inline-flex min-h-40 items-center rounded-btn border border-line bg-surface px-14 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /** Header button that opens the panel. */
 export function SearchButton({ label }: { label: string }) {
   return (
-    <button type="button" popoverTarget={SEARCH_PANEL_ID} aria-haspopup="dialog" aria-label={label} className={iconButtonClass("glass")}>
+    <button type="button" popoverTarget={SEARCH_PANEL_ID} aria-haspopup="dialog" aria-label={label} className={iconButtonClass("plain")}>
       <SearchIcon />
     </button>
   );
@@ -77,7 +77,7 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
 
   const popularChips = popular.length > 0 && (
     <div className="flex flex-col gap-10">
-      <p className="text-sm text-mauve-600">{labels.popular}</p>
+      <p className="text-sm text-ink-muted">{labels.popular}</p>
       <ul className="flex flex-wrap gap-8">
         {popular.map((term) => (
           <li key={term}>
@@ -111,14 +111,14 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
       role="dialog"
       aria-label={labels.title}
       onToggle={onToggle}
-      className="drop-panel inset-x-0 top-0 bottom-auto m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-b-card border-0 border-b border-gold-500/40 bg-ivory p-0 text-plum-900 shadow-lift backdrop:bg-plum-950/50"
+      className="drop-panel inset-x-0 top-0 bottom-auto m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-b-card border-0 bg-canvas p-0 text-ink shadow-lift backdrop:bg-ink/50"
     >
       <div onClick={closeOnLink} className="mx-auto flex w-full max-w-760 flex-col gap-20 px-16 pt-16 pb-24 md:px-32 md:pt-24">
         <div className="flex items-center gap-8">
           <Form
             action={`/${locale}/products`}
             role="search"
-            className="flex flex-1 items-center gap-4 rounded-btn border border-border-strong bg-card ps-16 pe-4 focus-within:border-plum-900 focus-within:ring-2 focus-within:ring-gold-500/40"
+            className="flex flex-1 items-center gap-4 rounded-btn border border-line-strong bg-surface ps-16 pe-4 focus-within:border-brand focus-within:ring-2 focus-within:ring-focus/30"
             onSubmit={(event) => {
               if (!query.trim()) {
                 event.preventDefault();
@@ -142,7 +142,7 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
               autoComplete="off"
               enterKeyHint="search"
               aria-describedby="search-status"
-              className="h-52 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-mauve-600/80 [&::-webkit-search-cancel-button]:hidden"
+              className="h-52 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -152,7 +152,7 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
                   inputRef.current?.focus();
                 }}
                 aria-label={labels.clear}
-                className="flex size-40 shrink-0 items-center justify-center rounded-full text-mauve-600 hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-plum-700"
+                className="flex size-40 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
               >
                 <CloseIcon />
               </button>
@@ -160,7 +160,7 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
             <button
               type="submit"
               aria-label={labels.submit}
-              className="flex size-44 shrink-0 items-center justify-center rounded-full bg-plum-900 text-gold-300 transition-colors hover:bg-plum-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700"
+              className="flex size-44 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               <SearchIcon />
             </button>
@@ -170,13 +170,13 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
             popoverTarget={SEARCH_PANEL_ID}
             popoverTargetAction="hide"
             aria-label={labels.close}
-            className="flex size-44 shrink-0 items-center justify-center rounded-full hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-plum-700"
+            className="flex size-44 shrink-0 items-center justify-center rounded-full hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
           >
             <CloseIcon />
           </button>
         </div>
 
-        <p id="search-status" role="status" className="-mt-8 text-sm text-mauve-600">
+        <p id="search-status" role="status" className="-mt-8 text-sm text-ink-muted">
           {state.status === "idle" ? labels.hint : status}
         </p>
 
@@ -186,10 +186,10 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
           <ul aria-hidden="true" className="flex animate-pulse flex-col gap-12">
             {[0, 1, 2].map((index) => (
               <li key={index} className="flex items-center gap-12">
-                <span className="h-72 w-54 rounded-field bg-nude-100" />
+                <span className="h-72 w-54 rounded-field bg-surface-sunken" />
                 <span className="flex flex-1 flex-col gap-8">
-                  <span className="h-12 w-3/5 rounded-full bg-nude-100" />
-                  <span className="h-10 w-1/4 rounded-full bg-nude-100" />
+                  <span className="h-12 w-3/5 rounded-full bg-surface-sunken" />
+                  <span className="h-10 w-1/4 rounded-full bg-surface-sunken" />
                 </span>
               </li>
             ))}
@@ -198,14 +198,14 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
 
         {state.status === "done" && state.data.total > 0 && (
           <>
-            <ul className="flex flex-col divide-y divide-border/70">
+            <ul className="flex flex-col divide-y divide-line">
               {state.data.products.map((product) => (
                 <SuggestionRow key={product.id} product={product} locale={locale} sypSuffix={sypSuffix} />
               ))}
             </ul>
             <Link
               href={resultsHref(query)}
-              className="self-center text-sm font-semibold text-plum-700 underline underline-offset-4 hover:text-gold-700"
+              className="self-center text-sm font-semibold text-brand underline underline-offset-4 hover:text-accent-ink"
             >
               {format(labels.seeAll, { count: state.data.total })}
             </Link>
@@ -214,7 +214,7 @@ export function SearchPanel({ locale, labels, popular, sypSuffix }: Props) {
 
         {state.status === "done" && state.data.total === 0 && (
           <>
-            <p className="text-sm text-plum-900">{labels.noResultsHint}</p>
+            <p className="text-sm text-ink">{labels.noResultsHint}</p>
             {popularChips}
           </>
         )}
@@ -228,7 +228,7 @@ function SuggestionRow({ product, locale, sypSuffix }: { product: ProductSummary
   const href = `/${locale}/products/${product.slug}${product.matched_color ? `?color=${product.matched_color}` : ""}`;
   return (
     <li>
-      <Link href={href} className="group flex items-center gap-12 py-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700">
+      <Link href={href} className="group flex items-center gap-12 py-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
         {option && (
           <Image
             src={option.image.url}
@@ -236,16 +236,16 @@ function SuggestionRow({ product, locale, sypSuffix }: { product: ProductSummary
             width={54}
             height={72}
             sizes="54px"
-            className="h-72 w-54 shrink-0 rounded-field bg-nude-100 object-cover"
+            className="h-72 w-54 shrink-0 rounded-field bg-surface-muted object-cover"
           />
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-2">
-          <span className="truncate font-semibold group-hover:text-plum-700">{localize(product.name, locale)}</span>
+          <span className="truncate font-semibold group-hover:text-brand">{localize(product.name, locale)}</span>
           {product.matched_color && option && (
-            <span className="text-xs text-mauve-600">{localize(option.color.name, locale)}</span>
+            <span className="text-xs text-ink-muted">{localize(option.color.name, locale)}</span>
           )}
         </span>
-        <PriceText price={product.price} sypSuffix={sypSuffix} className="shrink-0 text-sm font-bold text-plum-800" />
+        <PriceText price={product.price} sypSuffix={sypSuffix} className="shrink-0 text-sm font-semibold text-ink" />
       </Link>
     </li>
   );

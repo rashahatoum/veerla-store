@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card } from "@/components/ui/card";
+import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -51,30 +51,24 @@ export async function HowToOrder() {
   ];
 
   return (
-    <section id="how-to-order" aria-labelledby="how-to-order-title" className="scroll-mt-128 bg-ivory">
-      <div className="mx-auto max-w-1360 px-16 py-64 md:px-32 md:py-80">
-        <SectionHeading
-          id="how-to-order-title"
-          eyebrow="HOW IT WORKS"
-          title={t.title}
-          subtitle={t.subtitle}
-          className="justify-center text-center [&>div]:items-center"
-        />
-        <ol className="grid gap-16 md:grid-cols-3 md:gap-24">
+    <Section id="how-to-order" aria-labelledby="how-to-order-title" tone="fall">
+      <SectionHeading id="how-to-order-title" eyebrow="HOW IT WORKS" title={t.title} subtitle={t.subtitle} align="center" />
+      <div className="relative">
+        {/* A hairline links the three steps (desktop); the icon discs sit on top of it. */}
+        <span aria-hidden="true" className="absolute inset-x-[16.6%] top-36 hidden h-px bg-line-strong/40 md:block" />
+        <ol className="relative grid gap-32 md:grid-cols-3 md:gap-24">
           {steps.map((step, index) => (
-            <li key={step.title}>
-              <Card interactive={false} className="flex h-full flex-col items-center gap-12 px-24 pt-28 pb-28 text-center">
-                {/* Order is still conveyed by the <ol>; no visible step numbers (owner). */}
-                <span className="flex size-64 items-center justify-center rounded-full bg-nude-100 text-plum-700 ring-1 ring-gold-500/40">
-                  {icons[index]}
-                </span>
-                <h3 className="text-lg font-bold text-plum-900">{step.title}</h3>
-                <p className="max-w-xs text-sm leading-[1.9] text-mauve-600">{step.text}</p>
-              </Card>
+            <li key={step.title} className="flex flex-col items-center gap-12 px-8 text-center">
+              {/* Order is still conveyed by the <ol>; no visible step numbers (owner). */}
+              <span className="relative flex size-72 items-center justify-center rounded-full border border-line bg-surface text-brand shadow-soft">
+                {icons[index]}
+              </span>
+              <h3 className="text-h3 text-ink">{step.title}</h3>
+              <p className="max-w-xs text-sm text-ink-muted">{step.text}</p>
             </li>
           ))}
         </ol>
       </div>
-    </section>
+    </Section>
   );
 }

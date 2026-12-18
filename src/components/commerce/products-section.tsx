@@ -1,8 +1,8 @@
 import { ProductCard } from "@/components/commerce/product-card";
 import { Carousel } from "@/components/ui/carousel";
+import { Section, type SectionTone } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { cx } from "@/lib/cx";
 import type { ProductSummary } from "@/types/catalog";
 
 type Props = {
@@ -17,7 +17,7 @@ type Props = {
   layout: "carousel" | "grid";
   /** Show 1, 2, 3… badges on the cards (Best sellers). */
   ranked?: boolean;
-  tone?: "ivory" | "nude";
+  tone?: SectionTone;
 };
 
 // 2 cards on phones, 3 on tablets, 4 on desktop — same for grid and carousel.
@@ -33,7 +33,7 @@ export async function ProductsSection({
   products,
   layout,
   ranked = false,
-  tone = "ivory",
+  tone = "canvas",
 }: Props) {
   const dict = await getDictionary();
   const titleId = `${id}-title`;
@@ -48,12 +48,7 @@ export async function ProductsSection({
   ));
 
   return (
-    <section
-      id={id}
-      aria-labelledby={titleId}
-      className={cx("scroll-mt-128 py-64 md:py-80", tone === "nude" ? "bg-nude-100" : "bg-ivory")}
-    >
-      <div className="mx-auto w-full max-w-1360 px-16 md:px-32">
+    <Section id={id} aria-labelledby={titleId} tone={tone}>
         <SectionHeading id={titleId} eyebrow={eyebrow} title={title} subtitle={subtitle} action={action} />
         {layout === "carousel" ? (
           <Carousel
@@ -68,7 +63,6 @@ export async function ProductsSection({
             ))}
           </ul>
         )}
-      </div>
-    </section>
+    </Section>
   );
 }

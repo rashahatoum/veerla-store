@@ -3,6 +3,7 @@
 // Prices are already server-rendered in both currencies, so nothing re-renders.
 
 import { useSyncExternalStore } from "react";
+import { cx } from "@/lib/cx";
 import {
   CURRENCY_STORAGE_KEY,
   DEFAULT_DISPLAY_CURRENCY,
@@ -36,6 +37,8 @@ function setCurrency(currency: DisplayCurrency) {
 }
 
 type Props = {
+  /** Header: shorter segments so it lines up with the 36px language button. */
+  compact?: boolean;
   labels: {
     group: string;
     usd: string;
@@ -45,7 +48,7 @@ type Props = {
   };
 };
 
-export function CurrencySwitch({ labels }: Props) {
+export function CurrencySwitch({ labels, compact = false }: Props) {
   const current = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const options: { value: DisplayCurrency; short: string; name: string }[] = [
@@ -57,7 +60,10 @@ export function CurrencySwitch({ labels }: Props) {
     <div
       role="group"
       aria-label={labels.group}
-      className="flex rounded-full border border-ivory-text/15 bg-ivory-text/8 p-2 text-sm backdrop-blur-sm"
+      className={cx(
+        "flex rounded-full border border-line-strong/50 p-2",
+        compact ? "text-[12px]" : "text-sm",
+      )}
     >
       {options.map((option) => {
         const active = current === option.value;
@@ -68,11 +74,11 @@ export function CurrencySwitch({ labels }: Props) {
             aria-pressed={active}
             aria-label={option.name}
             onClick={() => setCurrency(option.value)}
-            className={`min-h-40 min-w-40 rounded-full px-10 font-medium transition-[background-color,color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
-              active
-                ? "bg-gold-500 text-plum-900 shadow-glow"
-                : "text-ivory-text/80 hover:text-ivory-text"
-            }`}
+            className={cx(
+              "rounded-full font-medium transition-[background-color,color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              compact ? "h-30 min-w-30 px-8" : "min-h-40 min-w-40 px-10",
+              active ? "bg-brand text-on-brand" : "text-ink-muted hover:text-brand",
+            )}
           >
             {option.short}
           </button>

@@ -39,7 +39,7 @@ export function LogoReplay({ label, children }: Props) {
       type="button"
       onClick={replay}
       aria-label={label}
-      className="cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-gold-300"
+      className="cursor-pointer rounded-card focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-focus"
     >
       {children}
     </button>

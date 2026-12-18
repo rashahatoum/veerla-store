@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/commerce/product-card";
+import { Container } from "@/components/ui/container";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { cx } from "@/lib/cx";
 import { localize } from "@/lib/domain/localize";
@@ -33,9 +34,9 @@ const CARD_SIZES = "(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 50vw";
 const GRID = "grid grid-cols-2 gap-12 sm:grid-cols-3 md:gap-24 lg:grid-cols-4";
 
 const chip =
-  "inline-flex min-h-40 items-center rounded-btn border px-16 text-sm font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-700";
-const chipIdle = "border-border bg-card text-plum-900 hover:border-gold-500 hover:shadow-soft";
-const chipActive = "border-plum-900 bg-plum-900 text-ivory-text shadow-soft";
+  "inline-flex min-h-40 items-center rounded-btn border px-16 text-sm font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+const chipIdle = "border-line-strong bg-transparent text-ink hover:border-brand hover:text-brand";
+const chipActive = "border-brand bg-brand text-on-brand";
 
 export async function ProductListing({ searchParams }: { searchParams: SearchParams }) {
   const [locale, dict, params] = await Promise.all([getLocale(), getDictionary(), searchParams]);
@@ -58,18 +59,18 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
   const title = q ? format(t.searchTitle, { query: q }) : query.tag === "offers" ? t.offersTitle : t.title;
 
   return (
-    <div className="mx-auto w-full max-w-1360 px-16 pt-40 pb-80 md:px-32 md:pt-56">
+    <Container className="pt-40 pb-80 md:pt-56">
       <header className="mb-28 flex flex-col gap-6">
-        <p dir="ltr" className="font-label text-xs tracking-[0.3em] text-gold-700 rtl:text-end">
+        <p dir="ltr" className="eyebrow rtl:text-end">
           {eyebrow}
         </p>
-        <h1 className="text-[clamp(30px,3.4vw,46px)] leading-[1.35] break-words text-plum-900">{title}</h1>
-        <p className="flex flex-wrap items-center gap-x-16 gap-y-4 text-sm text-mauve-600">
+        <h1 className="text-h1 break-words text-ink">{title}</h1>
+        <p className="flex flex-wrap items-center gap-x-16 gap-y-4 text-sm text-ink-muted">
           {format(t.count, { count: products.length })}
           {q && (
             <Link
               href={`/${locale}/products${query.tag ? `?tag=${query.tag}` : ""}`}
-              className="font-semibold text-plum-700 underline underline-offset-4 hover:text-gold-700"
+              className="font-semibold text-brand underline underline-offset-4 hover:text-accent-ink"
             >
               {t.clearSearch}
             </Link>
@@ -78,7 +79,7 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
       </header>
 
       {/* Filters + sort as plain links: work without JS and are shareable URLs. */}
-      <div className="mb-28 flex flex-col gap-14 border-y border-border/70 py-16 md:flex-row md:items-center md:justify-between">
+      <div className="mb-28 flex flex-col gap-14 border-y border-line py-16 md:flex-row md:items-center md:justify-between">
         <nav aria-label={t.filterLabel} className="flex gap-8">
           <Link
             href={href({ sort: query.sort })}
@@ -97,7 +98,7 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
         </nav>
 
         <nav aria-label={t.sortLabel} className="-mx-16 flex items-center gap-8 overflow-x-auto px-16 pb-2 scrollbar-none md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-          <span className="shrink-0 text-sm text-mauve-600">{t.sortLabel}:</span>
+          <span className="shrink-0 text-sm text-ink-muted">{t.sortLabel}:</span>
           {q && (
             <Link
               href={href({ tag: query.tag })}
@@ -132,9 +133,9 @@ export async function ProductListing({ searchParams }: { searchParams: SearchPar
       ) : q ? (
         <NoResults query={q} />
       ) : (
-        <p className="rounded-card bg-nude-100 px-24 py-56 text-center text-mauve-600">{t.empty}</p>
+        <p className="rounded-card bg-surface-muted px-24 py-56 text-center text-ink-muted">{t.empty}</p>
       )}
-    </div>
+    </Container>
   );
 }
 
@@ -150,12 +151,12 @@ async function NoResults({ query }: { query: string }) {
 
   return (
     <div className="flex flex-col gap-40">
-      <div className="flex flex-col items-center gap-14 rounded-card bg-nude-100 px-24 py-40 text-center">
-        <p className="text-xl font-semibold text-plum-900">{format(t.noResults, { query })}</p>
-        <p className="max-w-480 text-sm text-mauve-600">{t.noResultsHint}</p>
+      <div className="flex flex-col items-center gap-14 rounded-card bg-surface-muted px-24 py-40 text-center">
+        <p className="text-xl font-semibold text-ink">{format(t.noResults, { query })}</p>
+        <p className="max-w-480 text-sm text-ink-muted">{t.noResultsHint}</p>
         {settings.popular_searches.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-8">
-            <span className="text-sm text-mauve-600">{t.tryThese}</span>
+            <span className="text-sm text-ink-muted">{t.tryThese}</span>
             {settings.popular_searches.map((term) => {
               const label = localize(term, locale);
               return (
@@ -170,7 +171,7 @@ async function NoResults({ query }: { query: string }) {
 
       {suggestions.length > 0 && (
         <section aria-labelledby="no-results-more" className="flex flex-col gap-20">
-          <h2 id="no-results-more" className="text-2xl text-plum-900">
+          <h2 id="no-results-more" className="text-h2 text-ink">
             {t.maybeYouLike}
           </h2>
           <ul className={GRID}>
@@ -189,18 +190,18 @@ async function NoResults({ query }: { query: string }) {
 /** Same shape as the real listing, so nothing jumps when it streams in. */
 export function ProductListingSkeleton() {
   return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-1360 animate-pulse px-16 pt-40 pb-80 md:px-32 md:pt-56">
+    <Container aria-hidden="true" className="animate-pulse pt-40 pb-80 md:pt-56">
       <div className="mb-28 flex flex-col gap-10">
-        <div className="h-12 w-120 rounded-full bg-nude-100" />
-        <div className="h-40 w-240 rounded-full bg-nude-100" />
-        <div className="h-14 w-80 rounded-full bg-nude-100" />
+        <div className="h-12 w-120 rounded-full bg-surface-sunken" />
+        <div className="h-40 w-240 rounded-full bg-surface-sunken" />
+        <div className="h-14 w-80 rounded-full bg-surface-sunken" />
       </div>
-      <div className="mb-28 h-72 border-y border-border/70" />
+      <div className="mb-28 h-72 border-y border-line" />
       <ul className={GRID}>
         {Array.from({ length: 8 }, (_, index) => (
-          <li key={index} className="aspect-3/5 rounded-card bg-nude-100" />
+          <li key={index} className="aspect-3/5 rounded-card bg-surface-sunken" />
         ))}
       </ul>
-    </div>
+    </Container>
   );
 }

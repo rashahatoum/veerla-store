@@ -15,13 +15,15 @@ type Props = {
   labels: { previous: string; next: string };
   /** Width of one slide per breakpoint. Default: 2 on phones, 3 on tablets, 4 on desktop. */
   itemClassName?: string;
+  /** "on-brand": on Slate bands (offers) — the thread and its progress turn light. */
+  tone?: "light" | "on-brand";
 };
 
 // Widths subtract the gaps (12px on phones, 24px from md) so whole cards fit exactly.
 const defaultItem =
   "w-[calc((100%-12px)/2)] sm:w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)]";
 
-export function Carousel({ items, label, labels, itemClassName = defaultItem }: Props) {
+export function Carousel({ items, label, labels, itemClassName = defaultItem, tone = "light" }: Props) {
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
@@ -60,13 +62,13 @@ export function Carousel({ items, label, labels, itemClassName = defaultItem }: 
   const scrollable = !(edges.start && edges.end);
 
   return (
-    <div className="relative">
+    <div className="rail-scope relative">
       <ul
         id={listId}
         ref={listRef}
         onScroll={update}
         aria-label={label}
-        className="flex snap-x snap-mandatory gap-12 overflow-x-auto pt-6 pb-24 scrollbar-none md:gap-24 [&::-webkit-scrollbar]:hidden"
+        className="rail-track flex snap-x snap-mandatory gap-12 overflow-x-auto pt-6 pb-24 scrollbar-none md:gap-24 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, index) => (
           <li key={index} className={cx("shrink-0 snap-start", itemClassName)}>
@@ -76,7 +78,17 @@ export function Carousel({ items, label, labels, itemClassName = defaultItem }: 
       </ul>
 
       {scrollable && (
-        <div className="mt-4 flex justify-center gap-12">
+        <div className="mt-4 flex items-center gap-16">
+          {/* The thread: a running stitch, sewn (solid Slate) as far as the rail has scrolled. */}
+          <div aria-hidden="true" className="relative flex-1">
+            <span className={cx("stitch w-full", tone === "on-brand" && "text-on-brand/40")} />
+            <span
+              className={cx(
+                "rail-progress absolute inset-0 h-2 -translate-y-px rounded-full",
+                tone === "on-brand" ? "bg-on-brand" : "bg-brand",
+              )}
+            />
+          </div>
           <button
             type="button"
             aria-controls={listId}

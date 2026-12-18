@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Price } from "@/components/commerce/price";
-import { Feather } from "@/components/brand/feather";
 import { Stars } from "@/components/commerce/review-card";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { localize } from "@/lib/domain/localize";
@@ -19,20 +18,21 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
 
   return (
     <div className="flex flex-col gap-10">
-      {/* Brand eyebrow: feather + spaced Latin label, like the home sections. */}
+      {/* Brand line: the name set in Cinzel (the only place it is set as text) + category. */}
       <Link
         href={`/${locale}/products`}
         dir="ltr"
-        className="flex w-fit items-center gap-8 font-label text-xs tracking-[0.28em] text-gold-700 uppercase hover:text-plum-700"
+        className="flex w-fit items-center gap-8 text-xs tracking-[0.2em] text-accent-ink uppercase hover:text-brand focus-visible:outline-2 focus-visible:outline-focus"
       >
-        <Feather className="size-16" />
-        VEERLA · {product.category.name.en ?? product.category.slug}
+        <span className="font-brand text-[13px] font-medium">VEERLA</span>
+        <span aria-hidden="true" className="h-px w-16 bg-accent" />
+        <span className="font-semibold">{product.category.name.en ?? product.category.slug}</span>
       </Link>
-      <h1 className="text-[clamp(30px,3.2vw,44px)] leading-[1.3] text-plum-900">
+      <h1 className="text-h1 text-ink">
         {localize(product.name, locale)}
       </h1>
       {product.rating && (
-        <a href="#reviews" className="flex w-fit items-center gap-8 text-sm text-mauve-600 hover:text-plum-700">
+        <a href="#reviews" className="flex w-fit items-center gap-8 text-sm text-ink-muted hover:text-brand">
           <Stars rating={product.rating.average} label={format(dict.reviews.rating, { rating: product.rating.average })} />
           <span>{format(t.reviewsCount, { count: product.rating.count })}</span>
         </a>
@@ -41,10 +41,10 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
         <Price
           price={product.price}
           compareAt={product.compare_at_price}
-          className="text-2xl font-bold text-plum-800 [&_s]:text-base"
+          className="text-2xl font-semibold text-ink [&_s]:text-base"
         />
         {discount > 0 && (
-          <span className="rounded-full bg-sale px-10 py-3 text-xs font-bold text-ivory-text">
+          <span className="rounded-full bg-accent px-10 py-3 font-numeric text-xs font-semibold text-ink">
             <bdi dir="ltr">-{discount}%</bdi>
           </span>
         )}
@@ -55,7 +55,7 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
 
 function TrustIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-40 items-center justify-center rounded-full bg-nude-100 text-gold-700 ring-1 ring-gold-500/30">
+    <span className="flex size-40 items-center justify-center rounded-full bg-brand-soft text-brand">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         {children}
       </svg>
@@ -100,7 +100,7 @@ export async function ProductTrust({ settings }: { settings: PublicSettings }) {
   ];
 
   return (
-    <ul className="grid grid-cols-3 gap-8 text-center text-xs leading-[1.6] text-mauve-600">
+    <ul className="grid grid-cols-3 gap-8 text-center text-xs leading-[1.6] text-ink-muted">
       {items.map((item) => (
         <li key={item.text} className="flex flex-col items-center gap-6">
           <TrustIcon>{item.icon}</TrustIcon>
@@ -113,14 +113,14 @@ export async function ProductTrust({ settings }: { settings: PublicSettings }) {
 
 function Section({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
-    <details open={open} className="group border-b border-border/80">
-      <summary className="flex min-h-56 cursor-pointer list-none items-center justify-between gap-12 font-semibold text-plum-900 [&::-webkit-details-marker]:hidden">
+    <details open={open} className="group border-b border-line">
+      <summary className="flex min-h-56 cursor-pointer list-none items-center justify-between gap-12 font-semibold text-ink [&::-webkit-details-marker]:hidden">
         {title}
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="text-gold-700 transition-transform group-open:rotate-180">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="text-brand transition-transform group-open:rotate-180">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
-      <div className="pb-20 text-sm leading-[1.9] text-mauve-600">{children}</div>
+      <div className="pb-20 text-sm text-ink-muted">{children}</div>
     </details>
   );
 }
@@ -134,8 +134,8 @@ export async function ProductDetails({ product, settings }: { product: ProductDe
   return (
     <div className="flex flex-col gap-16">
       {product.fit_note && (
-        <p className="flex items-start gap-10 rounded-field bg-nude-100 px-16 py-12 text-sm text-plum-900">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="mt-3 shrink-0 text-gold-700">
+        <p className="flex items-start gap-10 rounded-field bg-surface-muted px-16 py-12 text-sm text-ink">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="mt-3 shrink-0 text-accent-ink">
             <path d="M3 8h18v8H3z" />
             <path d="M7 8v3M11 8v4M15 8v3M19 8v4" />
           </svg>
@@ -155,13 +155,13 @@ export async function ProductDetails({ product, settings }: { product: ProductDe
           <Section title={t.fabricCare}>
             {product.fabric && (
               <p>
-                <strong className="font-semibold text-plum-900">{t.fabric}: </strong>
+                <strong className="font-semibold text-ink">{t.fabric}: </strong>
                 {localize(product.fabric, locale)}
               </p>
             )}
             {product.care && (
               <p>
-                <strong className="font-semibold text-plum-900">{t.care}: </strong>
+                <strong className="font-semibold text-ink">{t.care}: </strong>
                 {localize(product.care, locale)}
               </p>
             )}
@@ -198,10 +198,10 @@ export async function SizeGuide({ product }: { product: ProductDetail }) {
       id="size-guide"
       popover="auto"
       aria-labelledby="size-guide-title"
-      className="m-auto w-[min(560px,calc(100vw-32px))] rounded-card border-0 bg-card p-20 text-plum-900 sm:p-24 shadow-lift backdrop:bg-plum-950/50"
+      className="m-auto w-[min(560px,calc(100vw-32px))] rounded-card border-0 bg-surface p-20 text-ink sm:p-24 shadow-lift backdrop:bg-ink/50"
     >
       <div className="mb-6 flex items-center justify-between gap-12">
-        <h2 id="size-guide-title" className="text-2xl">
+        <h2 id="size-guide-title" className="text-h3">
           {t.sizeGuide}
         </h2>
         <button
@@ -209,18 +209,18 @@ export async function SizeGuide({ product }: { product: ProductDetail }) {
           popoverTarget="size-guide"
           popoverTargetAction="hide"
           aria-label={dict.nav.closeMenu}
-          className="flex size-44 items-center justify-center rounded-full hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-plum-700"
+          className="flex size-44 items-center justify-center rounded-full hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus"
         >
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
       </div>
-      <p className="mb-16 text-sm text-mauve-600">{t.measurementsCm}</p>
+      <p className="mb-16 text-sm text-ink-muted">{t.measurementsCm}</p>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-center text-xs sm:text-sm">
           <thead>
-            <tr className="bg-nude-100">
+            <tr className="bg-surface-muted">
               <th scope="col" className="rounded-s-field px-6 py-10 sm:px-12 font-semibold">
                 {t.size}
               </th>
@@ -237,12 +237,12 @@ export async function SizeGuide({ product }: { product: ProductDetail }) {
           </thead>
           <tbody>
             {chart.rows.map((row) => (
-              <tr key={row.size} className="border-b border-border/70 last:border-0">
+              <tr key={row.size} className="border-b border-line last:border-0">
                 <th scope="row" className="px-6 py-10 sm:px-12 font-bold">
                   {row.size}
                 </th>
                 {row.values.map((value, i) => (
-                  <td key={i} className="px-6 py-10 sm:px-12 text-mauve-600">
+                  <td key={i} className="px-6 py-10 sm:px-12 text-ink-muted">
                     {value}
                   </td>
                 ))}

@@ -1,6 +1,6 @@
 # VEERLA — Development Guidelines
 
-Last updated: 2026-11-19
+Last updated: 2026-12-18
 
 ## Workflow
 - Explain approach + affected files → wait for owner approval → implement the whole agreed feature → verify → report (changed files, summary, 2–4 learning points, manual checks, docs updated).
@@ -29,7 +29,9 @@ Last updated: 2026-11-19
 - Prices render both currencies; visibility is controlled by `<html data-currency>`.
 
 ## Styling
-- **Single source for brand values:** colors, radii and font roles live only in the `@theme` blocks of `src/app/globals.css`; font files are loaded in `src/app/fonts.ts`. No raw hex or font names in components.
+- **Single source for brand values:** colors, radii and font roles live only in the `@theme` blocks of `src/app/globals.css`; font files are loaded in `src/app/fonts.ts`. No raw hex, `rgb()` or font names in components or `motion.css` (use tokens, and `color-mix()` for tints). Brand rules: `BRAND_GUIDELINES.md`.
+- **Semantic tokens only** (`bg-canvas`, `text-ink`, `bg-brand text-on-brand`, `text-accent-ink`, `border-line` …). The Tailwind default palette is disabled (`--color-*: initial`), so `bg-gray-100` and similar do not exist.
+- **Type scale:** `text-display` / `text-h1` / `text-h2` / `text-h3` / `text-lead` carry their own per-locale line height and tracking. Do not add `tracking-*` or `uppercase` to Arabic text. Use `.eyebrow` for small labels, `font-numeric` / `data-price` for numbers, and `font-brand` only for the word "VEERLA".
 - **Spacing unit is 1px** (`--spacing: 1px`): `p-16` = 16px, `gap-24` = 24px, `size-44` = 44px, `max-w-1360` = 1360px. Write the pixel value directly; avoid `[..px]` arbitrary values for spacing/sizing. Named sizes (`max-w-6xl`, `w-full`, `h-px`) are unaffected.
 - Local CSS files are imported from TS (`import "@/styles/motion.css"` in the root layout), not with CSS `@import` — the `@tailwindcss/turbopack` loader fails to resolve them in dev.
 - Mobile-first; verify at 360px.

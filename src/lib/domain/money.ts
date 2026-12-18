@@ -18,6 +18,11 @@ export function discountPercent(price: Money, compareAt: Money): number {
   return Math.round(((compareAt.amount - price.amount) * 100) / compareAt.amount);
 }
 
+/** Amount an offer saves, in the same currency (display only); 0 when none. */
+export function amountSaved(price: Money, compareAt: Money): Money {
+  return { amount: Math.max(0, compareAt.amount - price.amount), currency: compareAt.currency };
+}
+
 /**
  * Display-only formatting. Never use the result for arithmetic.
  * USD amounts are cents; SYP amounts are whole pounds.
