@@ -99,7 +99,7 @@ Column names are suggestions; relationships and rules are the requirement.
 
 ### Storefront content (owner-managed home page) [CONFIRMED 2026-11-23]
 Single-row settings-like table (or JSON setting) edited from the dashboard:
-- `hero_background` — one uploaded image (landscape, recommended ≥ 2400×1350, WebP) + `alt{ar,en}` (may be empty = decorative).
+- `hero_background` — one uploaded image (**landscape, full-bleed behind the logo and text, recommended ≥ 2400×1350, WebP**) + `alt{ar,en}` (may be empty = decorative). Text is overlaid with a slate veil, so a calm texture works best.
 - Three **hand-picked, ordered product lists**, each with an `enabled` switch:
   - `offers` — products shown in the Offers slider. If disabled **or** empty (after filtering), the storefront hides the section entirely.
   - `best_sellers` — chosen by the owner, **not computed from sales** (the owner wants trending pieces to stay visible).
@@ -308,6 +308,7 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 | Date | Change |
 |---|---|
+| 2026-12-18 | **Brand redesign (frontend only, D-010):** no API change. `hero.background` is unchanged: a full-bleed landscape background (currently a fabric texture, decorative alt). The "Your idea" section uses the existing `whatsapp_number` from `GET /settings/public`. Checkout steps are presentational; the `CheckoutIntent` contract is unchanged. |
 | 2026-12-03 | **Search (§6, §9):** owner-managed `product_types`, `materials`, `style_tags` lists (picked per product); `search_synonyms` as groups of terms; weighted search fields, AND over query words, ranking and `matched_color`; `GET /search/suggest` response `SearchSuggestions`; `GET /products?q=` relevance order; `GET /settings/public` gains `popular_searches`. `ProductDetail` gains `product_type`, `material`, `style_tags`. |
 | 2026-12-02 | **Cart & checkout contract (§9.1):** `ValidatedCart` and `CheckoutIntent` shapes, required customer fields (name + phone always; city + address for delivery/shipping), validation limits, idempotency key, `cart_changed`/`cart_empty` errors, WhatsApp message layout. `GET /settings/public` gains `delivery_fees` and `pickup_location`. |
 | 2026-12-02 | Product photos carry no logo/watermark (owner). |

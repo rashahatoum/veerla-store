@@ -3,7 +3,7 @@
 Status: Draft based on owner's initial description; unresolved business rules require approval before implementation.
 
 ## Vision
-Premium Arabic RTL storefront for VEERLA homewear, pajamas and underwear, matching the supplied plum/champagne feather-and-butterfly visual identity. Simple shopping and WhatsApp order handoff, with a practical private management dashboard.
+Veerla Store: an Arabic-first (RTL) and English storefront for VEERLA, a gender-neutral contemporary fashion brand with original in-house designs. Customer ideas, shared through WhatsApp, may inspire future collections (no promise of manufacture or custom tailoring). The visual identity is Modern Fashion Editorial (Slate / Chalk / Graphite / Champagne). See `BRAND_GUIDELINES.md` and D-010. Simple shopping and WhatsApp order handoff, with a practical private management dashboard.
 
 ## Storefront
 - Browse products; search and filter.

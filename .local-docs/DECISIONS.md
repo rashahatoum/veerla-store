@@ -37,12 +37,31 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 
 ## D-004 — Home page design (approved 2026-11-20)
 
+> Visuals (fonts, plum/gold palette) superseded by D-010.
+
 - Home page follows `HOME_SPEC.md` + design-reference + owner screenshot notes; fonts and palette replaced accordingly (Amiri / IBM Plex Sans Arabic / Cinzel / Cormorant; plum–gold–nude tokens). *Fonts superseded by D-005.*
 - Header nav: Products · Offers · Best sellers · New arrivals · About us; actions: language, currency, search, wishlist, bag. No customer-account icon (no customer accounts).
 - Design copy that conflicts with business decisions is replaced: no "free shipping over X SAR", no installments, prices in USD/SYP only.
 - "About us" is a section on the home page (`#about`), not a separate page.
 - A compact "How your order works" section stays before the footer (WhatsApp ≠ confirmed order).
 - Which home content the owner edits from the dashboard: to be agreed later. → Agreed in D-005.
+
+## D-010 — Brand identity redesign (approved 2026-12-18)
+
+Full reference: `BRAND_GUIDELINES.md`.
+
+- **Positioning:** VEERLA is now a gender-neutral contemporary fashion brand (original in-house designs; customer ideas may inspire future collections). It is no longer women's homewear and underwear. Never promise guaranteed manufacture or custom tailoring.
+- **Name:** "Veerla Store" in titles, metadata and sharing, so the business is clear. "VEERLA" is the in-page brand mark.
+- **Palette:** Slate `#35566B` (primary), Dusty `#8EA9BC`, Chalk `#F4F2ED` (background), Graphite `#22292F` (text), Champagne `#B39B76` (sparing accent), White. Implemented as semantic tokens only, at WCAG AA.
+- **Fonts:** Alexandria (Arabic), Manrope (English and prices), Cinzel Medium only for the "VEERLA" name as text. Aref Ruqaa, Cairo and Cormorant were removed.
+- **Logo:** the designer's layered files (full / feather / words on one 1000×588 canvas). The full writing animation is kept.
+- **Look:** Modern Fashion Editorial on light chalk. Light header, slate footer, pills kept for buttons, 12px cards, flat surfaces. Velvet, silk, gold diamonds, the feather icon and plum tokens were removed.
+- **Copy:** main slogan «لا نكرّر نبتكر» (no full stops, owner revision) / "Beyond the Ordinary", plus supporting messages. Arabic is Modern Standard and gender-neutral (verbal nouns for controls, «نحن» for explanations, plural address for calls).
+- **Home:** hero (owner revision 2026-12-18: full-bleed fabric background with a slate veil, the logo across the width, centered slogan and calls to action, no product photo) → values (4 pillars) → offers → best sellers → new arrivals → about → **Your idea** section (`#ideas`, WhatsApp button with a prefilled message) → how your order works → reviews.
+- **Checkout in steps (owner):** contact → delivery → payment → review and send. The last step states that the order details will be sent through WhatsApp and explains the three steps. Its button reads "Confirm order and continue to WhatsApp". The success screen tells the shopper to press "Send" in WhatsApp. The steps are presentational only: one form, the same validation and the same Server Action.
+- **Favicon/app icon and social image:** generated from the new logo. They are temporary until the designer supplies a flat vector mark.
+
+Supersedes: the visual parts of D-004, D-005 (fonts, 16px cards, soft shadows), D-006 (velvet footer, gold logo) and D-007 (velvet logo band, gold edges, diamonds, feather eyebrow, silk wave). Their business and content rules stay valid.
 
 ## D-009 — Search (approved 2026-12-03)
 
@@ -67,6 +86,8 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 
 ## D-007 — Logo band, product gallery and product-page branding (approved 2026-11-28)
 
+> Visual branding (velvet band, gold edges and rings, diamonds, feather, silk wave) superseded by D-010. Gallery, layout and photo rules still apply.
+
 - **Logo on pages other than home:** no longer in the nav row; centered on its own velvet band under the nav, framed by gold lines with small diamonds. The mobile menu shows the gold logo at its top.
 - **Product gallery:** same on every screen — one large swipeable photo with a "n / total" counter, previous/next arrows on desktop, and all photos as thumbnails underneath (active one ringed in gold).
 - **Product page branding:** purchase panel as an ivory card with a soft gold edge; `VEERLA · <category>` Cinzel eyebrow with the feather; gold diamond dividers; three reassurance icons under "Add to bag" (WhatsApp order, delivery/pickup, returns window); reviews on a nude band with the silk wave; selected color ringed in gold.
@@ -78,11 +99,15 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 
 ## D-006 — Footer and store contact (approved 2026-11-23)
 
+> Footer look (velvet background, gold logo) superseded by D-010: slate background, full logo. Content rules still apply.
+
 - **Returns:** accepted within **48 hours of receiving the order** (owner). Conditions per item type still to confirm.
 - **Contact & social** come from public settings (dashboard): WhatsApp number, Instagram, Facebook (TikTok slot available). No working hours shown.
 - **Footer:** velvet background, gold logo + short brand story + social buttons; "Shop" (products, offers, best sellers, new arrivals) and "Help" (how your order works, about, reviews) columns; WhatsApp contact + returns window; the enabled payment (start) and fulfillment (end) methods as plain info lines with icons on one row (not chip/button-like); no language or currency switches in the footer (they live in the header); centered copyright with the credit "by Eng. Rasha". No giant wordmark. No separate delivery page (the how-to-order section covers it).
 
 ## D-005 — Home revision: fonts, sections, owner-managed content (approved 2026-11-23)
+
+> Fonts, card radius and shadows superseded by D-010; the home order gained the "Your idea" section. Owner-managed content rules still apply.
 
 - **Fonts:** Arabic headings Aref Ruqaa (hand-written Ruqaa); body/UI Cairo (both languages); English headings Cormorant Garamond; Cinzel stays for small Latin labels. Replaces Amiri / IBM Plex Sans Arabic.
 - **Look:** pill buttons, 16px card radius, soft shadows and hover lift; reusable UI primitives in `src/components/ui/` (Button, IconButton, Card, SectionHeading).

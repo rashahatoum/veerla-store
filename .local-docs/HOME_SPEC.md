@@ -3,6 +3,8 @@
 > هذا الملف هو المرجع الدقيق لتنفيذ الصفحة الرئيسية لمتجر Veerla Store.
 > **الأولوية عند التعارض:** ملاحظات صاحبة المتجر + لقطات الشاشة المرفقة ← ثم هذا الملف ← ثم ملفات `design-reference/`.
 
+> **Superseded visuals (2026-12-18, D-010):** the colors, fonts, velvet, gold, feather and butterfly styling in this file and in `design-reference/*.dc.html` no longer apply. The visual source of truth is `BRAND_GUIDELINES.md`. Section order and content rules are kept only where D-004, D-005 and D-010 confirm them.
+
 ---
 
 ## 0. السياق التقني

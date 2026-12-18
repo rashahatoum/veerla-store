@@ -1,6 +1,6 @@
-# CLAUDE.md — VEERLA Homewear / Claude Code Instructions
+# CLAUDE.md — Veerla Store / Claude Code Instructions
 
-VEERLA is a premium Arabic-first homewear, pajamas and underwear e-commerce store, with WhatsApp checkout and a private operations dashboard for catalog, inventory, orders, costs and profitability. The name is inspired by the Dutch word **veer** (feather). Keep the experience simple for shoppers and accurate for the owner.
+VEERLA is a gender-neutral contemporary fashion brand (original in-house designs; customer ideas may inspire future collections). Veerla Store is its Arabic-first e-commerce store, with WhatsApp checkout and a private operations dashboard for catalog, inventory, orders, costs and profitability. The name is inspired by the Dutch word **veer** (feather). Keep the experience simple for shoppers and accurate for the owner.
 
 ## Language — mandatory for every reply
 
@@ -25,6 +25,7 @@ VEERLA is a premium Arabic-first homewear, pajamas and underwear e-commerce stor
 | API contracts, when confirmed | `.local-docs/API-CONTRACT.md` |
 | Living handoff for the Laravel developer (keep updated + changelog) | `.local-docs/BACKEND_REQUIREMENTS.md` |
 | UX research of reference stores | `.local-docs/ECOMMERCE_BENCHMARK.md` |
+| Brand: palette, tokens, fonts, logo, voice | `.local-docs/BRAND_GUIDELINES.md` |
 
 Do not put secrets, passwords, tokens, real customer details or private phone numbers in tracked documentation.
 
@@ -40,10 +41,11 @@ Do not put secrets, passwords, tokens, real customer details or private phone nu
 
 ## Visual identity
 
-- Match the supplied VEERLA brand reference: premium, feminine, warm, soft, understated; feather and delicate butterfly motifs used sparingly.
-- **Home page source of truth:** `.local-docs/HOME_SPEC.md` + `.local-docs/design-reference/*.dc.html` + the owner's annotated screenshots (owner notes win on conflict). Brand images live in `public/assets/imgs/veerla/` (the spec's `public/images/veerla/` path is outdated).
-- Palette: tokens from HOME_SPEC §2 in `src/app/globals.css` (`plum-950…700`, `mauve-600/500`, `gold-500/300/700`, `nude-100`, `ivory`, …). Gold `#C9A46C` is never text on light backgrounds — use `gold-700`.
-- Typography (D-005): Aref Ruqaa (Arabic headings), Cairo (body/UI, both languages), Cormorant Garamond (English headings + soft italic phrases), Cinzel (small spaced Latin labels).
+- **Source of truth: `.local-docs/BRAND_GUIDELINES.md`** (D-010). The direction is Modern Fashion Editorial: gender-neutral, calm, light chalk backgrounds, photography first, one deep Slate brand color, and Champagne used sparingly. `HOME_SPEC.md` still describes home *sections and content*; its visuals and `design-reference/*` are superseded.
+- Palette: semantic tokens only (`canvas`, `surface`, `ink`, `ink-muted`, `brand`, `on-brand`, `accent`, `accent-ink`, `line` …) in `src/app/globals.css`. Champagne `accent` is never text on light backgrounds; use `accent-ink`. Product colors and photos are data, not tokens.
+- Typography: Alexandria (Arabic), Manrope (English and all prices), Cinzel Medium only for the "VEERLA" name as text. No letter-spacing or uppercase on Arabic.
+- Logo: the designer's files in `public/assets/imgs/veerla/` (full, feather and words layers on one 1000×588 canvas). Never rebuild it with text. Keep the CSS writing animation.
+- Copy: Modern Standard, gender-neutral Arabic (rules in BRAND_GUIDELINES §6). Titles use "Veerla Store". Never promise manufacture of customer ideas or custom tailoring.
 - Shared UI primitives live in `src/components/ui/` (Button, IconButton, Card, SectionHeading): reuse them instead of re-styling buttons/cards per section.
 - Motion: CSS only (`src/styles/motion.css`), no animation libraries; always honour `prefers-reduced-motion`; content visible without JS.
 - Theme: all colors and font roles in the `@theme` blocks of `src/app/globals.css` (font files in `src/app/fonts.ts`). **Tailwind spacing unit is 1px** (`p-16` = 16px) — see DEVELOPMENT_GUIDELINES.md → Styling.
