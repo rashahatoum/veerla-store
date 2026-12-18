@@ -24,7 +24,7 @@ export function CartBagLink({ labels }: Props) {
       {count > 0 && (
         <span
           aria-hidden="true"
-          className="absolute -top-2 -end-2 flex h-20 min-w-20 items-center justify-center rounded-full bg-gold-500 px-5 text-[11px] font-bold text-plum-900 shadow-soft"
+          className="absolute -top-2 -end-2 flex h-20 min-w-20 items-center justify-center rounded-full bg-brand px-5 font-numeric text-[11px] font-semibold text-on-brand ring-2 ring-canvas"
         >
           {count > 99 ? "99+" : count}
         </span>

@@ -1,25 +1,17 @@
 "use client";
-// Client island (the only JS in the hero). Renders nothing visible; on its
-// parent <section> it:
-// - pauses the velvet breathing while the hero is off screen,
-// - marks the logo intro as played after client-side navigations to home
-//   (hard loads are handled by the inline intro script).
+// Client island of the hero (besides the replay button):
+// 1. marks the logo intro as played after client-side navigations to home
+//    (hard loads are handled by the inline intro script);
+// 2. "light on satin": a soft highlight over the fabric that follows the mouse
+//    (CSS variables only, one rAF per frame; off for touch and reduced motion).
 
 import { useEffect, useRef } from "react";
 import { INTRO_DURATION_MS, INTRO_STORAGE_KEY } from "./intro";
 
 export function HeroEffects() {
-  const markerRef = useRef<HTMLSpanElement>(null);
+  const lightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hero = markerRef.current?.parentElement;
-    if (!hero) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      hero.toggleAttribute("data-offscreen", !entry.isIntersecting);
-    });
-    observer.observe(hero);
-
     let introTimer: number | undefined;
     try {
       if (!sessionStorage.getItem(INTRO_STORAGE_KEY)) {
@@ -31,12 +23,33 @@ export function HeroEffects() {
     } catch {
       // Storage unavailable: the intro may replay, which is harmless.
     }
+    return () => window.clearTimeout(introTimer);
+  }, []);
 
+  useEffect(() => {
+    const light = lightRef.current;
+    const stage = light?.parentElement;
+    if (!light || !stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = stage.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        light.style.setProperty("--lx", `${x}%`);
+        light.style.setProperty("--ly", `${y}%`);
+      });
+    };
+    stage.addEventListener("pointermove", onMove);
     return () => {
-      observer.disconnect();
-      window.clearTimeout(introTimer);
+      stage.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  return <span ref={markerRef} hidden />;
+  return <div ref={lightRef} aria-hidden="true" className="satin-light absolute inset-0 -z-10" />;
 }

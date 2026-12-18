@@ -15,6 +15,7 @@ export async function NewArrivals({ products }: { products: ProductSummary[] }) 
       action={{ href: `/${locale}/products?sort=newest`, label: dict.actions.viewAll }}
       products={products}
       layout="carousel"
+      tone="fall"
     />
   );
 }

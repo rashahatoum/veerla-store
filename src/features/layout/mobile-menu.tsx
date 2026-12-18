@@ -25,7 +25,7 @@ export function MobileMenu({ links, labels, switches, home }: Props) {
         type="button"
         popoverTarget={MENU_ID}
         aria-label={labels.open}
-        className={iconButtonClass("glass", "lg:hidden")}
+        className={iconButtonClass("plain", "xl:hidden")}
       >
         <MenuIcon />
       </button>
@@ -33,20 +33,20 @@ export function MobileMenu({ links, labels, switches, home }: Props) {
       <div
         id={MENU_ID}
         popover="auto"
-        className="slide-panel m-0 h-dvh max-h-none w-[min(320px,86vw)] border-0 bg-plum-950 p-0 text-ivory-text inset-y-0 inset-e-0 inset-s-auto backdrop:bg-plum-950/60"
+        className="slide-panel m-0 h-dvh max-h-none w-[min(340px,88vw)] border-0 bg-canvas p-0 text-ink shadow-lift inset-y-0 inset-e-0 inset-s-auto backdrop:bg-ink/50"
       >
         {/* Opens from the end side, next to the menu button. */}
-        <div className="flex h-full flex-col gap-24 border-s border-gold-500/40 px-24 py-20">
+        <div className="flex h-full flex-col gap-24 px-24 py-20">
           {/* Logo at the start, close button where the menu button was (end). */}
           <ClosePopoverOnLink>
-            <div className="flex items-center justify-between gap-12 border-b border-gold-500/40 pb-16">
-              <HeaderLogo href={home.href} label={home.label} className="h-64 w-100" />
+            <div className="flex items-center justify-between gap-12 border-b border-line pb-16">
+              <HeaderLogo href={home.href} label={home.label} className="h-56 w-96" />
               <button
                 type="button"
                 popoverTarget={MENU_ID}
                 popoverTargetAction="hide"
                 aria-label={labels.close}
-                className={iconButtonClass("glass")}
+                className={iconButtonClass("plain")}
               >
                 <CloseIcon />
               </button>
@@ -57,10 +57,12 @@ export function MobileMenu({ links, labels, switches, home }: Props) {
             <nav aria-label={labels.nav}>
               <ul className="flex flex-col">
                 {links.map((link) => (
-                  <li key={link.href} className="border-b border-gold-500/20">
+                  <li key={link.href} className="border-b border-line">
                     <Link
                       href={link.href}
-                      className="flex min-h-48 items-center text-base font-medium hover:text-gold-300"
+                      className={`flex min-h-52 items-center text-base font-medium transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-focus ${
+                        link.highlight ? "text-brand" : ""
+                      }`}
                     >
                       {link.label}
                     </Link>

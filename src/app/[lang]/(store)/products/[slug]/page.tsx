@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Price } from "@/components/commerce/price";
 import { ProductsSection } from "@/components/commerce/products-section";
+import { Container } from "@/components/ui/container";
 import { ProductDetails, ProductHeader, ProductTrust, SizeGuide } from "@/features/product/product-info";
 import {
   ProductPurchase,
@@ -56,27 +57,27 @@ export default function ProductPage({ params }: PageProps<"/[lang]/products/[slu
 
 function ProductPageSkeleton() {
   return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-1360 animate-pulse px-16 pt-20 pb-72 md:px-32 md:pt-28">
-      <div className="mb-20 h-14 w-200 rounded-full bg-nude-100" />
+    <Container aria-hidden="true" className="animate-pulse pt-20 pb-72 md:pt-28">
+      <div className="mb-20 h-14 w-200 rounded-full bg-surface-muted" />
       <div className="grid gap-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-        <div className="aspect-3/4 w-full rounded-card bg-nude-100 lg:mx-auto lg:h-[calc(100dvh-160px)] lg:w-auto" />
-        <div className="flex flex-col gap-16 rounded-card bg-nude-100/60 p-24">
-          <div className="h-12 w-120 rounded-full bg-nude-100" />
-          <div className="h-40 w-240 rounded-full bg-nude-100" />
-          <div className="h-28 w-80 rounded-full bg-nude-100" />
+        <div className="aspect-3/4 w-full rounded-card bg-surface-muted lg:mx-auto lg:h-[calc(100dvh-160px)] lg:w-auto" />
+        <div className="flex flex-col gap-16 rounded-card bg-surface-sunken/60 p-24">
+          <div className="h-12 w-120 rounded-full bg-surface-muted" />
+          <div className="h-40 w-240 rounded-full bg-surface-muted" />
+          <div className="h-28 w-80 rounded-full bg-surface-muted" />
           <div className="mt-16 flex gap-10">
-            <div className="size-44 rounded-full bg-nude-100" />
-            <div className="size-44 rounded-full bg-nude-100" />
+            <div className="size-44 rounded-full bg-surface-muted" />
+            <div className="size-44 rounded-full bg-surface-muted" />
           </div>
           <div className="flex gap-8">
             {Array.from({ length: 4 }, (_, index) => (
-              <div key={index} className="h-44 w-52 rounded-btn bg-nude-100" />
+              <div key={index} className="h-44 w-52 rounded-btn bg-surface-muted" />
             ))}
           </div>
-          <div className="mt-8 h-52 w-full rounded-btn bg-nude-100" />
+          <div className="mt-8 h-52 w-full rounded-btn bg-surface-muted" />
         </div>
       </div>
-    </div>
+    </Container>
   );
 }
 
@@ -146,27 +147,27 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/products/
     trust: <ProductTrust settings={settings} />,
   };
 
-  const crumbSeparator = <li aria-hidden="true" className="size-4 rotate-45 bg-gold-500/70" />;
+  const crumbSeparator = <li aria-hidden="true" className="h-12 w-px bg-line-strong/50" />;
 
-  // Ivory product area → nude reviews band (silk edge) → ivory related → footer.
+  // Chalk product area → Dusty Blue reviews band → Chalk related → footer.
   return (
     <>
-      <div className="mx-auto flex w-full max-w-1360 flex-col gap-20 px-16 pt-20 pb-72 md:px-32 md:pt-28">
+      <Container className="flex flex-col gap-20 pt-20 pb-72 md:pt-28">
         <nav aria-label={t.breadcrumb}>
-          <ol className="flex flex-wrap items-center gap-10 text-sm text-mauve-600">
+          <ol className="flex flex-wrap items-center gap-10 text-sm text-ink-muted">
             <li>
-              <Link href={`/${locale}`} className="hover:text-plum-700">
+              <Link href={`/${locale}`} className="hover:text-brand">
                 {t.home}
               </Link>
             </li>
             {crumbSeparator}
             <li>
-              <Link href={`/${locale}/products`} className="hover:text-plum-700">
+              <Link href={`/${locale}/products`} className="hover:text-brand">
                 {dict.nav.products}
               </Link>
             </li>
             {crumbSeparator}
-            <li aria-current="page" className="font-semibold text-plum-900">
+            <li aria-current="page" className="font-semibold text-ink">
               {name}
             </li>
           </ol>
@@ -177,7 +178,7 @@ async function ProductContent({ params }: { params: PageProps<"/[lang]/products/
           <ProductPurchase {...purchase} />
         </Suspense>
         <SizeGuide product={product} />
-      </div>
+      </Container>
 
       <ProductReviews product={product} reviews={reviews} />
 

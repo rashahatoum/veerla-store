@@ -1,26 +1,16 @@
-/* VEERLA motion — pure CSS, values from .local-docs/HOME_SPEC.md §4.
+/* VEERLA motion — pure CSS (HOME_SPEC.md §4, revised in D-010: no velvet, silk waves or gold button sheen).
    Rules: animate only transform / opacity / clip-path / background-position;
    default state without JS = everything visible; reduced motion = final state. */
 
-/* §4.2 Living velvet */
-.velvet {
-  animation: velvetBreath 26s ease-in-out infinite alternate;
-  transform-origin: 60% 40%;
-  will-change: transform;
-}
-[data-offscreen] .velvet {
-  animation-play-state: paused;
-}
-@keyframes velvetBreath {
-  from { transform: scale(1.06); }
-  to { transform: scale(1.13) translate(-1.6%, 1.2%); }
-}
-
 /* §4.1 The feather writes the logo */
+/* Layers: veerla-logo-feather.webp + veerla-logo-words.webp on one 1000×588 canvas. */
 .logo-stage {
   position: relative;
-  width: min(540px, 80vw);
-  aspect-ratio: 967 / 625;
+  /* As wide as the hero allows, but capped by the viewport height so the whole
+     hero (logo, slogan, copy, buttons) fits one screen on laptops (min-h-svh):
+     480px ≈ header strip + paddings + text + buttons. */
+  width: min(94vw, 1120px, max(300px, calc((100svh - 480px) * 1000 / 588)));
+  aspect-ratio: 1000 / 588;
 }
 .logo-stage img {
   position: absolute;
@@ -35,7 +25,7 @@
   animation-play-state: paused;
 }
 .lg-feather {
-  transform-origin: 46% 38%;
+  transform-origin: 37% 34%; /* centre of the feather on the canvas */
   animation: featherFall 1.9s cubic-bezier(0.33, 0, 0.2, 1) 0.2s both;
 }
 @keyframes featherFall {
@@ -46,7 +36,8 @@
   100% { opacity: 1; transform: none; }
 }
 
-/* Physical inset on purpose: the logo is Latin, so it is written left → right even in RTL. */
+/* Physical inset on purpose: the logo is Latin, so it is written left → right even in RTL.
+   The wordmark layer also carries the V, so the feather lands on a written V. */
 .lg-words {
   animation: writeIn 1.5s cubic-bezier(0.65, 0, 0.35, 1) 1.8s both;
 }
@@ -57,38 +48,40 @@
 
 .lg-pen {
   position: absolute;
-  left: 2%;
-  top: 64%;
-  width: 18px;
-  height: 18px;
-  margin: -9px;
+  left: 1%;
+  top: 70%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff6dd 0, #e2c08a 38%, rgba(226, 192, 138, 0) 70%);
-  box-shadow: 0 0 26px 10px rgba(255, 214, 150, 0.4);
+  /* Warm light that follows the pen along the wordmark baseline. */
+  background: radial-gradient(circle, var(--color-white) 0, var(--color-accent-soft) 40%, transparent 70%);
+  box-shadow: 0 0 22px 8px color-mix(in srgb, var(--color-accent-soft) 55%, transparent);
   opacity: 0;
   pointer-events: none;
   animation: penMove 1.5s cubic-bezier(0.65, 0, 0.35, 1) 1.8s both;
 }
 @keyframes penMove {
-  0% { left: 2%; top: 64%; opacity: 0; }
+  0% { left: 1%; top: 58%; opacity: 0; }
   10% { opacity: 1; }
-  35% { top: 72%; }
-  62% { top: 63%; }
+  20% { left: 18%; top: 84%; }
+  40% { top: 72%; }
+  70% { top: 74%; }
   88% { opacity: 1; }
-  100% { left: 97%; top: 68%; opacity: 0; }
+  100% { left: 98%; top: 76%; opacity: 0; }
 }
 
 .lg-sheen {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask: url(/assets/imgs/veerla/logo-gold.webp) center / 100% 100% no-repeat;
-  mask: url(/assets/imgs/veerla/logo-gold.webp) center / 100% 100% no-repeat;
+  -webkit-mask: url(/assets/imgs/veerla/veerla-logo.webp) center / 100% 100% no-repeat;
+  mask: url(/assets/imgs/veerla/veerla-logo.webp) center / 100% 100% no-repeat;
   background: linear-gradient(
       105deg,
-      rgba(255, 255, 255, 0) 38%,
-      rgba(255, 249, 228, 0.95) 50%,
-      rgba(255, 255, 255, 0) 62%
+      transparent 38%,
+      color-mix(in srgb, var(--color-white) 90%, transparent) 50%,
+      transparent 62%
     )
     no-repeat;
   background-size: 300% 100%;
@@ -136,34 +129,6 @@
   animation: sheen 1.4s ease-out 3.35s both;
 }
 
-/* §4.3 Gold sheen on buttons */
-.btn-gold {
-  position: relative;
-  overflow: hidden;
-  transition: box-shadow 0.4s ease, transform 0.4s ease;
-}
-.btn-gold::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    rgba(255, 255, 255, 0) 30%,
-    rgba(255, 250, 236, 0.8) 50%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  transform: translateX(130%);
-}
-.btn-gold:hover {
-  box-shadow: 0 12px 32px rgba(201, 164, 108, 0.38);
-  transform: translateY(-1px);
-}
-.btn-gold:hover::after {
-  transform: translateX(-130%);
-  transition: transform 0.9s ease;
-}
-
 /* Header logo sheen (pages other than home) */
 .header-logo-sheen {
   filter: brightness(1.9) saturate(0.55);
@@ -176,62 +141,125 @@
   transition: clip-path 0.9s ease;
 }
 
-/* Announcement ticker (phones only — see SiteHeader). Two identical copies
-   move by exactly one copy's width, so the loop has no visible jump. */
-/* display stays in Tailwind (`flex sm:hidden`): unlayered CSS would beat `sm:hidden`. */
-.announce-ticker {
-  width: max-content;
-  animation: tickerLtr 24s linear infinite;
-}
-[dir="rtl"] .announce-ticker {
-  animation-name: tickerRtl;
-}
-.announce-ticker:hover {
-  animation-play-state: paused;
-}
-@keyframes tickerLtr {
-  to { transform: translateX(-50%); }
-}
-@keyframes tickerRtl {
-  to { transform: translateX(50%); }
-}
-
-/* §4.4 Silk edges */
-.wave-box {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 64px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.wave {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  animation: waveDrift 30s linear infinite;
-}
-.wave.slow {
-  animation-duration: 46s;
-  animation-direction: reverse;
-}
-@keyframes waveDrift {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-/* §4.4 Section reveal ("silk curtain"), scroll-driven, no JS */
+/* Scroll-driven effects (no JS). Without support everything simply sits still. */
 @supports (animation-timeline: view()) {
-  .reveal {
-    animation: silkReveal linear both;
-    animation-timeline: view();
-    animation-range: entry 5% cover 30%;
+  /* Header capsule settles once the page scrolls: a little slimmer, deeper shadow. */
+  .nav-capsule {
+    animation: capsuleSettle linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
   }
-  @keyframes silkReveal {
-    from { opacity: 0; clip-path: inset(0 0 24% 0); transform: translateY(42px); }
-    to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+  @keyframes capsuleSettle {
+    to {
+      height: 52px;
+      box-shadow: 0 16px 40px -14px color-mix(in oklab, var(--color-brand-active) 45%, transparent);
+    }
+  }
+
+  /* Slogan band: two rows drift in opposite directions while the band crosses
+     the viewport. Without support the rows simply sit still. */
+  .marquee-row {
+    animation: marqueeA linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .marquee-row.is-reverse {
+    animation-name: marqueeB;
+  }
+  @keyframes marqueeA {
+    from { transform: translateX(-4%); }
+    to { transform: translateX(-34%); }
+  }
+  @keyframes marqueeB {
+    from { transform: translateX(-34%); }
+    to { transform: translateX(-4%); }
+  }
+  /* RTL rows start at the right edge and overflow to the left: mirror the drift. */
+  [dir="rtl"] .marquee-row { animation-name: marqueeRtlA; }
+  [dir="rtl"] .marquee-row.is-reverse { animation-name: marqueeRtlB; }
+  @keyframes marqueeRtlA {
+    from { transform: translateX(4%); }
+    to { transform: translateX(34%); }
+  }
+  @keyframes marqueeRtlB {
+    from { transform: translateX(34%); }
+    to { transform: translateX(4%); }
+  }
+
+  /* About photo: drifts inside its frame (parallax). */
+  .parallax-img {
+    scale: 1.14;
+    animation: parallaxDrift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  @keyframes parallaxDrift {
+    from { translate: 0 -6%; }
+    to { translate: 0 6%; }
+  }
+
+  /* About text "inks in" from top to bottom while it is read. */
+  .read-fill {
+    color: transparent;
+    background: linear-gradient(to bottom, var(--color-ink) 50%, color-mix(in oklab, var(--color-ink) 22%, transparent) 50%);
+    background-size: 100% 200%;
+    background-clip: text;
+    animation: readFill linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 55%;
+  }
+  @keyframes readFill {
+    from { background-position: 0 100%; }
+    to { background-position: 0 0; }
+  }
+}
+
+/* Idea builder: the sketch redraws whenever the piece changes (paths use pathLength="1"). */
+.sketch-draw {
+  stroke-dasharray: 1;
+  animation: sketchDraw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes sketchDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Product photo tilt + light (ProductCardColors sets --rx/--ry/--lx/--ly on hover). */
+.tilt-photo {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-photo .satin-light {
+  opacity: 0;
+}
+.tilt-photo:hover .satin-light {
+  opacity: 1;
+}
+
+/* Slider thread: the sewn part grows as the rail scrolls (Carousel). The
+   rail declares the timeline; its wrapper scopes the name to this slider. */
+.rail-scope {
+  timeline-scope: --rail;
+}
+.rail-track {
+  scroll-timeline: --rail inline;
+}
+.rail-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .rail-progress {
+    display: block;
+    transform-origin: left;
+    animation: railSew linear both;
+    animation-timeline: --rail;
+  }
+  [dir="rtl"] .rail-progress {
+    transform-origin: right;
+  }
+  @keyframes railSew {
+    from { transform: scaleX(0.08); }
+    to { transform: scaleX(1); }
   }
 }
 
@@ -294,13 +322,15 @@
     transition: none;
   }
   .shake,
-  .velvet,
   .lg-feather,
   .lg-words,
   .lg-sheen,
   .rise,
-  .wave,
-  .reveal,
+  .sketch-draw,
+  .marquee-row,
+  .parallax-img,
+  .read-fill,
+  .nav-capsule,
   .logo-stage:hover .lg-sheen,
   [data-intro="seen"] .logo-stage:hover .lg-sheen {
     animation: none !important;
@@ -308,29 +338,14 @@
   .lg-pen {
     display: none;
   }
-  /* Ticker: no movement — show every announcement wrapped and centered. */
-  .announce-ticker {
-    animation: none;
-    width: auto;
-    justify-content: center;
-    padding-inline: 16px;
+  .tilt-photo {
+    transform: none !important;
   }
-  .announce-ticker > ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 4px;
-    padding-inline-end: 0;
-  }
-  .announce-ticker > ul[aria-hidden="true"] {
+  .satin-light {
     display: none;
   }
-  .btn-gold,
-  .btn-gold::after,
   .header-logo-sheen {
     transition: none !important;
-  }
-  .btn-gold:hover {
-    transform: none;
   }
   html {
     scroll-behavior: auto;

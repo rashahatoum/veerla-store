@@ -4,22 +4,26 @@ import { cx } from "@/lib/cx";
 
 /**
  * Round icon buttons.
- * - "glass": on velvet / dark backgrounds (header).
- * - "light": on light backgrounds or floating over photos (wishlist on cards).
+ * - "plain": on the light header and light panels.
+ * - "light": with a hairline edge, on tinted bands or over photos (carousel arrows).
+ * - "on-brand": on Slate surfaces (footer).
+ * - "danger": destructive actions (remove from bag) — red icon, red tint on hover.
  */
-export type IconButtonTone = "glass" | "light";
+export type IconButtonTone = "plain" | "light" | "on-brand" | "danger";
 
 const base =
-  "relative inline-flex size-44 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow,transform] duration-300 hover:-translate-y-1 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2";
+  "relative inline-flex size-44 shrink-0 items-center justify-center rounded-full transition-[background-color,color,border-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const tones: Record<IconButtonTone, string> = {
-  glass:
-    "border border-ivory-text/15 bg-ivory-text/8 text-ivory-text backdrop-blur-sm hover:border-gold-300/60 hover:bg-gold-500/20 hover:text-gold-300 hover:shadow-glow focus-visible:outline-gold-300",
+  plain: "text-ink hover:bg-brand-soft hover:text-brand focus-visible:outline-focus",
   light:
-    "bg-card/90 text-plum-700 shadow-soft backdrop-blur-sm hover:bg-card hover:text-sale hover:shadow-lift focus-visible:outline-plum-700",
+    "border border-line bg-surface text-ink hover:border-brand hover:text-brand focus-visible:outline-focus",
+  "on-brand":
+    "border border-on-brand/30 text-on-brand hover:border-on-brand hover:bg-on-brand/10 focus-visible:outline-on-brand",
+  danger: "text-danger hover:bg-danger-soft active:bg-danger-soft focus-visible:outline-danger",
 };
 
-export function iconButtonClass(tone: IconButtonTone = "glass", className?: string) {
+export function iconButtonClass(tone: IconButtonTone = "plain", className?: string) {
   return cx(base, tones[tone], className);
 }
 

@@ -10,11 +10,12 @@ function pick(ids: number[]) {
 /** Default home content — what the dashboard starts with. */
 export const mockHomeContent: HomeContent = {
   hero: {
+    // Full-bleed hero background (landscape). Owner-managed; decorative here (empty alt).
     background: {
-      url: "/assets/imgs/veerla/velvet.jpg",
-      width: 1600,
-      height: 900,
-      alt: { ar: "", en: "" }, // decorative
+      url: "/assets/imgs/veerla/hero-fabric.webp",
+      width: 1672,
+      height: 941,
+      alt: { ar: "", en: "" },
     },
   },
   offers: { enabled: true, products: pick([7]) },
@@ -23,33 +24,23 @@ export const mockHomeContent: HomeContent = {
   about: {
     enabled: true,
     image: {
-      url: "/assets/imgs/veerla/about-story.webp",
-      width: 1200,
-      height: 1500,
+      url: "/assets/imgs/veerla/about-studio.webp",
+      width: 1122,
+      height: 1402,
       alt: {
-        ar: "مشغل VEERLA: مانيكان بجاكيت خمري ووشاح مطبوع بالريش، ودفتر تصاميم، وعلبة هدية VEERLA بشريطة ساتان",
-        en: "The VEERLA studio: a mannequin in a burgundy jacket with a feather-print scarf, a sketchbook, and a VEERLA gift box with a satin ribbon",
+        ar: "استوديو VEERLA: رسومات تصميم لهودي وجاكيت وبنطال، وعيّنات أقمشة، وماكينة خياطة تدرز قماشاً كحلياً",
+        en: "The VEERLA studio: design sketches of a hoodie, a jacket and trousers, fabric swatches, and a sewing machine stitching navy fabric",
       },
     },
-    title: { ar: "من نحن | حكاية VEERLA", en: "About Us | The Story of VEERLA" },
-    lead: {
-      ar: "لأن الأناقة ليست مجرد ما نرتديه، بل ما نشعر به.",
-      en: "Because elegance isn't just about what you wear, but how you feel.",
-    },
+    title: { ar: "من نحن", en: "About Us" },
+    lead: { ar: "تصاميم تحمل بصمتنا.", en: "Our Signature Designs." },
     body: [
       {
-        ar: "وُلدت VEERLA من شغف بالتفاصيل الجميلة، ورغبة في تقديم أزياء نسائية بجودة عالية وتصاميم مميزة تحمل بصمتنا الخاصة، تجمع بين الراحة والأناقة وتعكس شخصية كل امرأة.",
-        en: "VEERLA was born from a passion for beautiful details and a desire to create women's fashion that combines premium quality, comfort, and unique designs that reflect every woman's individuality.",
-      },
-      {
-        ar: "ونؤمن أن أجمل التصاميم قد تبدأ من فكرة لديكِ! فإذا كنتِ تحلمين بموديل لم تجديه في الأسواق، شاركينا فكرتكِ، فقد تكون مصدر إلهام لقطعتنا القادمة.",
-        en: "We believe the most beautiful designs can begin with your imagination! If you've been dreaming of a style you can't find anywhere, share your idea with us. It might just inspire our next creation.",
+        ar: "في VEERLA، نؤمن أن التفرّد يبدأ بفكرة. نصمّم قطعاً تحمل بصمتنا، ونجمع بين جودة الخامات والاهتمام بالتفاصيل لنقدّم أزياء تعبّر عن شخصيتك. ولأن الإبداع يبدأ أحياناً منك، قد تصبح فكرتك تصميمنا القادم.",
+        en: "At VEERLA, we believe individuality begins with an idea. We create original designs that combine quality materials, thoughtful details, and distinctive style. And because creativity sometimes starts with you, your idea could become our next creation.",
       },
     ],
-    closing: {
-      ar: "VEERLA — صُممت لتشبهكِ، لا لتشبهي غيركِ.",
-      en: "VEERLA — Designed to reflect you, not to make you look like everyone else.",
-    },
+    closing: { ar: "من الفكرة إلى أدق التفاصيل.", en: "From Concept to Creation." },
   },
   reviews: { enabled: true, items: placeholderReviews.slice(0, 4) },
 };

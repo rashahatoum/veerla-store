@@ -16,7 +16,7 @@ export async function BestSellersSection({ products }: { products: ProductSummar
       products={products}
       layout="carousel"
       ranked
-      tone="nude"
+      tone="rise"
     />
   );
 }

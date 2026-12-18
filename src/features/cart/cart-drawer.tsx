@@ -69,14 +69,14 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
       role="dialog"
       aria-labelledby="cart-drawer-title"
       onToggle={onToggle}
-      className="slide-panel m-0 h-dvh max-h-none w-[min(420px,92vw)] border-0 bg-ivory p-0 text-plum-900 shadow-lift inset-y-0 inset-e-0 inset-s-auto backdrop:bg-plum-950/50"
+      className="slide-panel m-0 h-dvh max-h-none w-[min(420px,92vw)] border-0 bg-canvas p-0 text-ink shadow-lift inset-y-0 inset-e-0 inset-s-auto backdrop:bg-ink/50"
     >
-      <div onClick={closeOnLink} className="flex h-full flex-col border-s border-gold-500/40">
-        <div className="flex items-center justify-between gap-12 border-b border-gold-500/30 px-20 py-16">
-          <h2 id="cart-drawer-title" className="text-2xl">
+      <div onClick={closeOnLink} className="flex h-full flex-col">
+        <div className="flex items-center justify-between gap-12 border-b border-line px-20 py-16">
+          <h2 id="cart-drawer-title" className="text-h3">
             {labels.title}
             {pieces > 0 && (
-              <span className="ms-8 font-sans text-sm text-mauve-600">({piecesLabel(labels, pieces)})</span>
+              <span className="ms-8 font-sans text-sm text-ink-muted">({piecesLabel(labels, pieces)})</span>
             )}
           </h2>
           <button
@@ -85,7 +85,7 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
             popoverTarget={DRAWER_ID}
             popoverTargetAction="hide"
             aria-label={labels.close}
-            className="flex size-44 items-center justify-center rounded-full hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-plum-700"
+            className="flex size-44 items-center justify-center rounded-full hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-focus"
           >
             <CloseIcon />
           </button>
@@ -93,7 +93,7 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
 
         <p role="status" className="empty:hidden">
           {added && (
-            <span className="flex items-center gap-8 bg-nude-100 px-20 py-10 text-sm font-semibold text-plum-900">
+            <span className="flex items-center gap-8 bg-success-soft px-20 py-10 text-sm font-semibold text-success">
               <CheckIcon />
               {labels.added}
             </span>
@@ -104,7 +104,7 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
           {lines.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-8 py-40 text-center">
               <p className="text-lg font-semibold">{labels.empty}</p>
-              <p className="text-sm text-mauve-600">{labels.emptyHint}</p>
+              <p className="text-sm text-ink-muted">{labels.emptyHint}</p>
             </div>
           ) : shown ? (
             <ul aria-busy={loading}>
@@ -121,30 +121,30 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
               ))}
             </ul>
           ) : (
-            <p role="status" className="py-40 text-center text-sm text-mauve-600">
+            <p role="status" className="py-40 text-center text-sm text-ink-muted">
               {error ? labels.loadError : labels.loading}
             </p>
           )}
         </div>
 
-        <div className="flex flex-col gap-12 border-t border-gold-500/30 bg-card px-20 py-16">
+        <div className="flex flex-col gap-12 border-t border-line bg-surface px-20 py-16">
           {shown && (
             <>
               <div className="flex items-center justify-between font-semibold">
                 <span>{labels.subtotal}</span>
-                <PriceText price={shown.subtotal} sypSuffix={sypSuffix} className="text-lg font-bold text-plum-800" />
+                <PriceText price={shown.subtotal} sypSuffix={sypSuffix} className="text-lg font-semibold text-ink" />
               </div>
-              <p className="text-xs text-mauve-600">
+              <p className="text-xs text-ink-muted">
                 {labels.delivery}: {labels.deliveryLater}
               </p>
             </>
           )}
           {lines.length > 0 ? (
-            <ButtonLink href={`/${locale}/cart`} variant="plum" size="lg" className="w-full">
+            <ButtonLink href={`/${locale}/cart`} variant="primary" size="lg" className="w-full">
               {labels.checkout}
             </ButtonLink>
           ) : (
-            <ButtonLink href={`/${locale}/products`} variant="plum" size="lg" className="w-full">
+            <ButtonLink href={`/${locale}/products`} variant="primary" size="lg" className="w-full">
               {labels.browse}
             </ButtonLink>
           )}
@@ -164,7 +164,7 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
 
 function CheckIcon() {
   return (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gold-700">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );

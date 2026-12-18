@@ -124,15 +124,15 @@ export function ProductPurchaseView({
       <div className="grid gap-28 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-40">
         <Gallery key={color.slug} color={color} labels={labels} />
 
-        {/* Purchase panel: ivory card with a soft gold edge (brand, D-007). */}
-        <div className="flex min-w-0 flex-col gap-18 rounded-card border border-gold-500/30 bg-card p-20 shadow-soft md:p-24 lg:sticky lg:top-24 lg:max-h-[calc(100svh-96px)] lg:overflow-y-auto lg:[scrollbar-color:var(--color-gold-500)_transparent] lg:scrollbar-thin">
+        {/* Purchase panel: white card with a hairline edge (D-007, restyled in D-010). */}
+        <div className="flex min-w-0 flex-col gap-18 rounded-card border border-line bg-surface p-20 md:p-24 lg:sticky lg:top-24 lg:max-h-[calc(100svh-96px)] lg:overflow-y-auto lg:[scrollbar-color:var(--color-line-strong)_transparent] lg:scrollbar-thin">
           {header}
-          <GoldDivider />
+          <Divider />
 
           {/* Color */}
           <fieldset className="flex flex-col gap-12">
-            <legend className="mb-12 text-sm text-mauve-600">
-              {labels.color}: <span className="font-semibold text-plum-900">{color.name}</span>
+            <legend className="mb-12 text-sm text-ink-muted">
+              {labels.color}: <span className="font-semibold text-ink">{color.name}</span>
             </legend>
             <div className="flex flex-wrap gap-10">
               {colors.map((option) => (
@@ -149,7 +149,7 @@ export function ProductPurchaseView({
                   <span
                     aria-hidden="true"
                     style={{ backgroundColor: option.hex }}
-                    className="block size-40 rounded-full border border-border-strong shadow-[inset_0_0_0_3px_var(--color-card)] ring-offset-2 ring-offset-ivory transition peer-checked:ring-2 peer-checked:ring-gold-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-plum-700 peer-disabled:opacity-35"
+                    className="block size-40 rounded-full border border-line-strong shadow-[inset_0_0_0_3px_var(--color-surface)] ring-offset-2 ring-offset-canvas transition peer-checked:ring-2 peer-checked:ring-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-focus peer-disabled:opacity-35"
                   />
                   <span className="sr-only">{option.name}</span>
                 </label>
@@ -163,23 +163,23 @@ export function ProductPurchaseView({
             aria-describedby={sizeError ? "size-error" : undefined}
             className="flex flex-col gap-12"
           >
-            <legend className="mb-12 flex w-full items-center justify-between gap-12 text-sm text-mauve-600">
+            <legend className="mb-12 flex w-full items-center justify-between gap-12 text-sm text-ink-muted">
               <span>
                 {labels.size}
-                {size && <span className="font-semibold text-plum-900">: {size}</span>}
+                {size && <span className="font-semibold text-ink">: {size}</span>}
               </span>
               {hasSizeGuide && (
                 <button
                   type="button"
                   popoverTarget="size-guide"
-                  className="min-h-32 font-semibold text-plum-700 underline underline-offset-4 hover:text-gold-700 focus-visible:outline-2 focus-visible:outline-plum-700"
+                  className="min-h-32 font-semibold text-brand underline underline-offset-4 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-focus"
                 >
                   {labels.sizeGuide}
                 </button>
               )}
             </legend>
             {/* Ringed in red together with the warning after a failed "add". */}
-            <div className={cx("flex flex-col gap-12 rounded-field transition-[box-shadow,padding]", sizeError > 0 && "p-12 ring-2 ring-sale/60")}>
+            <div className={cx("flex flex-col gap-12 rounded-field transition-[box-shadow,padding]", sizeError > 0 && "p-12 ring-2 ring-danger/60")}>
             <div className="flex flex-wrap gap-8">
               {sizes.map((label) => {
                 const state = sizeState(label);
@@ -201,10 +201,10 @@ export function ProductPurchaseView({
                     <span
                       className={cx(
                         "flex h-48 min-w-56 items-center justify-center rounded-btn border px-16 text-sm font-semibold transition-colors",
-                        "border-border-strong bg-card text-plum-900 hover:border-plum-900",
-                        "peer-checked:border-plum-900 peer-checked:bg-plum-900 peer-checked:text-ivory-text",
-                        "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum-700",
-                        "peer-disabled:border-border peer-disabled:bg-transparent peer-disabled:text-mauve-600/50 peer-disabled:line-through",
+                        "border-line-strong bg-surface text-ink hover:border-brand",
+                        "peer-checked:border-brand peer-checked:bg-brand peer-checked:text-on-brand",
+                        "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
+                        "peer-disabled:border-line peer-disabled:bg-transparent peer-disabled:text-on-disabled peer-disabled:line-through",
                       )}
                     >
                       {label}
@@ -215,7 +215,7 @@ export function ProductPurchaseView({
               })}
             </div>
             {size && sizeState(size) === "low_stock" && (
-              <p className="text-sm font-semibold text-sale">{labels.lowStockSize}</p>
+              <p className="text-sm font-semibold text-danger">{labels.lowStockSize}</p>
             )}
             {sizeError > 0 && <SizeError key={sizeError} id="size-error" message={labels.chooseSize} />}
             </div>
@@ -225,22 +225,22 @@ export function ProductPurchaseView({
             {labels.addToCart}
           </Button>
           {trust}
-          <GoldDivider />
+          <Divider />
 
           {details}
         </div>
       </div>
 
       {/* Phones: price + add to bag always within reach. */}
-      <div data-sticky-buy className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 px-16 py-10 shadow-lift backdrop-blur-md lg:hidden">
+      <div data-sticky-buy className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-16 py-10 shadow-lift backdrop-blur-md lg:hidden">
         {/* The warning is repeated here: on phones the size group may be off screen. */}
         {sizeError > 0 && (
-          <p key={sizeError} aria-hidden="true" className="shake mb-8 text-center text-sm font-bold text-sale">
+          <p key={sizeError} aria-hidden="true" className="shake mb-8 text-center text-sm font-bold text-danger">
             {labels.chooseSize}
           </p>
         )}
         <div className="flex items-center gap-12">
-          <div className="shrink-0 text-base font-bold text-plum-800">{price}</div>
+          <div className="shrink-0 text-base font-bold text-ink">{price}</div>
           <Button size="lg" onClick={addToBag} className="flex-1">
             {labels.addToCart}
           </Button>
@@ -250,13 +250,12 @@ export function ProductPurchaseView({
   );
 }
 
-/** Gold line with a small diamond in the middle — the announcement-bar motif. */
-function GoldDivider() {
+/** Hairline with a short champagne accent at the start. */
+function Divider() {
   return (
-    <span aria-hidden="true" className="flex items-center gap-8">
-      <span className="h-px flex-1 bg-gold-500/40" />
-      <span className="size-5 rotate-45 bg-gold-500" />
-      <span className="h-px flex-1 bg-gold-500/40" />
+    <span aria-hidden="true" className="flex items-center">
+      <span className="h-px w-24 bg-accent" />
+      <span className="h-px flex-1 bg-line" />
     </span>
   );
 }
@@ -281,7 +280,7 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
   }
 
   const arrow =
-    "absolute top-1/2 z-10 hidden size-44 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-plum-900 shadow-soft ring-1 ring-gold-500/40 backdrop-blur-sm transition hover:bg-card hover:shadow-lift focus-visible:outline-2 focus-visible:outline-plum-700 disabled:pointer-events-none disabled:opacity-0 lg:flex";
+    "absolute top-1/2 z-10 hidden size-44 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink ring-1 ring-line backdrop-blur-sm transition hover:bg-surface hover:text-brand focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-0 lg:flex";
 
   return (
     // min-w-0: a grid item otherwise grows to fit the thumbnail strip's full width
@@ -289,7 +288,7 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
     // Desktop: thumbnails in a column on the outer side, main photo sized by the
     // viewport height (3:4), so photos + info fit one screen.
     <div className="flex w-full min-w-0 flex-col gap-12 lg:sticky lg:top-24 lg:flex-row-reverse lg:items-start">
-      <div className="relative overflow-hidden rounded-card bg-nude-100 ring-1 ring-gold-500/30 lg:aspect-3/4 lg:h-[min(calc(100svh-96px),820px)] lg:w-auto">
+      <div className="relative overflow-hidden rounded-card bg-surface-muted lg:aspect-3/4 lg:h-[min(calc(100svh-96px),820px)] lg:w-auto">
         <ul
           ref={listRef}
           aria-label={labels.gallery}
@@ -338,7 +337,7 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
             <span
               dir="ltr"
               aria-hidden="true"
-              className="absolute bottom-12 inset-e-12 rounded-full bg-plum-900/75 px-10 py-3 text-xs font-semibold text-ivory-text backdrop-blur-sm"
+              className="absolute bottom-12 inset-e-12 rounded-full bg-ink/75 px-10 py-3 text-xs font-semibold text-on-brand backdrop-blur-sm"
             >
               {index + 1} / {total}
             </span>
@@ -359,9 +358,9 @@ function Gallery({ color, labels }: { color: PurchaseColor; labels: PurchaseLabe
                 aria-label={labels.imageOf.replace("{n}", String(i + 1)).replace("{total}", String(total))}
                 aria-current={i === index ? "true" : undefined}
                 className={cx(
-                  "block w-64 overflow-hidden rounded-field bg-nude-100 ring-offset-2 ring-offset-ivory transition md:w-76 lg:w-72",
-                  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum-700",
-                  i === index ? "ring-2 ring-gold-500" : "opacity-60 ring-1 ring-border hover:opacity-100",
+                  "block w-64 overflow-hidden rounded-field bg-surface-muted ring-offset-2 ring-offset-canvas transition md:w-76 lg:w-72",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
+                  i === index ? "ring-2 ring-brand" : "opacity-60 ring-1 ring-line hover:opacity-100",
                 )}
               >
                 <Image

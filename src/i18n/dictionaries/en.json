@@ -1,26 +1,19 @@
 {
   "meta": {
-    "title": "Veerla Store",
-    "description": "Luxury velvet and satin homewear. Choose your piece and send your order on WhatsApp."
+    "title": "Veerla Store — Beyond the Ordinary",
+    "description": "VEERLA is an independent fashion brand: original in-house designs, quality materials and thoughtful details. Your idea could become our next creation."
   },
   "brand": {
     "name": "Veerla Store",
-    "tagline": "HOMEWEAR",
     "homeLabel": "Veerla Store — Home"
-  },
-  "announcement": {
-    "label": "Store announcements",
-    "delivery": "Home delivery or shipping",
-    "pickup": "Free pickup from the market",
-    "whatsapp": "Order easily via WhatsApp"
   },
   "nav": {
     "label": "Main menu",
-    "home": "Home",
     "products": "Products",
     "offers": "Offers",
     "bestSellers": "Best sellers",
     "newArrivals": "New arrivals",
+    "ideas": "Your idea",
     "about": "About us",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -37,7 +30,7 @@
     "close": "Close search",
     "clear": "Clear",
     "submit": "Search",
-    "placeholder": "Type, color or fabric… e.g. navy pajamas",
+    "placeholder": "Type, color or fabric… e.g. navy hoodie",
     "hint": "Search by name, type, color or fabric.",
     "searching": "Searching…",
     "noResults": "Nothing found for “{query}”",
@@ -55,38 +48,67 @@
     "usdName": "US dollar",
     "sypName": "Syrian pound",
     "languageLabel": "Language",
-    "switchTo": "العربية"
+    "switchTo": "العربية",
+    "switchToShort": "ع"
   },
   "money": {
     "sypSuffix": "SYP"
   },
   "hero": {
-    "eyebrow": "Winter 2026",
-    "eyebrowLatin": "Winter Edit",
-    "title": "Softness made for your moments at home",
-    "subtitle": "Luxury velvet and satin homewear, designed to bring warmth and elegance to every detail of your day.",
-    "ctaPrimary": "Shop the collection",
-    "ctaSecondary": "Discover gifts",
+    "eyebrow": "Different by Design",
+    "title": "Beyond the Ordinary",
+    "subtitle": "Contemporary fashion, designed in the VEERLA studio — original pieces, chosen materials and thoughtful details.",
+    "ctaPrimary": "Discover the Difference",
+    "ctaSecondary": "Share a design idea",
     "replayIntro": "replay the logo animation"
   },
   "values": {
-    "title": "Why VEERLA",
-    "soft": "Extra soft",
-    "breathable": "Breathable fabric",
-    "quality": "Lasting quality",
-    "comfort": "Home comfort"
+    "title": "What makes VEERLA different",
+    "original": "Original designs",
+    "originalText": "Every piece starts as a sketch in our studio.",
+    "materials": "Quality materials",
+    "materialsText": "Fabrics chosen to last and to feel right.",
+    "details": "Thoughtful details",
+    "detailsText": "From concept to creation.",
+    "ideas": "Inspired by you",
+    "ideasText": "Your idea. Our next creation."
+  },
+  "ideas": {
+    "title": "Your Idea. Our Next Creation.",
+    "text": "Have a piece in mind that you can't find anywhere? We'd love to hear about it — the cut, the color, the smallest detail. We review every idea we receive, and some may shape our future collections.",
+    "cta": "Share an idea on WhatsApp",
+    "note": "Sharing an idea doesn't mean it will be made or tailored for you; we select the ideas that fit our upcoming collections.",
+    "whatsappMessage": "Hello VEERLA, I have a design idea I'd like to share:",
+    "builder": {
+      "sheet": "Your idea sheet",
+      "typeLabel": "Piece",
+      "colorLabel": "Color",
+      "noteLabel": "Describe your idea (optional)",
+      "notePlaceholder": "e.g. relaxed fit, high collar, side pockets…",
+      "types": { "hoodie": "Hoodie", "jacket": "Jacket", "shirt": "Shirt", "pants": "Trousers" },
+      "colors": { "navy": "Navy", "sand": "Sand", "black": "Black", "grey": "Grey", "olive": "Olive", "ivory": "Ivory" },
+      "messageType": "Piece",
+      "messageColor": "Color",
+      "messageNote": "Idea"
+    }
   },
   "offers": {
     "title": "Offers",
-    "subtitle": "Selected pieces at special prices, for a limited time"
+    "subtitle": "Selected pieces from our designs at special prices.",
+    "limited": "Limited time",
+    "upTo": "Up to",
+    "viewAll": "All offers",
+    "savings": "Save {amount}",
+    "save": "{percent}% off"
   },
+  "marquee": ["Beyond the Ordinary", "Different by Design", "From Concept to Creation", "Our Signature Designs"],
   "bestSellers": {
     "title": "Best sellers",
-    "subtitle": "The pieces our customers love most"
+    "subtitle": "The pieces our customers choose most."
   },
   "reviews": {
     "title": "What our customers say",
-    "subtitle": "Real words from customers who tried VEERLA",
+    "subtitle": "Real experiences with VEERLA pieces.",
     "rating": "Rated {rating} out of 5"
   },
   "products": {
@@ -103,14 +125,14 @@
       "price_asc": "Price: low to high",
       "price_desc": "Price: high to low"
     },
-    "empty": "No products here right now — check back soon.",
+    "empty": "No products here right now — new designs are on the way.",
     "searchTitle": "Results for “{query}”",
     "relevance": "Best match",
     "clearSearch": "Clear search",
     "noResults": "Nothing found for “{query}”",
     "noResultsHint": "Check the spelling or try another word, like the piece's type, color or fabric.",
     "tryThese": "Try:",
-    "maybeYouLike": "You may like"
+    "maybeYouLike": "You may also like"
   },
   "productPage": {
     "breadcrumb": "Breadcrumb",
@@ -136,7 +158,7 @@
     "fabric": "Fabric",
     "care": "Care",
     "deliveryPayment": "Delivery, payment & returns",
-    "orderNote": "You send your order on WhatsApp; it is confirmed once we contact you.",
+    "orderNote": "Orders are sent on WhatsApp and confirmed once we contact you.",
     "related": "You may also like"
   },
   "carousel": {
@@ -145,7 +167,7 @@
   },
   "newArrivals": {
     "title": "New arrivals",
-    "subtitle": "Fresh pieces we picked for you"
+    "subtitle": "Our latest designs, from the studio to the store."
   },
   "product": {
     "lowStock": "Limited stock",
@@ -156,20 +178,20 @@
     "wasPrice": "Regular price:"
   },
   "howToOrder": {
-    "title": "How your order works",
-    "subtitle": "Three simple steps — your order is confirmed only once we contact you",
+    "title": "How ordering works",
+    "subtitle": "Three simple steps — your order is confirmed only once we contact you.",
     "step1Title": "Choose",
     "step1Text": "Pick your piece, color and size, and add it to your bag.",
     "step2Title": "Send your order",
-    "step2Text": "Fill in your details, delivery and payment method — your order reaches us on WhatsApp.",
+    "step2Text": "Fill in your details, delivery and payment method, then send the order details via WhatsApp.",
     "step3Title": "We confirm & deliver",
-    "step3Text": "We contact you to confirm, then deliver or you pick it up from the market."
+    "step3Text": "We contact you to confirm, then deliver — or you pick it up from the market."
   },
   "cart": {
     "title": "Your bag",
     "pageTitle": "Bag & checkout",
     "empty": "Your bag is empty for now.",
-    "emptyHint": "Browse the pieces and pick what you love.",
+    "emptyHint": "Our designs are waiting for you.",
     "browse": "Shop products",
     "added": "Added to your bag.",
     "pieces": "{count} pieces",
@@ -205,7 +227,18 @@
     "changed": "Something in your bag changed. Please review it and try again."
   },
   "checkout": {
-    "title": "Your details",
+    "title": "Checkout",
+    "progressLabel": "Checkout steps",
+    "stepOf": "Step {n} of {total}",
+    "steps": {
+      "contact": "Contact details",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "send": "Send via WhatsApp"
+    },
+    "next": "Continue",
+    "back": "Back",
+    "edit": "Edit",
     "name": "Name",
     "phone": "Mobile number",
     "phoneHint": "We'll contact you on this number to confirm the order.",
@@ -227,18 +260,24 @@
       "sham_cash": "Sham Cash",
       "cash_on_delivery": "Cash on delivery"
     },
-    "submit": "Prepare my WhatsApp order",
+    "whatsappTitle": "Your order details will be sent via WhatsApp",
+    "whatsappSteps": [
+      "We prepare a message with all your order details.",
+      "WhatsApp opens — your browser may ask permission to open it: please allow it.",
+      "Your order reaches us only after you tap “Send” in WhatsApp."
+    ],
+    "submit": "Confirm and continue to WhatsApp",
     "submitting": "Preparing your order…",
     "errorRequired": "This field is required.",
     "errorTooLong": "This text is too long.",
     "errorPhone": "Please check the mobile number.",
     "errorChoice": "Please pick an option.",
-    "errorSummary": "Some details are missing. Please fix them and try again.",
+    "errorSummary": "Some details are missing. Please complete them to continue.",
     "errorGeneric": "Something went wrong. Please try again.",
     "notice": "Opening WhatsApp does not confirm the order. We'll contact you to confirm it.",
-    "successTitle": "Your order is ready to send",
-    "successText": "Your order reference is {reference}. Tap the button to send it on WhatsApp — it's confirmed only once we reply.",
-    "send": "Send the order on WhatsApp",
+    "successTitle": "Your order is ready — one step left",
+    "successText": "Your order reference is {reference}. The button opens WhatsApp with the message ready; the order is confirmed only once we reply.",
+    "send": "Open WhatsApp and send the order",
     "preview": "Message text",
     "backToShop": "Back to the shop"
   },
@@ -262,10 +301,10 @@
     "closing": "Waiting for your confirmation, thank you!"
   },
   "footer": {
-    "about": "VEERLA is inspired by the Dutch word veer — feather. Clothing that reflects your softness, light as a feather.",
+    "about": "VEERLA is an independent fashion brand. We create original pieces that carry our signature, from concept to creation.",
     "shop": "Shop",
     "help": "Help",
-    "contact": "Contact us",
+    "contact": "Contact",
     "followUs": "Follow us",
     "instagram": "VEERLA on Instagram",
     "facebook": "VEERLA on Facebook",

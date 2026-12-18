@@ -133,11 +133,11 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
       popover="auto"
       role="dialog"
       aria-labelledby="quick-add-title"
-      className="pop-panel m-auto w-[min(440px,calc(100vw-32px))] rounded-card border-0 bg-card p-0 text-plum-900 shadow-lift backdrop:bg-plum-950/50 max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
+      className="pop-panel m-auto w-[min(440px,calc(100vw-32px))] rounded-card border-0 bg-surface p-0 text-ink shadow-lift backdrop:bg-ink/50 max-sm:mb-0 max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none"
     >
       <div onClick={closeOnLink} className="flex flex-col gap-16 p-20 sm:p-24">
         <div className="flex items-start justify-between gap-12">
-          <h2 id="quick-add-title" className="text-2xl leading-snug">
+          <h2 id="quick-add-title" className="text-h3">
             {request ? format(labels.title, { name: request.name }) : ""}
           </h2>
           <button
@@ -145,22 +145,22 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
             popoverTarget={DIALOG_ID}
             popoverTargetAction="hide"
             aria-label={labels.close}
-            className="-mt-6 -me-8 flex size-44 shrink-0 items-center justify-center rounded-full hover:bg-nude-100 focus-visible:outline-2 focus-visible:outline-plum-700"
+            className="-mt-6 -me-8 flex size-44 shrink-0 items-center justify-center rounded-full hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-focus"
           >
             <CloseIcon />
           </button>
         </div>
 
         {!product || !color ? (
-          <p role="status" className="py-24 text-center text-sm text-mauve-600">
+          <p role="status" className="py-24 text-center text-sm text-ink-muted">
             {data === "missing" ? labels.loadError : labels.loading}
           </p>
         ) : (
           <>
             {product.colors.length > 1 && (
               <fieldset className="flex flex-col gap-10">
-                <legend className="mb-10 text-sm text-mauve-600">
-                  {labels.color}: <span className="font-semibold text-plum-900">{localize(color.name, locale)}</span>
+                <legend className="mb-10 text-sm text-ink-muted">
+                  {labels.color}: <span className="font-semibold text-ink">{localize(color.name, locale)}</span>
                 </legend>
                 <div className="flex flex-wrap gap-10">
                   {product.colors.map((option) => (
@@ -176,7 +176,7 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
                       <span
                         aria-hidden="true"
                         style={{ backgroundColor: option.hex }}
-                        className="block size-36 rounded-full border border-border-strong shadow-[inset_0_0_0_3px_var(--color-card)] ring-offset-2 ring-offset-card transition peer-checked:ring-2 peer-checked:ring-gold-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-plum-700"
+                        className="block size-36 rounded-full border border-line-strong shadow-[inset_0_0_0_3px_var(--color-surface)] ring-offset-2 ring-offset-surface transition peer-checked:ring-2 peer-checked:ring-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-focus"
                       />
                       <span className="sr-only">{localize(option.name, locale)}</span>
                     </label>
@@ -186,11 +186,11 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
             )}
 
             <fieldset aria-describedby={sizeError ? "quick-size-error" : undefined} className="flex flex-col gap-10">
-              <legend className="mb-10 text-sm text-mauve-600">
+              <legend className="mb-10 text-sm text-ink-muted">
                 {labels.size}
-                {size && <span className="font-semibold text-plum-900">: {size}</span>}
+                {size && <span className="font-semibold text-ink">: {size}</span>}
               </legend>
-              <div className={cx("flex flex-col gap-10 rounded-field transition-[box-shadow,padding]", sizeError > 0 && "p-12 ring-2 ring-sale/60")}>
+              <div className={cx("flex flex-col gap-10 rounded-field transition-[box-shadow,padding]", sizeError > 0 && "p-12 ring-2 ring-danger/60")}>
               <div className="flex flex-wrap gap-8">
                 {color.sizes.map(({ label, availability }) => {
                   const soldOut = availability === "out_of_stock";
@@ -211,10 +211,10 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
                       <span
                         className={cx(
                           "flex h-44 min-w-52 items-center justify-center rounded-btn border px-14 text-sm font-semibold transition-colors",
-                          "border-border-strong bg-card text-plum-900 hover:border-plum-900",
-                          "peer-checked:border-plum-900 peer-checked:bg-plum-900 peer-checked:text-ivory-text",
-                          "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum-700",
-                          "peer-disabled:border-border peer-disabled:bg-transparent peer-disabled:text-mauve-600/50 peer-disabled:line-through",
+                          "border-line-strong bg-surface text-ink hover:border-brand",
+                          "peer-checked:border-brand peer-checked:bg-brand peer-checked:text-on-brand",
+                          "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
+                          "peer-disabled:border-line peer-disabled:bg-transparent peer-disabled:text-on-disabled peer-disabled:line-through",
                         )}
                       >
                         {label}
@@ -224,7 +224,7 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
                   );
                 })}
               </div>
-              {size && sizeState(size) === "low_stock" && <p className="text-sm font-semibold text-sale">{labels.lowStockSize}</p>}
+              {size && sizeState(size) === "low_stock" && <p className="text-sm font-semibold text-danger">{labels.lowStockSize}</p>}
               {sizeError > 0 && <SizeError key={sizeError} id="quick-size-error" message={labels.chooseSize} />}
               </div>
             </fieldset>
@@ -235,7 +235,7 @@ export function QuickAdd({ locale, labels }: { locale: Locale; labels: QuickAddL
           </>
         )}
 
-        <Link href={detailsHref} className="self-center text-sm font-semibold text-plum-700 underline underline-offset-4 hover:text-gold-700">
+        <Link href={detailsHref} className="self-center text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover">
           {labels.viewDetails}
         </Link>
       </div>
