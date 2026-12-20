@@ -1,6 +1,7 @@
 import type { CartLineInput, CheckoutIntentInput, CheckoutIntentResult, ValidatedCart } from "@/types/cart";
 import type { ProductDetail, ProductListQuery, ProductSummary, SearchSuggestions } from "@/types/catalog";
 import type { HomeContent, Review } from "@/types/content";
+import type { LuckyWheelWin } from "@/types/lucky-wheel";
 import type { PublicSettings } from "@/types/settings";
 
 /**
@@ -23,6 +24,14 @@ export interface CatalogSource {
 export interface CartSource {
   validateCart(lines: CartLineInput[]): Promise<ValidatedCart>;
   createCheckoutIntent(input: CheckoutIntentInput): Promise<CheckoutIntentResult>;
+}
+
+/** Lucky wheel (POST /lucky-wheel/spin; the token is checked inside POST /checkout-intents). */
+export interface LuckyWheelSource {
+  /** null when the wheel is off or has no valid slices. */
+  spin(): Promise<LuckyWheelWin | null>;
+  /** null when the token is forged or malformed. Expiry is the caller's check. */
+  readToken(token: string): Promise<LuckyWheelWin | null>;
 }
 
 /** Public store settings (GET /settings/public). */

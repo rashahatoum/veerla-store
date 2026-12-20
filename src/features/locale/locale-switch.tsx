@@ -31,7 +31,7 @@ export function LocaleSwitch({ target, label, shortLabel, groupLabel, compact = 
       title={compact ? label : undefined}
       className={cx(
         "flex items-center justify-center rounded-full border border-line-strong/50 font-medium text-ink transition-[background-color,color,border-color] duration-300 hover:border-brand hover:bg-brand hover:text-on-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        compact ? "size-36 text-[12px] [&:lang(ar)]:text-base" : "min-h-44 px-16 text-sm",
+        compact ? "size-36 text-xs [&:lang(ar)]:text-base" : "min-h-44 px-16 text-sm",
       )}
     >
       {compact ? shortLabel : label}

@@ -62,7 +62,7 @@ export function CurrencySwitch({ labels, compact = false }: Props) {
       aria-label={labels.group}
       className={cx(
         "flex rounded-full border border-line-strong/50 p-2",
-        compact ? "text-[12px]" : "text-sm",
+        compact ? "text-xs" : "text-sm",
       )}
     >
       {options.map((option) => {

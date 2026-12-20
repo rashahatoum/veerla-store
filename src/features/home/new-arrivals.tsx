@@ -16,6 +16,7 @@ export async function NewArrivals({ products }: { products: ProductSummary[] }) 
       products={products}
       layout="carousel"
       tone="fall"
+      fill
     />
   );
 }

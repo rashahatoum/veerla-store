@@ -42,7 +42,7 @@ export async function ReviewCard({ review, showProduct = true }: { review: Revie
         </svg>
       </div>
       {/* The customer's own words, in their language. */}
-      <blockquote dir="auto" className="flex-1 text-[15px] text-ink">
+      <blockquote dir="auto" className="flex-1 text-base text-ink">
         {review.body}
       </blockquote>
       <footer className="flex flex-col gap-2 border-t border-line pt-12 text-sm">

@@ -24,7 +24,7 @@ export async function ProductHeader({ product }: { product: ProductDetail }) {
         dir="ltr"
         className="flex w-fit items-center gap-8 text-xs tracking-[0.2em] text-accent-ink uppercase hover:text-brand focus-visible:outline-2 focus-visible:outline-focus"
       >
-        <span className="font-brand text-[13px] font-medium">VEERLA</span>
+        <span className="font-brand text-sm font-medium">VEERLA</span>
         <span aria-hidden="true" className="h-px w-16 bg-accent" />
         <span className="font-semibold">{product.category.name.en ?? product.category.slug}</span>
       </Link>

@@ -6,10 +6,10 @@
 /* Layers: veerla-logo-feather.webp + veerla-logo-words.webp on one 1000×588 canvas. */
 .logo-stage {
   position: relative;
-  /* As wide as the hero allows, but capped by the viewport height so the whole
-     hero (logo, slogan, copy, buttons) fits one screen on laptops (min-h-svh):
-     480px ≈ header strip + paddings + text + buttons. */
-  width: min(94vw, 1120px, max(300px, calc((100svh - 480px) * 1000 / 588)));
+  /* The hero's focal point (owner): as wide as the hero allows, capped by the
+     viewport height so the whole hero still fits one screen on laptops:
+     400px ≈ nav strip + paddings + the (deliberately small) text + buttons. */
+  width: min(94vw, 1120px, max(320px, calc((100svh - 400px) * 1000 / 588)));
   aspect-ratio: 1000 / 588;
 }
 .logo-stage img {
@@ -143,6 +143,32 @@
 
 /* Scroll-driven effects (no JS). Without support everything simply sits still. */
 @supports (animation-timeline: view()) {
+  /* Phones and tablets (owner): the top bar slides away once the page scrolls
+     and the bottom tab bar slides in. Without support both simply stay. The
+     product page keeps its top bar (its fixed buy bar replaces the tab bar). */
+  @media (width < 64rem) {
+    .nav-bar-wrap {
+      animation: navBarOut linear both;
+      animation-timeline: scroll(root);
+      animation-range: 60px 180px;
+    }
+    body:has([data-sticky-buy]) .nav-bar-wrap {
+      animation: none;
+    }
+    .tab-bar {
+      animation: tabBarIn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 60px 180px;
+    }
+  }
+  @keyframes navBarOut {
+    to { transform: translateY(-120%); opacity: 0; visibility: hidden; }
+  }
+  @keyframes tabBarIn {
+    from { transform: translateY(140%); opacity: 0; visibility: hidden; }
+    to { transform: none; opacity: 1; visibility: visible; }
+  }
+
   /* Header capsule settles once the page scrolls: a little slimmer, deeper shadow. */
   .nav-capsule {
     animation: capsuleSettle linear both;
@@ -154,36 +180,6 @@
       height: 52px;
       box-shadow: 0 16px 40px -14px color-mix(in oklab, var(--color-brand-active) 45%, transparent);
     }
-  }
-
-  /* Slogan band: two rows drift in opposite directions while the band crosses
-     the viewport. Without support the rows simply sit still. */
-  .marquee-row {
-    animation: marqueeA linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-  .marquee-row.is-reverse {
-    animation-name: marqueeB;
-  }
-  @keyframes marqueeA {
-    from { transform: translateX(-4%); }
-    to { transform: translateX(-34%); }
-  }
-  @keyframes marqueeB {
-    from { transform: translateX(-34%); }
-    to { transform: translateX(-4%); }
-  }
-  /* RTL rows start at the right edge and overflow to the left: mirror the drift. */
-  [dir="rtl"] .marquee-row { animation-name: marqueeRtlA; }
-  [dir="rtl"] .marquee-row.is-reverse { animation-name: marqueeRtlB; }
-  @keyframes marqueeRtlA {
-    from { transform: translateX(4%); }
-    to { transform: translateX(34%); }
-  }
-  @keyframes marqueeRtlB {
-    from { transform: translateX(34%); }
-    to { transform: translateX(4%); }
   }
 
   /* About photo: drifts inside its frame (parallax). */
@@ -312,6 +308,18 @@
 }
 
 /* Mandatory: reduced motion shows the final state immediately. */
+/* Product card stitch runs like a sewing machine while the card is hovered. */
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .card-stitch {
+    animation: stitchRun 0.8s linear infinite;
+  }
+}
+@keyframes stitchRun {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-panel,
   .pop-panel,
@@ -327,10 +335,11 @@
   .lg-sheen,
   .rise,
   .sketch-draw,
-  .marquee-row,
   .parallax-img,
   .read-fill,
   .nav-capsule,
+  .nav-bar-wrap,
+  .tab-bar,
   .logo-stage:hover .lg-sheen,
   [data-intro="seen"] .logo-stage:hover .lg-sheen {
     animation: none !important;
