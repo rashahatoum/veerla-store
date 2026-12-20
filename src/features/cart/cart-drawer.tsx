@@ -11,6 +11,7 @@ import { countPieces } from "@/lib/domain/cart";
 import { CloseIcon } from "@/features/layout/header-icons";
 import { CartLineItem, piecesLabel, type CartLabels } from "./cart-line-item";
 import { useCart } from "./cart-store";
+import { openCheckout } from "./checkout-dialog";
 import { useValidatedCart } from "./use-validated-cart";
 
 export const CART_DRAWER_ID = "cart-drawer";
@@ -140,9 +141,18 @@ export function CartDrawer({ locale, labels, sypSuffix }: Props) {
             </>
           )}
           {lines.length > 0 ? (
-            <ButtonLink href={`/${locale}/cart`} variant="primary" size="lg" className="w-full">
+            // Checkout opens as a window over the page (owner), not a separate page.
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => {
+                drawerRef.current?.hidePopover();
+                openCheckout();
+              }}
+              className={buttonClass({ variant: "primary", size: "lg", className: "w-full" })}
+            >
               {labels.checkout}
-            </ButtonLink>
+            </button>
           ) : (
             <ButtonLink href={`/${locale}/products`} variant="primary" size="lg" className="w-full">
               {labels.browse}

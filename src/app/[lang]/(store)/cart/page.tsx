@@ -22,13 +22,17 @@ export default async function CartPage() {
       <h1 className="text-h1 text-ink">{dict.cart.pageTitle}</h1>
       <CartCheckout
         locale={locale}
-        labels={{ cart: dict.cart, checkout: dict.checkout }}
+        labels={{ cart: dict.cart, checkout: dict.checkout, luckyWheel: dict.luckyWheel }}
         sypSuffix={dict.money.sypSuffix}
         settings={{
           fulfillment_methods: settings.fulfillment_methods,
           payment_methods: settings.payment_methods,
           delivery_fees: settings.delivery_fees,
           pickup_location: settings.pickup_location ? localize(settings.pickup_location, locale) : null,
+          lucky_wheel: {
+            enabled: settings.lucky_wheel.enabled,
+            exclude_offer_items: settings.lucky_wheel.exclude_offer_items,
+          },
         }}
       />
     </Container>

@@ -10,8 +10,8 @@ export default function HomeLayout({ children }: LayoutProps<"/[lang]">) {
       {/* Runs before the hero is painted on hard loads (intro once per session). */}
       <InlineScript html={introScript} />
       <SiteHeader showLogo={false} />
-      {/* Pulled up by the header height (py-12 + capsule) so the glass capsule floats over the hero. */}
-      <main className="-mt-80 flex flex-1 flex-col xl:-mt-84">{children}</main>
+      {/* Pulled up by the header height (phone bar 56; laptop strip py-12 + capsule) so the hero starts under it. */}
+      <main className="-mt-64 flex flex-1 flex-col lg:-mt-80 xl:-mt-84">{children}</main>
       <SiteFooter />
     </>
   );

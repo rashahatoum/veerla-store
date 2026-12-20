@@ -1,6 +1,6 @@
 # VEERLA — Development Guidelines
 
-Last updated: 2026-12-18
+Last updated: 2026-12-20
 
 ## Workflow
 - Explain approach + affected files → wait for owner approval → implement the whole agreed feature → verify → report (changed files, summary, 2–4 learning points, manual checks, docs updated).
@@ -31,10 +31,13 @@ Last updated: 2026-12-18
 ## Styling
 - **Single source for brand values:** colors, radii and font roles live only in the `@theme` blocks of `src/app/globals.css`; font files are loaded in `src/app/fonts.ts`. No raw hex, `rgb()` or font names in components or `motion.css` (use tokens, and `color-mix()` for tints). Brand rules: `BRAND_GUIDELINES.md`.
 - **Semantic tokens only** (`bg-canvas`, `text-ink`, `bg-brand text-on-brand`, `text-accent-ink`, `border-line` …). The Tailwind default palette is disabled (`--color-*: initial`), so `bg-gray-100` and similar do not exist.
-- **Type scale:** `text-display` / `text-h1` / `text-h2` / `text-h3` / `text-lead` carry their own per-locale line height and tracking. Do not add `tracking-*` or `uppercase` to Arabic text. Use `.eyebrow` for small labels, `font-numeric` / `data-price` for numbers, and `font-brand` only for the word "VEERLA".
-- **Spacing unit is 1px** (`--spacing: 1px`): `p-16` = 16px, `gap-24` = 24px, `size-44` = 44px, `max-w-1360` = 1360px. Write the pixel value directly; avoid `[..px]` arbitrary values for spacing/sizing. Named sizes (`max-w-6xl`, `w-full`, `h-px`) are unaffected.
+- **Type scale:** only the tokens in BRAND_GUIDELINES §3 (`text-2xs` … `text-2xl`, `text-lead`, `text-h3` / `h2` / `h1`, `text-display`, `text-numeral`). No `text-[13px]`-style one-offs; add a token if a new role is really needed. The fluid roles carry their own per-locale line height and tracking. Do not add `tracking-*` or `uppercase` to Arabic text. Use `Eyebrow` for small labels, `font-numeric` / `data-price` for numbers, and `font-brand` only for the word "VEERLA".
+- **Spacing unit is 1px** (`--spacing: 1px`): `p-16` = 16px, `gap-24` = 24px, `size-44` = 44px, `max-w-1440` = 1440px. Write the pixel value directly; arbitrary values only for real calculations (`calc()`, `min()`, viewport units). Named sizes (`w-full`, `h-px`) are unaffected.
+- **Layout components:** page width and gutters come from `Container` (or `containerClass`), bands from `Section` (tone, 80px rhythm, `fill` for one-screen bands on laptops, `scroll-mt-84` under the sticky capsule), titles from `SectionHeading`, labels from `Eyebrow`. Do not hand-write `mx-auto max-w-… px-…` or band paddings.
+- **CSS layers:** Tailwind utilities beat `@layer components`. Rules that must win over utilities on the same element (e.g. the value panels) are written unlayered in `globals.css`, with a comment saying why. Reusable visual recipes are `@utility` (e.g. `bg-rise`) so variants work.
 - Local CSS files are imported from TS (`import "@/styles/motion.css"` in the root layout), not with CSS `@import` — the `@tailwindcss/turbopack` loader fails to resolve them in dev.
-- Mobile-first; verify at 360px.
+- Mobile-first; verify at 360px, and laptops at 1366×768 and 1440×900 for one-screen bands.
+- If a production build shows old styles, delete `.next` and build again: the Turbopack cache once served a stale `globals.css`.
 - Respect `prefers-reduced-motion`.
 
 ## Accessibility

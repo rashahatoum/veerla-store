@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { containerClass } from "@/components/ui/container";
+import { FabricBackdrop } from "@/components/ui/fabric-backdrop";
 import { IconLink } from "@/components/ui/icon-button";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { cx } from "@/lib/cx";
@@ -91,24 +92,26 @@ export async function SiteFooter() {
   ].flatMap((item) => (item.href ? [{ ...item, href: item.href }] : []));
 
   return (
-    <footer className="mt-auto bg-brand text-on-brand">
-      {/* Hem stitch along the top edge of the footer. */}
+    <footer className="site-footer relative isolate mt-auto overflow-hidden bg-brand text-on-brand">
+      <FabricBackdrop />
+      {/* Jute twine along the top edge of the footer (atelier detail). */}
       <div aria-hidden="true" className={cx(containerClass, "pt-16")}>
-        <span className="stitch w-full text-on-brand/35" />
+        <span className="twine w-full opacity-75" />
       </div>
       <div className={cx(containerClass, "pt-48 pb-28 md:pt-64")}>
-        <div className="grid gap-40 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-48">
+        {/* Owner: four equal columns on one top line (2 × 2 on phones). */}
+        <div className="grid grid-cols-2 items-start gap-x-24 gap-y-40 md:grid-cols-4 lg:gap-x-48">
           {/* Brand */}
-          <div className="flex flex-col items-start gap-16">
+          <div className="flex flex-col items-start gap-14">
             <Link
               href={`/${locale}`}
               aria-label={dict.brand.homeLabel}
-              className="relative block h-72 w-124 rounded-field focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-brand"
+              className="relative -mt-8 block h-56 w-96 rounded-field focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-brand"
             >
-              <Image src={LOGO.src} alt="" fill sizes="124px" className="object-contain" />
+              <Image src={LOGO.src} alt="" fill sizes="96px" className="object-contain object-left rtl:object-right" />
             </Link>
-            <p className="max-w-360 text-sm text-on-brand-muted">{t.about}</p>
-            <ul className="flex gap-8" aria-label={t.followUs}>
+            <p className="text-sm text-on-brand-muted">{t.about}</p>
+            <ul className="flex flex-wrap gap-4" aria-label={t.followUs}>
               {socials.map((item) => (
                 <li key={item.label}>
                   <IconLink tone="on-brand" href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">
@@ -119,8 +122,6 @@ export async function SiteFooter() {
             </ul>
           </div>
 
-          {/* Link columns: side by side on phones, so the footer stays short. */}
-          <div className="grid grid-cols-2 gap-24 lg:contents">
             <Column title={t.shop}>
               {shopLinks.map((link) => (
                 <li key={link.href}>
@@ -147,7 +148,6 @@ export async function SiteFooter() {
                 </Link>
               </li>
             </Column>
-          </div>
 
           {/* Contact */}
           <Column title={t.contact}>

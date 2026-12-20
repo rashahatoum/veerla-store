@@ -20,10 +20,13 @@ export async function AboutSection({ content }: { content: AboutContent }) {
       id="about"
       aria-labelledby="about-title"
       tone="muted"
+      fill
       containerClassName="grid items-center gap-48 lg:grid-cols-2 lg:gap-80"
     >
-      {/* Owner-managed image (4:5), same ratio on every screen so nothing is cropped. */}
-      <div className="crop-marks mx-auto w-[calc(100%-24px)] max-w-460">
+      {/* Owner-managed image (4:5), same ratio on every screen so nothing is cropped.
+          Laptops: also capped by the screen height. Framed by the one-color
+          arabesque border (owner, D-012; the 12px frame is inside the width). */}
+      <div className="arabesque-frame mx-auto w-full max-w-460 lg:max-w-[min(460px,calc((var(--fill-h)-24px)*0.8))]">
         <div className="overflow-hidden rounded-card bg-surface-sunken">
           <Image
             src={content.image.url}

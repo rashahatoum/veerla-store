@@ -2,7 +2,9 @@ import ar from "@/i18n/dictionaries/ar.json";
 import en from "@/i18n/dictionaries/en.json";
 import { addPrices, MAX_QUANTITY, multiplyPrice, ZERO_PRICE } from "@/lib/domain/cart";
 import { localize } from "@/lib/domain/localize";
+import { isWinActive, luckyWheelDiscount, subtractPrice } from "@/lib/domain/lucky-wheel";
 import { buildOrderMessage, type OrderMessageLabels } from "@/lib/domain/whatsapp-order";
+import { mockLuckyWheelSource } from "./lucky-wheel";
 import { mockProductDetails } from "@/mocks/product-details";
 import { mockPublicSettings } from "@/mocks/settings";
 import type { CheckoutIntent, ValidatedCart, ValidatedCartLine } from "@/types/cart";
@@ -57,6 +59,7 @@ export const mockCartSource: CartSource = {
         unit_price: entry.product.price,
         line_total: multiplyPrice(entry.product.price, accepted),
         availability: entry.variant.availability,
+        on_offer: entry.product.compare_at_price !== null,
         problem: soldOut ? "out_of_stock" : accepted < quantity ? "quantity_capped" : null,
       });
     }
@@ -82,7 +85,13 @@ export const mockCartSource: CartSource = {
 
     const settings = mockPublicSettings;
     const deliveryFee = settings.delivery_fees[input.fulfillment_method] ?? ZERO_PRICE;
-    const total = addPrices(cart.subtotal, deliveryFee);
+    // Lucky wheel: a valid, unexpired, signed token only; the percent comes from the token.
+    const win = input.lucky_wheel_token ? await mockLuckyWheelSource.readToken(input.lucky_wheel_token) : null;
+    const wheelPercent = win && settings.lucky_wheel.enabled && isWinActive(win.expires_at, Date.now()) ? win.percent : null;
+    const discount = wheelPercent
+      ? luckyWheelDiscount(cart.lines, wheelPercent, settings.lucky_wheel.exclude_offer_items)
+      : ZERO_PRICE;
+    const total = addPrices(subtractPrice(cart.subtotal, discount), deliveryFee);
     const reference = `VR-${String(Date.now() % 100000).padStart(5, "0")}`;
 
     const whatsapp_message = buildOrderMessage(
@@ -97,6 +106,7 @@ export const mockCartSource: CartSource = {
           line_total: line.line_total,
         })),
         subtotal: cart.subtotal,
+        discount: wheelPercent ? { percent: wheelPercent, amount: discount } : null,
         delivery_fee: deliveryFee,
         total,
         customer: input.customer,
@@ -113,6 +123,8 @@ export const mockCartSource: CartSource = {
       status: "pending",
       subtotal: cart.subtotal,
       delivery_fee: deliveryFee,
+      discount,
+      lucky_wheel_percent: wheelPercent,
       total,
       whatsapp_message,
       whatsapp_number: settings.whatsapp_number,

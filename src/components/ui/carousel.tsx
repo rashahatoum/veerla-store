@@ -20,6 +20,10 @@ type Props = {
 };
 
 // Widths subtract the gaps (12px on phones, 24px from md) so whole cards fit exactly.
+// Laptops: a product card is also capped by the screen height so a "fill" band
+// (heading + cards + arrows) fits one screen: --fill-h minus ~380px (heading 147,
+// arrows 48, rail padding 22, card text 159) is left for the 3:4 photo. On short
+// screens cards get narrower and more of them show; never below 200px.
 const defaultItem =
   "w-[calc((100%-12px)/2)] sm:w-[calc((100%-24px)/3)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)]";
 
@@ -79,13 +83,12 @@ export function Carousel({ items, label, labels, itemClassName = defaultItem, to
 
       {scrollable && (
         <div className="mt-4 flex items-center gap-16">
-          {/* The thread: a running stitch, sewn (solid Slate) as far as the rail has scrolled. */}
+          {/* The thread: a running stitch, tied with jute twine as far as the rail has scrolled. */}
           <div aria-hidden="true" className="relative flex-1">
             <span className={cx("stitch w-full", tone === "on-brand" && "text-on-brand/40")} />
             <span
               className={cx(
-                "rail-progress absolute inset-0 h-2 -translate-y-px rounded-full",
-                tone === "on-brand" ? "bg-on-brand" : "bg-brand",
+                "rail-progress twine absolute inset-x-0 top-0 h-4 -translate-y-[1px]",
               )}
             />
           </div>

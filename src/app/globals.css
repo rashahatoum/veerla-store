@@ -64,6 +64,13 @@
   --color-warning: #8a5300;
   --color-warning-soft: #fff3dd;
 
+  /* Atelier (D-012): textile details, decoration only — never text or text backgrounds,
+     except kraft (paper), which carries ink / ink-muted / brand at 4.5:1 or more. */
+  --color-jute: #b8976a; /* burlap, twine */
+  --color-jute-deep: #8b6b43; /* twine twist, burlap threads */
+  --color-lace: #fffdf8; /* lace trim */
+  --color-kraft: #ead9bb; /* aged paper (idea sheet) */
+
   /* ---------- Shape ---------- */
   --radius-btn: 999px; /* pill buttons and chips (owner, D-010) */
   --radius-card: 12px; /* cards, panels */
@@ -84,9 +91,15 @@
   --font-brand: var(--font-cinzel), serif; /* the name VEERLA as text only — never headings */
 
   /* ---------- Type scale (fluid, mobile-first) ----------
-     Line height and tracking switch per language: Arabic needs taller lines
-     and never takes Latin letter-spacing. */
-  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem); /* 36 → 68 px, hero */
+     The ONLY font sizes in the project — no text-[13px] one-offs. Ladder:
+     2xs 11 · xs 12 · sm 14 · base 16 · lg 18 · xl 20 · 2xl 24 (Tailwind's, for
+     UI text and prices), then the fluid roles below. Line height and tracking
+     switch per language: Arabic needs taller lines and never takes Latin
+     letter-spacing. */
+  --text-numeral: clamp(3.5rem, 2.2rem + 4.5vw, 6.5rem); /* 56 → 104 px, big offer figure */
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: var(--ls-display);
+  --text-display: clamp(2rem, 1.3rem + 3vw, 4rem); /* 32 → 64 px, slogan band */
   --text-display--line-height: var(--lh-display);
   --text-display--letter-spacing: var(--ls-display);
   --text-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem); /* 30 → 44 px, page titles */
@@ -101,13 +114,14 @@
   --text-lead--line-height: var(--lh-body);
 
   /* Tailwind's own sizes, with language-aware line heights. */
+  --text-2xs: 0.6875rem; /* 11 px — counters and tiny badges only */
+  --text-2xs--line-height: 1.4;
   --text-xs--line-height: var(--lh-small);
   --text-sm--line-height: var(--lh-small);
   --text-base--line-height: var(--lh-body);
   --text-lg--line-height: var(--lh-body);
   --text-xl--line-height: var(--lh-h3);
   --text-2xl--line-height: var(--lh-h3);
-  --text-3xl--line-height: var(--lh-h2);
 }
 
 /* Arabic (default): Alexandria; Latin words inside Arabic text use
@@ -134,6 +148,13 @@
   --lh-small: 1.55;
   --ls-display: -0.02em;
   --ls-heading: -0.01em;
+}
+
+/* Height a "fill" band can give its content on laptops: the screen minus the
+   sticky nav strip (84px) and the band padding (2 × 40px). Sliders, the About
+   photo and the offer cards size themselves from it (see <Section fill>). */
+:root {
+  --fill-h: calc(100svh - 164px);
 }
 
 @layer base {
@@ -181,7 +202,7 @@
   /* Small label above a title. Latin labels are uppercase and tracked;
      Arabic text is never uppercased or letter-spaced. */
   .eyebrow {
-    font-size: 12px;
+    font-size: var(--text-xs);
     font-weight: 600;
     line-height: 1.6;
     color: var(--color-brand);
@@ -191,7 +212,7 @@
   .eyebrow:lang(ar):not([dir="ltr"]) {
     text-transform: none;
     letter-spacing: 0;
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 
   /* ---------- Studio details (BRAND_GUIDELINES §8) ----------
@@ -204,6 +225,86 @@
     height: 2px;
     color: color-mix(in oklab, var(--color-brand) 55%, transparent);
     background: repeating-linear-gradient(to right, currentColor 0 10px, transparent 10px 17px);
+  }
+
+  /* ---------- Atelier details (D-012, owner 2026-12-20) ----------
+     Textile touches drawn with CSS / inline SVG masks (no image files):
+     linen weave, burlap, jute twine, lace trim, a bow, a one-color arabesque
+     frame. Decoration only: no text sits on jute, burlap or lace. */
+
+  /* Linen weave: a faint warp and weft over any light surface. */
+  .weave {
+    background-image:
+      repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-accent-ink) 7%, transparent) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-accent-ink) 6%, transparent) 0 1px, transparent 1px 3px);
+  }
+
+  /* Burlap (hessian): coarse jute weave. Backdrops only. */
+  .burlap {
+    background-color: var(--color-jute);
+    background-image:
+      repeating-linear-gradient(0deg, color-mix(in oklab, var(--color-jute-deep) 55%, transparent) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-kraft) 35%, transparent) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-jute-deep) 30%, transparent) 0 1px, transparent 1px 7px);
+  }
+
+  /* Jute twine: a twisted cord (horizontal by default). */
+  .twine {
+    display: block;
+    height: 4px;
+    border-radius: 999px;
+    background:
+      repeating-linear-gradient(-62deg, var(--color-jute) 0 3px, var(--color-jute-deep) 3px 4px, var(--color-kraft) 4px 5px, var(--color-jute) 5px 7px);
+    box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 22%, transparent);
+  }
+
+  /* Lace trim: fine, low scallops with one tiny eyelet each (flip it with -scale-y-100).
+     Kept quiet on purpose (owner): a hidden detail, not a frilly edge. */
+  .lace-edge {
+    display: block;
+    height: 6px;
+    background-color: color-mix(in oklab, var(--color-lace) 85%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 6%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M0 0H12V1.6A6 4.2 0 0 1 0 1.6Z M5.4 3a.6.6 0 1 0 1.2 0a.6.6 0 1 0-1.2 0Z%22/%3E%3C/svg%3E") repeat-x left top / 12px 6px;
+  }
+
+  /* A small Champagne bow: before every eyebrow label, and as .bow-mark. */
+  .bow-mark,
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    flex-shrink: 0;
+    background-color: var(--color-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 16%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 7C8.5 1.5 2 1.5 2 5.2S8 9 12 7Z%22/%3E%3Cpath d=%22M12 7c3.5-5.5 10-5.5 10-1.8S16 9 12 7Z%22/%3E%3Cpath d=%22M11.4 7.6 8.5 14.5M12.6 7.6l2.9 6.9%22/%3E%3C/g%3E%3Ccircle cx=%2212%22 cy=%227%22 r=%221.9%22/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .eyebrow::before {
+    margin-inline-end: 8px;
+    vertical-align: -1px;
+  }
+
+  /* One-color arabesque frame (owner: the tile border, in Champagne only).
+     The tile fills the box; the image inside covers all but the 12px ring. */
+  .arabesque-frame {
+    position: relative;
+    padding: 12px;
+    border-radius: calc(var(--radius-card) + 6px);
+    outline: 1px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
+    outline-offset: -1px;
+  }
+  .arabesque-frame::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background-color: var(--color-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221%22%3E%3Cpath d=%22M10 2.5l2.2 5.3 5.3 2.2-5.3 2.2L10 17.5l-2.2-5.3L2.5 10l5.3-2.2Z%22/%3E%3Cpath d=%22M4 0a6 6 0 0 1-4 4M16 0a6 6 0 0 0 4 4M4 20a6 6 0 0 0-4-4M16 20a6 6 0 0 1 4-4%22/%3E%3C/g%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%221.3%22/%3E%3C/svg%3E") center / 20px 20px repeat;
+    pointer-events: none;
+  }
+  .arabesque-frame > * {
+    position: relative;
+    box-shadow: 0 0 0 1px var(--color-accent);
   }
 
   /* "Light on satin": a soft highlight that follows the pointer. The parent
@@ -243,6 +344,13 @@
   /* Floating nav capsule (site header). Solid beige, so text never depends on
      what scrolls beneath it (owner: glass hid the words); a Champagne edge and a
      soft Slate shadow lift it off the Sand page and the hero photo. */
+  /* Phone/tablet top bar: a floating rounded bar like the laptop capsule. */
+  .nav-bar {
+    background: linear-gradient(180deg, var(--color-surface), var(--color-canvas));
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 10px 30px -16px color-mix(in oklab, var(--color-brand-active) 35%, transparent);
+  }
+
   .nav-capsule {
     background: linear-gradient(180deg, var(--color-surface), var(--color-canvas));
     border: 1px solid var(--color-accent);
@@ -252,6 +360,14 @@
   /* Slate veil over the hero photo. Light at the top (the logo sits there),
      strong from ~83% down where the white text sits over the champagne folds:
      simulated at 390×800, 768×1000 and 1280×900, white text stays ≥ 4.5:1. */
+  /* Dark bands over the fabric (offers, footer): even Slate veil, a touch deeper at the bottom. */
+  .fabric-veil {
+    background: linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--color-brand) 78%, transparent),
+      color-mix(in oklab, var(--color-brand-active) 88%, transparent)
+    );
+  }
   .hero-scrim {
     background: linear-gradient(
       to bottom,
@@ -262,37 +378,6 @@
 }
 
 /* Unlayered on purpose: these must beat the utilities on the same elements. */
-/* Values: four panels; the hovered (or, by default, the first) one widens
-   and turns Slate. Text is always present, so nothing hides from AT. */
-@media (min-width: 768px) {
-  .value-panels {
-    display: flex;
-  }
-  .value-panels > li {
-    flex: 1 1 0;
-    transition:
-      flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.4s ease,
-      color 0.4s ease;
-  }
-  .value-panels:not(:hover) > li:first-child,
-  .value-panels > li:hover {
-    flex-grow: 1.9;
-    background-color: var(--color-brand);
-    color: var(--color-on-brand);
-  }
-  .value-panels:not(:hover) > li:first-child .value-text,
-  .value-panels > li:hover .value-text {
-    color: var(--color-on-brand-muted);
-  }
-  .value-panels:not(:hover) > li:first-child .value-icon,
-  .value-panels > li:hover .value-icon {
-    color: var(--color-on-brand);
-    border-color: color-mix(in oklab, var(--color-on-brand) 45%, transparent);
-    transform: rotate(-8deg) scale(1.08);
-  }
-}
-
 /* Display currency: both prices are server-rendered; the inactive one is hidden.
    <html data-currency> is set by the inline script in the root layout. */
 html[data-currency="usd"] [data-price="syp"],
@@ -304,10 +389,17 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Product page on phones: leave room for the fixed "add to bag" bar so it
-   never covers the end of the footer. */
+/* Phones and tablets: the product page has its fixed "add to bag" bar, so the
+   tab bar steps aside there and the body leaves room for the buy bar. Elsewhere
+   the footer leaves room for the floating tab bar. */
 @media (width < 64rem) {
   body:has([data-sticky-buy]) {
     padding-bottom: 72px;
+  }
+  body:has([data-sticky-buy]) .tab-bar {
+    display: none;
+  }
+  body:not(:has([data-sticky-buy])) .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }

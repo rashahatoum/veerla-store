@@ -1,5 +1,6 @@
 "use client";
-// Cart page = bag + checkout on one page (owner, plan option 3-A).
+// Bag + checkout (owner, plan option 3-A). Shown in the checkout window
+// (checkout-dialog.tsx, owner 2026-12-20) and on the /cart page for direct links.
 // Flow: stored lines → POST /cart/validate (prices) → checkout in steps
 // (contact → delivery → payment → send via WhatsApp, owner D-010) → Server
 // Action creates a checkout intent → WhatsApp button with the ready message.
@@ -26,6 +27,7 @@ import { format } from "@/i18n/format";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { cx } from "@/lib/cx";
 import { addPrices, countPieces } from "@/lib/domain/cart";
+import { isWinActive, luckyWheelDiscount, subtractPrice } from "@/lib/domain/lucky-wheel";
 import {
   CHECKOUT_LIMITS,
   needsAddress,
@@ -42,10 +44,13 @@ import { submitCheckout, type CheckoutState } from "./actions";
 import { CartLineItem, piecesLabel } from "./cart-line-item";
 import { cartActions, useCart } from "./cart-store";
 import { useValidatedCart } from "./use-validated-cart";
+import { useNow, useWheelWin } from "@/features/lucky-wheel/wheel-store";
 
 type Props = {
+  /** Price the bag only while visible (the checkout window passes its open state). */
+  active?: boolean;
   locale: Locale;
-  labels: { cart: Dictionary["cart"]; checkout: Dictionary["checkout"] };
+  labels: { cart: Dictionary["cart"]; checkout: Dictionary["checkout"]; luckyWheel: Dictionary["luckyWheel"] };
   sypSuffix: string;
   settings: {
     fulfillment_methods: FulfillmentMethod[];
@@ -53,6 +58,8 @@ type Props = {
     delivery_fees: Record<FulfillmentMethod, Price>;
     /** Already localized. */
     pickup_location: string | null;
+    /** Lucky wheel rules for the on-screen estimate (the API applies the real discount). */
+    lucky_wheel: { enabled: boolean; exclude_offer_items: boolean };
   };
 };
 
@@ -74,14 +81,14 @@ const stepOfField = (field: CheckoutField) =>
 
 const subscribeNothing = () => () => {};
 
-export function CartCheckout({ locale, labels, sypSuffix, settings }: Props) {
+export function CartCheckout({ active = true, locale, labels, sypSuffix, settings }: Props) {
   const c = labels.cart;
   const t = labels.checkout;
 
   // The bag lives in localStorage: render a neutral loading state on the server.
   const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const lines = useCart();
-  const validated = useValidatedCart(lines);
+  const validated = useValidatedCart(lines, active);
 
   const [state, formAction, pending] = useActionState<CheckoutState, FormData>(submitCheckout, { status: "idle" });
   const [, startTransition] = useTransition();
@@ -93,6 +100,9 @@ export function CartCheckout({ locale, labels, sypSuffix, settings }: Props) {
   const [payment, setPayment] = useState<PaymentMethod>(settings.payment_methods[0]);
   const [clientErrors, setClientErrors] = useState<CheckoutErrors | null>(null);
   const [step, setStep] = useState(0);
+  // Lucky wheel win remembered by the browser: display estimate only (D-013).
+  const win = useWheelWin();
+  const now = useNow();
 
   // Server-side validation failed: go back to the step that holds the first error
   // (adjusting state while rendering, React's pattern for "state from a new value").
@@ -156,7 +166,11 @@ export function CartCheckout({ locale, labels, sypSuffix, settings }: Props) {
   }
 
   const fee = settings.delivery_fees[fulfillment];
-  const total = cart ? addPrices(cart.subtotal, fee) : null;
+  const wheelPercent =
+    settings.lucky_wheel.enabled && win && now > 0 && isWinActive(win.expires_at, now) ? win.percent : null;
+  const discount =
+    cart && wheelPercent ? luckyWheelDiscount(cart.lines, wheelPercent, settings.lucky_wheel.exclude_offer_items) : null;
+  const total = cart ? addPrices(discount ? subtractPrice(cart.subtotal, discount) : cart.subtotal, fee) : null;
   const withAddress = needsAddress(fulfillment);
   const current: StepId = STEPS[step].id;
 
@@ -275,6 +289,13 @@ export function CartCheckout({ locale, labels, sypSuffix, settings }: Props) {
             <SummaryRow label={c.subtotal}>
               <PriceText price={cart.subtotal} sypSuffix={sypSuffix} />
             </SummaryRow>
+            {discount && wheelPercent && (
+              <SummaryRow label={format(labels.luckyWheel.summaryLine, { percent: wheelPercent })}>
+                <span className="font-semibold text-success">
+                  −<PriceText price={discount} sypSuffix={sypSuffix} />
+                </span>
+              </SummaryRow>
+            )}
             <SummaryRow label={`${c.delivery} · ${t.fulfillmentMethods[fulfillment]}`}>
               {fee.usd.amount === 0 ? (
                 c.deliveryFree
@@ -293,6 +314,7 @@ export function CartCheckout({ locale, labels, sypSuffix, settings }: Props) {
             </div>
           </dl>
         )}
+        {discount && <p className="text-xs text-ink-muted">{labels.luckyWheel.estimateNote}</p>}
         <p className="text-xs text-ink-muted">{t.notice}</p>
       </aside>
 

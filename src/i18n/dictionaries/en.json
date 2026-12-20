@@ -8,6 +8,9 @@
     "homeLabel": "Veerla Store — Home"
   },
   "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "tabsLabel": "Quick navigation",
     "label": "Main menu",
     "products": "Products",
     "offers": "Offers",
@@ -85,8 +88,20 @@
       "colorLabel": "Color",
       "noteLabel": "Describe your idea (optional)",
       "notePlaceholder": "e.g. relaxed fit, high collar, side pockets…",
-      "types": { "hoodie": "Hoodie", "jacket": "Jacket", "shirt": "Shirt", "pants": "Trousers" },
-      "colors": { "navy": "Navy", "sand": "Sand", "black": "Black", "grey": "Grey", "olive": "Olive", "ivory": "Ivory" },
+      "types": {
+        "hoodie": "Hoodie",
+        "jacket": "Jacket",
+        "shirt": "Shirt",
+        "pants": "Trousers"
+      },
+      "colors": {
+        "navy": "Navy",
+        "sand": "Sand",
+        "black": "Black",
+        "grey": "Grey",
+        "olive": "Olive",
+        "ivory": "Ivory"
+      },
       "messageType": "Piece",
       "messageColor": "Color",
       "messageNote": "Idea"
@@ -101,7 +116,6 @@
     "savings": "Save {amount}",
     "save": "{percent}% off"
   },
-  "marquee": ["Beyond the Ordinary", "Different by Design", "From Concept to Creation", "Our Signature Designs"],
   "bestSellers": {
     "title": "Best sellers",
     "subtitle": "The pieces our customers choose most."
@@ -228,6 +242,7 @@
   },
   "checkout": {
     "title": "Checkout",
+    "close": "Close checkout",
     "progressLabel": "Checkout steps",
     "stepOf": "Step {n} of {total}",
     "steps": {
@@ -298,7 +313,8 @@
     "address": "Address",
     "payment": "Payment",
     "notes": "Notes",
-    "closing": "Waiting for your confirmation, thank you!"
+    "closing": "Waiting for your confirmation, thank you!",
+    "luckyWheel": "VEERLA lucky wheel discount ({percent}%)"
   },
   "footer": {
     "about": "VEERLA is an independent fashion brand. We create original pieces that carry our signature, from concept to creation.",
@@ -323,5 +339,24 @@
     },
     "rights": "All rights reserved",
     "credit": "by Eng. Rasha"
+  },
+  "luckyWheel": {
+    "title": "The VEERLA lucky wheel",
+    "intro": "Spin the wheel once and win a discount on the pieces.",
+    "spin": "Spin the wheel",
+    "spinning": "Spinning…",
+    "open": "Try your luck",
+    "close": "Close the lucky wheel",
+    "won": "Congratulations! You won {percent}% off",
+    "wonLine": "You won a VEERLA lucky wheel discount of {percent}%",
+    "pill": "Lucky wheel {percent}% off",
+    "expiresIn": "Valid for {hours} h",
+    "terms": "Once per visitor · valid {hours} hours · on the pieces only, not delivery.",
+    "termsNoOffers": "Pieces already on offer are not included.",
+    "expired": "Your lucky wheel discount has expired.",
+    "error": "The wheel could not spin, please try again later.",
+    "shop": "Shop now",
+    "summaryLine": "Lucky wheel discount ({percent}%)",
+    "estimateNote": "The discount is written into the order message and checked on confirmation."
   }
 }

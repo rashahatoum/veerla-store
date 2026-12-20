@@ -3,7 +3,9 @@
 // quantities; prices, availability, fees and the WhatsApp text are computed
 // on the server (mock today, Laravel later).
 
+import { cookies } from "next/headers";
 import { isLocale } from "@/i18n/config";
+import { LUCKY_WHEEL_COOKIE } from "@/features/lucky-wheel/cookie";
 import { sanitizeCartLines } from "@/lib/domain/cart";
 import { validateCheckoutForm, type CheckoutErrors, type CheckoutField } from "@/lib/domain/checkout";
 import { createCheckoutIntent, validateCart } from "@/lib/repositories/cart";
@@ -54,12 +56,15 @@ export async function submitCheckout(_previous: CheckoutState, formData: FormDat
   }
 
   try {
+    // The won discount travels as the signed httpOnly cookie, never as a form field.
+    const wheelToken = (await cookies()).get(LUCKY_WHEEL_COOKIE)?.value ?? null;
     const result = await createCheckoutIntent({
       idempotency_key: key,
       locale,
       display_currency: text(formData, "currency") === "SYP" ? "SYP" : "USD",
       lines: sanitizeCartLines(lines),
       ...form.value,
+      lucky_wheel_token: wheelToken,
     });
     return result.ok ? { status: "success", intent: result.intent } : { status: result.error, cart: result.cart };
   } catch {

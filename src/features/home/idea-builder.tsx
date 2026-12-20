@@ -39,7 +39,11 @@ export function IdeaBuilder({ labels: t, whatsappNumber }: Props) {
   return (
     <div className="grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-[1fr_1.1fr]">
       {/* The sheet: live preview of the idea. */}
-      <figure className="relative flex flex-col items-center justify-center gap-16 bg-surface-sunken px-24 py-32 md:py-48">
+      {/* Atelier: the idea sheet is aged kraft paper tied with jute twine and a bow on burlap. */}
+      <figure className="burlap relative flex items-center justify-center px-20 py-32 md:px-32 md:py-48">
+        <div className="relative flex w-full max-w-400 -rotate-1 flex-col items-center gap-16 rounded-[3px] bg-kraft px-20 pt-36 pb-24 shadow-lift">
+          <span aria-hidden="true" className="twine absolute -inset-x-28 top-14 h-6 rotate-1" />
+          <span aria-hidden="true" className="bow-mark absolute top-4 left-1/2 h-24 w-36 -translate-x-1/2 bg-jute-deep" />
         <figcaption className="flex w-full items-center justify-between text-xs text-ink-muted">
           <span className="font-semibold text-brand">{b.sheet}</span>
           <span aria-live="polite">
@@ -75,12 +79,13 @@ export function IdeaBuilder({ labels: t, whatsappNumber }: Props) {
           {/* Measuring line beside the piece. */}
           <path d="M190 30v160M185 30h10M185 190h10" stroke="var(--color-accent)" strokeWidth="1.2" fill="none" />
         </svg>
+        </div>
       </figure>
 
       {/* The choices. */}
-      <div className="flex flex-col gap-24 px-20 py-28 md:px-40 md:py-40">
+      <div className="flex flex-col gap-24 px-20 py-28 md:px-40 md:py-40 lg:gap-16 lg:py-28">
         <fieldset className="flex flex-col gap-10">
-          <legend className="mb-10 text-sm font-semibold text-ink">{b.typeLabel}</legend>
+          <legend className="mb-10 text-sm font-semibold text-ink lg:mb-6">{b.typeLabel}</legend>
           <div className="flex flex-wrap gap-8">
             {(Object.keys(GARMENTS) as GarmentId[]).map((value) => (
               <label key={value} className="cursor-pointer">
@@ -101,7 +106,7 @@ export function IdeaBuilder({ labels: t, whatsappNumber }: Props) {
         </fieldset>
 
         <fieldset className="flex flex-col gap-10">
-          <legend className="mb-10 text-sm font-semibold text-ink">
+          <legend className="mb-10 text-sm font-semibold text-ink lg:mb-6">
             {b.colorLabel}: <span className="font-normal text-ink-muted">{b.colors[color]}</span>
           </legend>
           <div className="flex flex-wrap gap-10">
@@ -135,7 +140,7 @@ export function IdeaBuilder({ labels: t, whatsappNumber }: Props) {
           </label>
           <textarea
             id={`${id}-note`}
-            rows={3}
+            rows={2}
             maxLength={NOTE_MAX}
             value={note}
             onChange={(event) => setNote(event.target.value)}

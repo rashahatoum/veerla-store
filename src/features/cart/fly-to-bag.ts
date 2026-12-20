@@ -6,7 +6,10 @@
 const BAG_SELECTOR = "[data-bag-target]";
 
 export async function flyToBag(source: Element | null | undefined): Promise<void> {
-  const target = document.querySelector<HTMLElement>(BAG_SELECTOR);
+  // Two bag icons exist (laptop capsule, phone tab bar): fly to the visible one.
+  const target = [...document.querySelectorAll<HTMLElement>(BAG_SELECTOR)].find(
+    (element) => element.getClientRects().length > 0,
+  );
   if (!source || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const from = source.getBoundingClientRect();

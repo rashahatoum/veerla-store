@@ -60,6 +60,27 @@ export const WhatsAppIcon = () => (
   </Icon>
 );
 
+export const HomeIcon = () => (
+  <Icon>
+    <path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" />
+  </Icon>
+);
+
+/** Products: a garment on a hanger. */
+export const HangerIcon = () => (
+  <Icon>
+    <path d="M12 7.5a1.8 1.8 0 1 1 1.8-1.8c0 1-1.8 1.4-1.8 2.6M12 8.3 3.5 15.5c-.6.5-.2 1.5.6 1.5h15.8c.8 0 1.2-1 .6-1.5L12 8.3z" />
+  </Icon>
+);
+
+/** Offers: a price tag. */
+export const TagIcon = () => (
+  <Icon>
+    <path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7 7a1.4 1.4 0 0 1-2 0l-8.1-7.9z" />
+    <circle cx="8" cy="8" r="1.4" />
+  </Icon>
+);
+
 export const MenuIcon = () => (
   <Icon>
     <path d="M4 7h16M4 12h16M4 17h16" />

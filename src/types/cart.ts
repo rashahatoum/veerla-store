@@ -31,6 +31,8 @@ export type ValidatedCartLine = {
   /** unit_price × quantity, computed by the API. */
   line_total: Price;
   availability: Availability;
+  /** The piece is on an active offer (lucky wheel discount may leave it out). */
+  on_offer: boolean;
   problem: CartLineProblem | null;
 };
 
@@ -65,6 +67,8 @@ export type CheckoutIntentInput = {
   fulfillment_method: FulfillmentMethod;
   payment_method: PaymentMethod;
   notes: string | null;
+  /** Signed token from POST /lucky-wheel/spin, if the shopper won (D-013). The API re-checks it. */
+  lucky_wheel_token: string | null;
 };
 
 /**
@@ -81,6 +85,11 @@ export type CheckoutIntent = {
   status: "pending";
   subtotal: Price;
   delivery_fee: Price;
+  /** Lucky wheel discount applied (zero when none). */
+  discount: Price;
+  /** Percent of the applied lucky wheel discount, null when none. */
+  lucky_wheel_percent: number | null;
+  /** subtotal − discount + delivery_fee. */
   total: Price;
   /** Ready-to-send WhatsApp text, built by the API. */
   whatsapp_message: string;

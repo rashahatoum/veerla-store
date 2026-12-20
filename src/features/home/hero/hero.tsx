@@ -37,28 +37,30 @@ export async function Hero({ background }: Props) {
       {/* Light on satin (follows the mouse) + intro bookkeeping. */}
       <HeroEffects />
 
-      <Container className="flex flex-1 flex-col items-center justify-center gap-14 pt-112 pb-56 text-center md:pt-120 md:pb-72 xl:pt-124">
+      <Container className="flex flex-1 flex-col items-center justify-center gap-10 pt-80 pb-48 text-center md:pb-56 lg:pt-112 xl:pt-116">
+        {/* The logo is the focal point (owner): it takes most of the height; the
+            slogan, copy and buttons stay quiet underneath. */}
         <LogoIntro replayLabel={`${dict.brand.name} — ${t.replayIntro}`} />
 
         <p className="rise eyebrow text-on-brand">{t.eyebrow}</p>
-        <h1 id="hero-title" className="rise rise-d1 text-h1 font-bold text-on-brand">
+        <h1 id="hero-title" className="rise rise-d1 text-h2 font-bold text-on-brand">
           {t.title}
         </h1>
-        <p className="rise rise-d2 max-w-520 text-base text-on-brand">{t.subtitle}</p>
+        <p className="rise rise-d2 max-w-480 text-sm text-on-brand md:text-base">{t.subtitle}</p>
 
-        <div className="rise rise-d3 mt-8 flex flex-wrap justify-center gap-12">
-          <ButtonLink href={`/${locale}/products`} variant="light" size="lg">
+        <div className="rise rise-d3 mt-6 flex flex-wrap justify-center gap-12">
+          <ButtonLink href={`/${locale}/products`} variant="light">
             {t.ctaPrimary}
             <ForwardArrow />
           </ButtonLink>
-          <ButtonLink href={`/${locale}#ideas`} variant="outline-light" size="lg">
+          <ButtonLink href={`/${locale}#ideas`} variant="outline-light">
             {t.ctaSecondary}
           </ButtonLink>
         </div>
       </Container>
 
-      {/* Hem stitch along the bottom edge of the fabric. */}
-      <span aria-hidden="true" className="stitch absolute inset-x-20 bottom-14 text-on-brand/45 md:inset-x-48 xl:inset-x-80" />
+      {/* Jute twine along the bottom edge of the fabric (atelier detail). */}
+      <span aria-hidden="true" className="twine absolute inset-x-20 bottom-14 opacity-85 md:inset-x-48 xl:inset-x-80" />
     </section>
   );
 }

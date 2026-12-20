@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Section } from "@/components/ui/section";
+import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -13,7 +13,7 @@ function Icon({ children }: { children: ReactNode }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-28"
+      className="size-22"
     >
       {children}
     </svg>
@@ -21,9 +21,11 @@ function Icon({ children }: { children: ReactNode }) {
 }
 
 /**
- * Four brand pillars (BRAND_GUIDELINES.md → Positioning). On tablets and up
- * they are panels: the hovered one (the first by default) widens and turns
- * Slate — CSS only (.value-panels in globals.css). Phones get a 2×2 grid.
+ * First band under the hero (owner, 2026-12-20): a Mist → Sand gradient, so
+ * it flows out of the Slate hero. Pillars are compact numbered cards: 2×2 on phones, one
+ * row of four from lg.
+ * Layout (owner): 1 column on phones (icon beside the text), 2 on tablets,
+ * 4 on laptops (icon above the text).
  */
 export async function BrandValues() {
   const dict = await getDictionary();
@@ -79,24 +81,30 @@ export async function BrandValues() {
   ];
 
   return (
-    <Section aria-labelledby="values-title" className="pt-0 md:pt-0">
+    <section aria-labelledby="values-title" className="bg-canvas bg-fall py-40">
+      <Container>
         <SectionHeading id="values-title" eyebrow="WHY VEERLA" title={t.title} />
-        <ul className="value-panels grid grid-cols-2 gap-12">
-          {values.map((value) => (
+        <ul className="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-16">
+          {values.map((value, index) => (
             <li
               key={value.label}
-              className="flex min-h-200 flex-col justify-between gap-24 overflow-hidden rounded-card border border-line bg-surface p-20 text-ink md:min-h-320 md:p-32"
+              className="group relative flex items-start gap-14 rounded-card border border-line bg-surface p-16 text-ink transition-[border-color,box-shadow,translate] duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-soft md:flex-col md:p-24"
             >
-              <span className="value-icon flex size-64 items-center justify-center rounded-full border border-line-strong text-brand transition-[transform,color,border-color] duration-500 md:size-80">
-                {value.icon}
+              <span className="flex size-44 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-on-brand md:size-48">
+                  {value.icon}
               </span>
-              <span className="flex flex-col gap-8">
-                <span className="text-lg font-semibold md:text-h3">{value.label}</span>
-                <span className="value-text text-sm text-ink-muted transition-colors duration-500">{value.text}</span>
+              {/* Number on the icon line, at the end of the card. */}
+              <span aria-hidden="true" className="absolute inset-e-16 top-16 flex h-44 items-center font-numeric text-xs font-semibold text-accent-ink md:inset-e-24 md:top-24 md:h-48">
+                0{index + 1}
+              </span>
+              <span className="flex flex-col gap-6 pe-24 md:pe-0">
+                <span className="text-base font-semibold md:text-lg">{value.label}</span>
+                <span className="text-xs text-ink-muted md:text-sm">{value.text}</span>
               </span>
             </li>
           ))}
         </ul>
-    </Section>
+      </Container>
+    </section>
   );
 }

@@ -46,6 +46,37 @@ A separate developer builds the Laravel backend. The frontend (storefront + dash
 - A compact "How your order works" section stays before the footer (WhatsApp ≠ confirmed order).
 - Which home content the owner edits from the dashboard: to be agreed later. → Agreed in D-005.
 
+## D-013 — Lucky wheel discount + checkout window (approved 2026-12-20)
+
+- **Owner rules:** one spin per visitor (device); slices 5 / 10 / 15 % repeated to fill the wheel (equal chance per slice, so repeating a value weights it); the discount is on the pieces' price only (never delivery) and, by default, not on pieces already on offer (dashboard switch `exclude_offer_items`); valid 48 hours; shown and hidden from the dashboard.
+- **Security:** the server picks the slice and signs the result (token). The token lives in an httpOnly cookie and travels with the checkout intent; the API re-checks signature, expiry and settings and computes the discount itself. The browser's copy is display only.
+- **Message & accounting:** the WhatsApp message gets a "VEERLA lucky wheel discount (N%)" line; the intent returns `discount` and `lucky_wheel_percent`; the confirmed order records it in `discount` with its source, so profit reports stay correct.
+- **Checkout window:** "Checkout" in the bag drawer opens checkout as a pop-up window over the page; `/cart` stays for direct links. No change to the checkout rules or the Server Action.
+- **Tab bar:** search replaced home (home stays in the logo and the menu).
+
+## D-012 — Atelier details: textile touches (approved 2026-12-20)
+
+Full reference: `BRAND_GUIDELINES.md` §8 → Atelier details.
+
+- **Why:** the owner wants a tailor's-workshop feel (burlap, lace, twine, a bow, a tile border) as a distinctive VEERLA signature, especially on the product card.
+- **What:** new decoration tokens `jute`, `jute-deep`, `lace`, `kraft`; CSS / inline-SVG utilities `.weave`, `.burlap`, `.twine`, `.lace-edge`, `.bow-mark`, `.arabesque-frame`. No image files, no dependency.
+- **Where:** product card (woven body, lace under the photo, running stitch that runs on hover, discount tag hung on twine from a bow); twine hems (hero, footer) and slider progress; a bow before every eyebrow; the idea sheet as kraft paper tied on burlap; a one-color (Champagne) arabesque frame around the About image only.
+- **Limits:** decoration only; no text on jute, burlap or lace (kraft carries ink / ink-muted / brand at 4.8:1 or more). The arabesque frame stays one color and in one place. Reverses the "no ornaments" line of D-010 / D-011 for these touches only.
+
+## D-011 — Studio refinements: beige surfaces, nav capsule, rhythm (approved 2026-12-18 → 2026-12-20)
+
+Full reference: `BRAND_GUIDELINES.md` §2, §3, §8.
+
+- **Surfaces:** calm beige family (Sand, Linen, Parchment, Oat) replaces Chalk and White; blue only in details. Band gradients `rise` / `fall` (Sand ↔ Mist) and `deep` (Slate → Navy).
+- **Header:** announcement bar removed. Sticky floating beige capsule with a Champagne edge (glass rejected: it hid the text). Logo · nav · tools with equal spacing; nav mirrors the home sections and jumps to them; language shown as EN / ع. Home keeps the logo hidden (the hero writes it).
+- **Hero:** larger logo, smaller text (h1), fills the screen on laptops.
+- **Offers:** rebuilt as a Slate band: "limited time" (no countdown, no API change), best discount, shared cards with "Save $X".
+- **Best sellers:** "#1" chip in the card body; no big rank numerals.
+- **Cart:** remove = red trash icon.
+- **Rhythm:** 80px between bands; on laptops each main band fills one screen (values, how to order and the slogan band excluded).
+- **Type scale:** one ladder of sizes (`2xs` … `numeral`), no one-off pixel sizes.
+- **Rejected experiments:** pattern-paper texture, dashed card outlines, big rank numerals, glass nav, featured split offer card.
+
 ## D-010 — Brand identity redesign (approved 2026-12-18)
 
 Full reference: `BRAND_GUIDELINES.md`.

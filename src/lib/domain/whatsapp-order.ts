@@ -13,6 +13,8 @@ export type OrderMessageLabels = {
   items: string;
   size: string;
   subtotal: string;
+  /** "VEERLA lucky wheel discount ({percent}%)" */
+  luckyWheel: string;
   delivery: string;
   deliveryEstimate: string;
   total: string;
@@ -35,6 +37,8 @@ export type OrderMessageData = {
   currency: CurrencyCode;
   lines: { name: string; color: string; size: string; quantity: number; line_total: Price }[];
   subtotal: Price;
+  /** Lucky wheel discount (D-013), already computed by the API. */
+  discount: { percent: number; amount: Price } | null;
   delivery_fee: Price;
   total: Price;
   customer: CheckoutCustomer;
@@ -76,6 +80,9 @@ export function buildOrderMessage(data: OrderMessageData, t: OrderMessageLabels)
     ...items,
     "",
     `${t.subtotal}: ${money(data.subtotal)}`,
+    ...(data.discount
+      ? [`${t.luckyWheel.replace("{percent}", String(data.discount.percent))}: -${money(data.discount.amount)}`]
+      : []),
     `${deliveryLabel}: ${money(data.delivery_fee)}`,
     `*${t.total}: ${money(data.total)}*`,
     "",

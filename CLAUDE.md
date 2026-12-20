@@ -41,12 +41,12 @@ Do not put secrets, passwords, tokens, real customer details or private phone nu
 
 ## Visual identity
 
-- **Source of truth: `.local-docs/BRAND_GUIDELINES.md`** (D-010). The direction is Modern Fashion Editorial: gender-neutral, calm, light chalk backgrounds, photography first, one deep Slate brand color, and Champagne used sparingly. `HOME_SPEC.md` still describes home *sections and content*; its visuals and `design-reference/*` are superseded.
+- **Source of truth: `.local-docs/BRAND_GUIDELINES.md`** (D-010, D-011, D-012 atelier details). The direction is Modern Fashion Editorial: gender-neutral, calm beige backgrounds with blue details, photography first, one deep Slate brand color, and Champagne used sparingly. `HOME_SPEC.md` still describes home *sections and content*; its visuals and `design-reference/*` are superseded.
 - Palette: semantic tokens only (`canvas`, `surface`, `ink`, `ink-muted`, `brand`, `on-brand`, `accent`, `accent-ink`, `line` …) in `src/app/globals.css`. Champagne `accent` is never text on light backgrounds; use `accent-ink`. Product colors and photos are data, not tokens.
 - Typography: Alexandria (Arabic), Manrope (English and all prices), Cinzel Medium only for the "VEERLA" name as text. No letter-spacing or uppercase on Arabic.
 - Logo: the designer's files in `public/assets/imgs/veerla/` (full, feather and words layers on one 1000×588 canvas). Never rebuild it with text. Keep the CSS writing animation.
 - Copy: Modern Standard, gender-neutral Arabic (rules in BRAND_GUIDELINES §6). Titles use "Veerla Store". Never promise manufacture of customer ideas or custom tailoring.
-- Shared UI primitives live in `src/components/ui/` (Button, IconButton, Card, SectionHeading): reuse them instead of re-styling buttons/cards per section.
+- Shared UI primitives live in `src/components/ui/` (Button, IconButton, Card, Container, Section, SectionHeading, Eyebrow, Carousel): reuse them instead of re-styling buttons, cards, widths or bands per section. Font sizes come only from the type scale (BRAND_GUIDELINES §3).
 - Motion: CSS only (`src/styles/motion.css`), no animation libraries; always honour `prefers-reduced-motion`; content visible without JS.
 - Theme: all colors and font roles in the `@theme` blocks of `src/app/globals.css` (font files in `src/app/fonts.ts`). **Tailwind spacing unit is 1px** (`p-16` = 16px) — see DEVELOPMENT_GUIDELINES.md → Styling.
 - Dev machine: the project is on a mechanical HDD; `turbopackFileSystemCacheForDev` is disabled in `next.config.ts` to stop disk thrashing. Expect slower first compiles; verify visuals with a production build (`next build && next start`) when in doubt.

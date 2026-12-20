@@ -11,7 +11,7 @@ export async function ReviewsSection({ reviews }: { reviews: Review[] }) {
   const t = dict.reviews;
 
   return (
-    <Section id="reviews" aria-labelledby="reviews-title">
+    <Section id="reviews" aria-labelledby="reviews-title" fill>
       <SectionHeading id="reviews-title" eyebrow="REVIEWS" title={t.title} subtitle={t.subtitle} />
       <Carousel
         label={t.title}

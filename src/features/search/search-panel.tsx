@@ -48,9 +48,9 @@ const chip =
   "inline-flex min-h-40 items-center rounded-btn border border-line bg-surface px-14 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /** Header button that opens the panel. */
-export function SearchButton({ label }: { label: string }) {
+export function SearchButton({ label, className }: { label: string; className?: string }) {
   return (
-    <button type="button" popoverTarget={SEARCH_PANEL_ID} aria-haspopup="dialog" aria-label={label} className={iconButtonClass("plain")}>
+    <button type="button" popoverTarget={SEARCH_PANEL_ID} aria-haspopup="dialog" aria-label={label} className={iconButtonClass("plain", className)}>
       <SearchIcon />
     </button>
   );

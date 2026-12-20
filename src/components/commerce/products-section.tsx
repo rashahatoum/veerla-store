@@ -18,6 +18,8 @@ type Props = {
   /** Show 1, 2, 3… badges on the cards (Best sellers). */
   ranked?: boolean;
   tone?: SectionTone;
+  /** Fill one screen on laptops (home bands). */
+  fill?: boolean;
 };
 
 // 2 cards on phones, 3 on tablets, 4 on desktop — same for grid and carousel.
@@ -34,6 +36,7 @@ export async function ProductsSection({
   layout,
   ranked = false,
   tone = "canvas",
+  fill = false,
 }: Props) {
   const dict = await getDictionary();
   const titleId = `${id}-title`;
@@ -48,7 +51,7 @@ export async function ProductsSection({
   ));
 
   return (
-    <Section id={id} aria-labelledby={titleId} tone={tone}>
+    <Section id={id} aria-labelledby={titleId} tone={tone} fill={fill}>
         <SectionHeading id={titleId} eyebrow={eyebrow} title={title} subtitle={subtitle} action={action} />
         {layout === "carousel" ? (
           <Carousel

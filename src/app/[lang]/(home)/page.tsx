@@ -7,7 +7,6 @@ import { IdeasSection } from "@/features/home/ideas-section";
 import { NewArrivals } from "@/features/home/new-arrivals";
 import { OffersSection } from "@/features/home/offers-section";
 import { ReviewsSection } from "@/features/home/reviews-section";
-import { SloganMarquee } from "@/features/home/slogan-marquee";
 import { getHomeContent } from "@/lib/repositories/content";
 import type { CuratedProductsSection } from "@/types/content";
 
@@ -25,7 +24,6 @@ export default async function HomePage() {
   return (
     <>
       <Hero background={content.hero.background} />
-      <SloganMarquee />
       <BrandValues />
       {visible(offers) && <OffersSection products={offers.products} />}
       {visible(best_sellers) && <BestSellersSection products={best_sellers.products} />}

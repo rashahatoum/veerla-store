@@ -32,4 +32,12 @@ export const mockPublicSettings: PublicSettings = {
     { ar: "وردي", en: "Pink" },
   ],
   returns_window_hours: 48,
+  // Owner (2026-12-20): 5 / 10 / 15 % repeated to fill the wheel, valid 48 hours.
+  lucky_wheel: {
+    enabled: true,
+    segments: [5, 10, 15, 5, 10, 15, 5, 10, 15, 5, 10, 15],
+    valid_hours: 48,
+    auto_open_after_seconds: 8,
+    exclude_offer_items: true,
+  },
 };
