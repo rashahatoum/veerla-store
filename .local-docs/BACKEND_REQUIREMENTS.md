@@ -266,6 +266,28 @@ The browser stores only `[{variant_id, quantity}]` (localStorage). Prices, avail
 
 **`GET /settings/public` additions:** `delivery_fees: { pickup: Price, home_delivery: Price, shipping: Price }` (defaults per method, SYP derived) and `pickup_location: {ar,en} | null` (market address shown at checkout and in the message).
 
+### 9.2 Lucky wheel [PROPOSED — implemented in the frontend on mocks, 2026-12-20, D-013]
+
+**`GET /settings/public` addition — `lucky_wheel`** (edited from the dashboard):
+`{ enabled: bool, segments: int[] (percent per slice, clockwise from the top, 2–24 slices, 1–90 each; equal chance per slice), valid_hours: int (48), auto_open_after_seconds: int|null, exclude_offer_items: bool }`. Shape: `src/types/settings.ts`.
+
+**`POST /lucky-wheel/spin`** → `{ token, percent, segment_index, expires_at }` (`src/types/lucky-wheel.ts`).
+- The server picks the slice (uniform over `segments`) and signs `{percent, segment_index, expires_at}` into an opaque token. 404/disabled when `enabled = false`.
+- One spin per visitor: the storefront keeps the token in an httpOnly cookie (Next.js BFF) and does not call spin again while it holds one; rate-limit the endpoint per IP as well.
+- Reference implementation (mock): `src/lib/repositories/mock/lucky-wheel.ts`; pure rules + tests: `src/lib/domain/lucky-wheel.ts`.
+
+**`POST /checkout-intents` addition:** body `lucky_wheel_token: string|null`. The API verifies signature and expiry and that the wheel is still enabled, then:
+- `discount` = percent × sum of eligible `line_total` (pieces only, never delivery; leave out lines on offer when `exclude_offer_items`), USD in cents, SYP rounded to `syp_rounding_step`.
+- `total = subtotal − discount + delivery_fee`; response adds `discount: Price` and `lucky_wheel_percent: int|null`.
+- WhatsApp text adds after the subtotal: "خصم عجلة الحظ من VEERLA (N%): −amount".
+- Suggested: one used wheel discount per phone number per campaign (checked on confirmation).
+
+**`POST /cart/validate` addition:** each line returns `on_offer: bool` (the piece has an active offer), so the storefront can show the same estimate.
+
+**Orders / accounting:** store the applied discount on the order (`discount`, plus `discount_source = lucky_wheel`, `discount_percent`) so reports subtract it from recognized sales.
+
+**Admin:** `GET/PUT /admin/settings` includes `lucky_wheel`; optional list of issued/used wheel discounts.
+
 ## 10. Endpoints — Admin (auth required) [PROPOSED]
 
 | Area | Endpoints |
@@ -306,8 +328,11 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 ## Changelog
 
+- **2026-12-20** — §9.2 Lucky wheel (new, D-013): `settings.lucky_wheel`, `POST /lucky-wheel/spin`, `lucky_wheel_token` on `POST /checkout-intents` (response `discount`, `lucky_wheel_percent`), `on_offer` on validated cart lines, order discount source. Checkout is now a pop-up window in the storefront (no API change).
+
 | Date | Change |
 |---|---|
+| 2026-12-20 | **Studio refinements (frontend only, D-011):** no API change. The offers band shows "limited time" without a countdown, so `offer_ends_at` stays optional and is not displayed. "Save $X" is `compare_at_price − price`, computed for display only from fields already in `ProductSummary`. |
 | 2026-12-18 | **Brand redesign (frontend only, D-010):** no API change. `hero.background` is unchanged: a full-bleed landscape background (currently a fabric texture, decorative alt). The "Your idea" section uses the existing `whatsapp_number` from `GET /settings/public`. Checkout steps are presentational; the `CheckoutIntent` contract is unchanged. |
 | 2026-12-03 | **Search (§6, §9):** owner-managed `product_types`, `materials`, `style_tags` lists (picked per product); `search_synonyms` as groups of terms; weighted search fields, AND over query words, ranking and `matched_color`; `GET /search/suggest` response `SearchSuggestions`; `GET /products?q=` relevance order; `GET /settings/public` gains `popular_searches`. `ProductDetail` gains `product_type`, `material`, `style_tags`. |
 | 2026-12-02 | **Cart & checkout contract (§9.1):** `ValidatedCart` and `CheckoutIntent` shapes, required customer fields (name + phone always; city + address for delivery/shipping), validation limits, idempotency key, `cart_changed`/`cart_empty` errors, WhatsApp message layout. `GET /settings/public` gains `delivery_fees` and `pickup_location`. |
