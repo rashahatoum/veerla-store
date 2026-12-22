@@ -6,10 +6,10 @@ import { FabricBackdrop } from "@/components/ui/fabric-backdrop";
 import { IconLink } from "@/components/ui/icon-button";
 import { format, getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { cx } from "@/lib/cx";
-import { formatPhone, whatsappUrl } from "@/lib/domain/contact";
+import { emailParts, formatPhone, mailtoUrl, whatsappUrl } from "@/lib/domain/contact";
 import { getPublicSettings } from "@/lib/repositories/settings";
 import { LOGO } from "./header-logo";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./header-icons";
+import { FacebookIcon, InstagramIcon, MailIcon, WhatsAppIcon } from "./header-icons";
 import { getNavLinks } from "./nav-links";
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
@@ -83,6 +83,8 @@ export async function SiteFooter() {
   const t = dict.footer;
   const shopLinks = getNavLinks(locale, dict).slice(1, 5); // products, offers, best sellers, new (skips home)
   const whatsapp = whatsappUrl(settings.whatsapp_number);
+  const email = settings.contact_email;
+  const [emailLocal, emailDomain] = email ? emailParts(email) : ["", ""];
 
   // Only accounts the owner has filled in (null = hidden).
   const socials: { href: string; label: string; icon: ReactNode }[] = [
@@ -157,6 +159,21 @@ export async function SiteFooter() {
                 <span dir="ltr" className="font-numeric">{formatPhone(settings.whatsapp_number)}</span>
               </a>
             </li>
+            {email && (
+              <li>
+                <a href={mailtoUrl(email)} className={`${footerLink} gap-8`}>
+                  <span className="shrink-0">
+                    <MailIcon />
+                  </span>
+                  {/* <wbr> lets the address wrap after "@" in the narrow phone column. */}
+                  <span dir="ltr" className="font-numeric">
+                    {emailLocal}
+                    <wbr />
+                    {emailDomain}
+                  </span>
+                </a>
+              </li>
+            )}
             {settings.returns_window_hours !== null && (
               <li className="text-on-brand-muted">
                 {format(t.returns, { hours: settings.returns_window_hours })}
