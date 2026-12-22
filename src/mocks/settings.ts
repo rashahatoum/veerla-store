@@ -4,6 +4,7 @@ import { mockPrice } from "./money";
 /** Store's public contact details as provided by the owner (2026-11-23). */
 export const mockPublicSettings: PublicSettings = {
   whatsapp_number: "963981021497",
+  contact_email: "info@veerlastore.com",
   social: {
     instagram: "https://www.instagram.com/veerlastore",
     facebook: "https://www.facebook.com/share/1CJWbmjX9m/",

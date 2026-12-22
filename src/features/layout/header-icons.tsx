@@ -60,6 +60,13 @@ export const WhatsAppIcon = () => (
   </Icon>
 );
 
+export const MailIcon = () => (
+  <Icon>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+    <path d="M4 7.5l8 6 8-6" />
+  </Icon>
+);
+
 export const HomeIcon = () => (
   <Icon>
     <path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" />

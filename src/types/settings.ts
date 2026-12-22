@@ -29,6 +29,8 @@ export type LuckyWheelSettings = {
 export type PublicSettings = {
   /** E.164 without "+", ready for https://wa.me/<number>. */
   whatsapp_number: string;
+  /** Public contact address shown in the footer; null = hidden. */
+  contact_email: string | null;
   social: {
     instagram: string | null;
     facebook: string | null;

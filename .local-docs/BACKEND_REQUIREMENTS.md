@@ -231,7 +231,7 @@ Saving the home content (hero, section picks, about text) sends `{ "tags": ["hom
 | GET | `/products?q=` | Full search results: same as the listing; with `q` and **no** `sort`, results are ordered by relevance (§6); `sort`/`tag` still apply. Each item carries `matched_color` |
 | POST | `/cart/validate` | Body: `[{variant_id, quantity}]` → `ValidatedCart` (§9.1). Shape: `src/types/cart.ts` |
 | POST | `/checkout-intents` | Creates a pending intent → `CheckoutIntent` (§9.1). Rate-limited, idempotent |
-| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `delivery_fees {pickup, home_delivery, shipping}` (Price), `pickup_location {ar,en}` (nullable), `popular_searches[] {ar,en}` (owner-picked search shortcuts shown in the search panel and on "no results"), `returns_window_hours` (null = no returns). Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
+| GET | `/settings/public` | `whatsapp_number` (E.164 without "+"), `contact_email` (nullable; public address shown in the footer, null = hidden), `social {instagram, facebook, tiktok}` (nullable URLs), enabled `payment_methods[]`, enabled `fulfillment_methods[]`, `delivery_fees {pickup, home_delivery, shipping}` (Price), `pickup_location {ar,en}` (nullable), `popular_searches[] {ar,en}` (owner-picked search shortcuts shown in the search panel and on "no results"), `returns_window_hours` (null = no returns). Shape: `src/types/settings.ts`. Revalidation tag: `settings` |
 | GET | `/products/{slug}/reviews?page=` | Approved reviews of a product |
 | GET | `/reviews/invite/{token}` · POST `/reviews` | Review form data for a valid invite token; submit a review (status `pending`) |
 | GET | `/storefront/home` | Home content in one call: `hero.background {url,width,height,alt}`, `offers`, `best_sellers`, `new_arrivals` (each `{enabled, products: ProductSummary[]}` already resolved and ordered), `about {enabled,title,lead,body[],closing}`. Shape: `src/types/content.ts` |
@@ -305,7 +305,7 @@ The browser stores only `[{variant_id, quantity}]` (localStorage). Prices, avail
 | Reports | `GET /admin/reports/profit?from&to`, `GET /admin/reports/inventory`, `GET /admin/reports/sales?from&to&group_by=` |
 | Reviews | `GET /admin/reviews?status=pending`, `POST /admin/reviews/{id}/approve`, `POST .../reject`, `POST /admin/orders/{id}/review-invite` (creates the signed link to send on WhatsApp) |
 | Home content | `GET/PUT /admin/storefront/home` (about text, section switches, ordered product ids per section), `POST /admin/storefront/home/hero-background` and `POST /admin/storefront/home/about-image` (multipart image + `alt{ar,en}`) |
-| Settings | `GET/PUT /admin/settings` (WhatsApp number, social links (Instagram, Facebook, TikTok), returns window in hours, pickup address, low-stock threshold, enabled payment methods, delivery default fees, SYP rounding step) |
+| Settings | `GET/PUT /admin/settings` (WhatsApp number, contact email, social links (Instagram, Facebook, TikTok), returns window in hours, pickup address, low-stock threshold, enabled payment methods, delivery default fees, SYP rounding step) |
 | Exchange rate | `GET /admin/exchange-rates` (history), `POST /admin/exchange-rates` (set new USD→SYP rate) |
 
 ## 11. Test fixtures the backend should cover
@@ -332,6 +332,7 @@ Online payment gateway, customer accounts/login, marketer login, multi-warehouse
 
 | Date | Change |
 |---|---|
+| 2026-12-22 | **Contact email:** `GET /settings/public` gains `contact_email` (string, nullable, validated as an email address; null hides it). The storefront shows it in the footer under the WhatsApp number as a `mailto:` link. Editable in `GET/PUT /admin/settings`. Current value in `src/mocks/settings.ts`. |
 | 2026-12-20 | **Studio refinements (frontend only, D-011):** no API change. The offers band shows "limited time" without a countdown, so `offer_ends_at` stays optional and is not displayed. "Save $X" is `compare_at_price − price`, computed for display only from fields already in `ProductSummary`. |
 | 2026-12-18 | **Brand redesign (frontend only, D-010):** no API change. `hero.background` is unchanged: a full-bleed landscape background (currently a fabric texture, decorative alt). The "Your idea" section uses the existing `whatsapp_number` from `GET /settings/public`. Checkout steps are presentational; the `CheckoutIntent` contract is unchanged. |
 | 2026-12-03 | **Search (§6, §9):** owner-managed `product_types`, `materials`, `style_tags` lists (picked per product); `search_synonyms` as groups of terms; weighted search fields, AND over query words, ranking and `matched_color`; `GET /search/suggest` response `SearchSuggestions`; `GET /products?q=` relevance order; `GET /settings/public` gains `popular_searches`. `ProductDetail` gains `product_type`, `material`, `style_tags`. |
